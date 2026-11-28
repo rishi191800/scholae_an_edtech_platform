@@ -83,7 +83,7 @@ exports.categoryPageDetails = async(req, res) => {
             });
         }
         // fetching courses for specific category id
-        const categoryCourses = await Category.findById({_id: categoryId}).populate({path: "courses", populate: {path: "subSection"}}).populate('ratingAndReviews').populate({path: "studentsEnrolled", populate: {path: "additionalDetails"}}).exec();
+        const categoryCourses = await Category.findById({_id: categoryId}).populate({path: "courses", populate: {path: "courseContent", populate: {path: "subSection"}}}).exec();
         // validating courses
         if(!categoryCourses){
             return res.status(401).json({
@@ -91,6 +91,16 @@ exports.categoryPageDetails = async(req, res) => {
                 message :"courses not found based on category"
             });
         }
+
+        // if category Courses is empty
+        if(categoryCourses.courses.length === 0){
+            console.log("No courses found for the selected category");
+            return res.status(401).json({
+                success: false,
+                message: "No courses found in this category"
+            });
+        }
+
         // get courses for different category
         const differentCategory = await Category.find({_id: {$ne: categoryId}}).populate('courses').exec();
         // validating courses
@@ -100,20 +110,30 @@ exports.categoryPageDetails = async(req, res) => {
                 message: "Unable to fetched different courses"
             });
         }
+        // get all categories
+        const allCategories = await Category.find().populate({path: "courses", populate: {path: "instructor"}, match: {status: "Published"}}).exec();
+        // validating all categories
+        if(!allCategories){
+            return res.status(401).json({
+                success: false,
+                message: "Unable to fetched all categories"
+            });
+        }
+        // get all published courses
+        const allCourses = allCategories.flatMap((category) => category.courses);
         // get top selling courses
-        // const topSellingCourse = await Course.aggregate([]) TODO
-        // validating top selling courses
+        const topSellingCourses  = allCourses.sort((a, b) => b.sold - a.sold).slice(0, 10)
         // now all things are done return res 200
         return res.status(200).json({
             success: true,
             message: "category page details fetched successfully",
-            data: {}
+            data: {differentCategory, categoryCourses, topSellingCourses}
         })
     } catch (error) {
         console.log(error);
         return res.status(500).json({
             success: false,
-            message: "Internal server error unable to get catetory page details",
+            message: "Internal server error unable to get catetgory page details",
             error: error.message
         });
     }

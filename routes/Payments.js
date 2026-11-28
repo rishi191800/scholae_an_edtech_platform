@@ -4,7 +4,7 @@ const express = require('express');
 const router = express.Router();
 
 // importing payments controller
-const {capturePayment, verifySignature} = require('../controllers/Payments');
+const {capturePayment, verifyPayment, sendPaymentSuccessEmail} = require('../controllers/Payments');
 
 // importing middleware 
 const {auth, isStudent} = require('../middlewares/auth');
@@ -12,7 +12,9 @@ const {auth, isStudent} = require('../middlewares/auth');
 // capture payment only can be accessible for students
 router.post('/capturePayment', auth, isStudent, capturePayment);
 // verify payment only can be accessible for students
-router.post('/verifyPayment', auth, isStudent, verifySignature);
+router.post('/verifyPayment', auth, isStudent, verifyPayment);
+// send payment success mail 
+router.post('/sendPaymentSuccessEmail', auth, isStudent, sendPaymentSuccessEmail);
 
 // exporting router
 module.exports = router;

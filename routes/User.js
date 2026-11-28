@@ -6,7 +6,7 @@ const router = express.Router();
 // importing auth controllers
 const {logIn, signUp, sendOTP, changePassword} = require('../controllers/Auth');
 
-// importing resetPasswrod controllers
+// importing resetPassword controllers
 const {resetPasswordToken, resetPassword} = require('../controllers/ResetPassword');
 
 // importing middleware
@@ -19,7 +19,7 @@ router.post('/login', logIn);
 // route for signup open routes
 router.post('/signup', signUp);
 // route for sending otp open routes
-router.post('/sendotp', sendOTP);
+router.post('/sendOtp', sendOTP);
 // route for changing password only for those who are logged in
 router.post('/changePassword', auth, changePassword);
 
@@ -31,5 +31,5 @@ router.post('/reset-password-token', resetPasswordToken);
 router.post('/reset-password', resetPassword);
 
 
-// exprting router
+// exporting router
 module.exports = router;

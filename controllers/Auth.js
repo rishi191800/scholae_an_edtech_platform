@@ -242,8 +242,10 @@ exports.logIn = async (req, res) => {
 exports.changePassword = async (req, res) => {
     try {
         // fetching data from req.body
-        const {oldPassword, newPassword, confirmNewPassword, id} = req.body;
-        if(!oldPassword || !newPassword || !confirmNewPassword || !id){
+        const {currentPassword, newPassword, confirmNewPassword} = req.body;
+        // fetching user id from req.user
+        const {id} = req.user;
+        if(!currentPassword || !newPassword || !confirmNewPassword || !id){
             return res.status(403).json({
                 success: false,
                 message: "All fields are required"
@@ -258,7 +260,7 @@ exports.changePassword = async (req, res) => {
             });
         }
 
-        // fetchig user details from the db
+        // fetching user details from the db
         const userDetails = await User.findById({_id: id});
         if(!userDetails){
             return res.status(404).json({
@@ -268,7 +270,7 @@ exports.changePassword = async (req, res) => {
         }
 
         // if user found than compare the password of the user form the db
-        const passwordCompare = await bcrypt.compare(oldPassword, userDetails.password);
+        const passwordCompare = await bcrypt.compare(currentPassword, userDetails.password);
         if(passwordCompare == false){
             return res.status(401).json({
                 success: false,
@@ -281,7 +283,7 @@ exports.changePassword = async (req, res) => {
         if(!hashedPassword){
             return res.status(400).json({
                 success: false,
-                message: "Some error occured while hashing the password",
+                message: "Some error occurred while hashing the password",
             });
         }
 
@@ -290,7 +292,7 @@ exports.changePassword = async (req, res) => {
         if(!finalUserData){
             return res.status(400).json({
                 success: false,
-                message: "some error occured while updating the password"
+                message: "some error occurred while updating the password"
             });
         }
 

@@ -5,7 +5,7 @@ const express = require('express');
 const router = express.Router();
 
 // importing course controllers
-const {createCourse, getAllCourses, editCourse, getCourseDetails, deleteCourse, getInstructorCourses, publishCourse} = require('../controllers/Course');
+const {createCourse, getAllCourses, editCourse, getCourseDetails, deleteCourse, getInstructorCourses, publishCourse, getFullCourseDetails} = require('../controllers/Course');
 
 // importing category controllers
 const {createCategory, getAllCategories, categoryPageDetails} = require('../controllers/Category');
@@ -19,7 +19,7 @@ const {createSubSection, updateSubSection, deleteSubSection} = require('../contr
 // importing rating controllers
 const {createRating, getAverageRating, getAllRating} = require('../controllers/RatingAndReviews');
 
-// imorting middleware for authorization
+// importing middleware for authorization
 const {auth, isStudent, isInstructor, isAdmin} = require('../middlewares/auth');
 
 
@@ -48,8 +48,8 @@ router.get('/getInstructorCourses', auth, isInstructor, getInstructorCourses);
 router.get('/getAllCourses', getAllCourses);
 // get course details
 router.post('/getCourseDetails', getCourseDetails);
-// Get full course details for a Specific Courses
-// router.post("/getFullCourseDetails", auth, getFullCourseDetails)
+// Get full course details for a Specific Course (accessible by any authenticated user)
+router.post("/getFullCourseDetails", auth, getFullCourseDetails)
 // To Update Course Progress
 // router.post("/updateCourseProgress", auth, isStudent, updateCourseProgress)
 // To get Course Progress

@@ -4,7 +4,7 @@ const express = require('express');
 const router = express.Router();
 
 // importing profile controllers
-const {updateProfile, getAllUserDetials, deleteProfile, updateProfilePicture, getEnrolledCourses} = require('../controllers/Profile');
+const {updateProfile, getAllUserDetails, deleteProfile, updateProfilePicture, getEnrolledCourses} = require('../controllers/Profile');
 
 // importing middleware 
 const {auth, isStudent} = require('../middlewares/auth');
@@ -14,7 +14,7 @@ const {auth, isStudent} = require('../middlewares/auth');
 // update profile only for those who are already logged in 
 router.put('/updateProfile', auth, updateProfile);
 // get user details only for those who are already logged in 
-router.get('/getUserDetails', auth, getAllUserDetials);
+router.get('/getUserDetails', auth, getAllUserDetails);
 // delete profile only for those who are already logged in
 router.delete('/deleteProfile', auth, deleteProfile);
 // update profile picture only for those who are already logged in

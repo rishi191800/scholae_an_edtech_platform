@@ -10,7 +10,7 @@ const CourseProgress = require('../models/CourseProgress');
 const { uploadImageToCloudinary } = require('../utils/imageUploader');
 // importing dotenv config for accessing environement variable
 require('dotenv').config();
-// importing convet seconds to duration from utils
+// importing convert seconds to duration from utils
 const { convertSecondsToDuration } = require('../utils/secToDuration');
 
 
@@ -19,7 +19,7 @@ const { convertSecondsToDuration } = require('../utils/secToDuration');
 exports.updateProfile = async (req, res) => {
     try {
         // fetching profile data
-        const { gender, dateOfBirth = "", about = "", phoneNumber, countryCode } = req.body;
+        const { gender, dateOfBirth = "", about = "", phoneNumber, countryCode = "+91" } = req.body;
         // fetching user id
         const { id } = req.user;
         // validating data
@@ -29,9 +29,9 @@ exports.updateProfile = async (req, res) => {
                 message: "All fields are required"
             });
         }
-        // first fetching user dtails so that profile details can be found
+        // first fetching user details so that profile details can be found
         const userDetails = await User.findById({ _id: id }).populate('additionalDetails').exec();
-        // validating user dtails
+        // validating user details
         if (!userDetails) {
             return res.status(400).json({
                 success: false,
@@ -39,8 +39,8 @@ exports.updateProfile = async (req, res) => {
             });
         }
         // fetching profile details and update it
-        const updatedProfileDetails = await Profile.findByIdAndUpdate({ _id: userDetails.additionalDetails._id }, { gender, dateOfBirth, about, phoneNumber, countryCode }, { new: true });
-        // validating updatedProfielDetails
+        const updatedProfileDetails = await Profile.findByIdAndUpdate({ _id: userDetails?.additionalDetails?._id }, { gender, dateOfBirth, about, phoneNumber, countryCode }, { new: true });
+        // validating updatedProfileDetails
         if (!updatedProfileDetails) {
             return res.status(401).json({
                 success: false,
@@ -168,8 +168,8 @@ exports.updateProfilePicture = async (req, res) => {
 }
 
 
-// creating funciton to get all user details 
-exports.getAllUserDetials = async (req, res) => {
+// creating function to get all user details 
+exports.getAllUserDetails = async (req, res) => {
     try {
         // fetching user id 
         const { id } = req.user;
@@ -219,7 +219,16 @@ exports.getEnrolledCourses = async (req, res) => {
             });
         }
         // fetching user details and populate courses
-        let userDetails = await User.findById({ _id: id }).populate({ path: "courses", populate: { path: "courseContent", populate: { path: "subSection" } } }).exec();
+        let userDetails = await User.findById({ _id: id }).populate({
+            path: "courses",
+            populate: {
+                path: "courseContent",
+                populate: {
+                    path: "subSection"
+                }
+            }
+        }).exec();
+
         // validating user details
         if (!userDetails) {
             return res.status(401).json({
@@ -228,24 +237,43 @@ exports.getEnrolledCourses = async (req, res) => {
             });
         }
 
-        userDetails = userDetails.toObject()
-        var SubsectionLength = 0
+        userDetails = userDetails.toObject();
+        // filter out any null/undefined courses (e.g. if a course was deleted)
+        userDetails.courses = (userDetails.courses || []).filter(course => Boolean(course));
+
         for (var i = 0; i < userDetails.courses.length; i++) {
-            let totalDurationInSeconds = 0
-            SubsectionLength = 0
-            for (var j = 0; j < userDetails.courses[i].courseContent.length; j++) {
-                totalDurationInSeconds += userDetails.courses[i].courseContent[j].subSection.reduce((acc, curr) => acc + parseInt(curr.timeDuration), 0)
-                userDetails.courses[i].totalDuration = convertSecondsToDuration(totalDurationInSeconds);
-                SubsectionLength += userDetails.courses[i].courseContent[j].subSection.length
+            let totalDurationInSeconds = 0;
+            let SubsectionLength = 0;
+            const courseContent = userDetails.courses[i].courseContent || [];
+
+            for (var j = 0; j < courseContent.length; j++) {
+                const subSections = courseContent[j]?.subSection || [];
+                totalDurationInSeconds += subSections.reduce(
+                    (acc, curr) => acc + (parseInt(curr?.timeDuration, 10) || 0),
+                    0
+                );
+                SubsectionLength += subSections.length;
             }
-            let courseProgressCount = await CourseProgress.findOne({ courseID: userDetails.courses[i]._id, id: id });
-            courseProgressCount = courseProgressCount?.completedVideos.length;
+            userDetails.courses[i].totalDuration = convertSecondsToDuration(totalDurationInSeconds);
+
+            let courseProgress = await CourseProgress.findOne({
+                courseID: userDetails.courses[i]._id,
+                userId: id
+            });
+            if (!courseProgress) {
+                courseProgress = await CourseProgress.findOne({
+                    courseID: userDetails.courses[i]._id
+                });
+            }
+
+            const completedVideosCount = courseProgress?.completedVideos?.length || 0;
             if (SubsectionLength === 0) {
                 userDetails.courses[i].progressPercentage = 100;
             } else {
                 // To make it up to 2 decimal point
                 const multiplier = Math.pow(10, 2);
-                userDetails.courses[i].progressPercentage = Math.round((courseProgressCount / SubsectionLength) * 100 * multiplier) / multiplier;
+                userDetails.courses[i].progressPercentage =
+                    Math.round((completedVideosCount / SubsectionLength) * 100 * multiplier) / multiplier;
             }
         }
 
@@ -257,7 +285,7 @@ exports.getEnrolledCourses = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("error in getting enrolled courses");
+        console.log("error in getting enrolled courses", error);
         return res.status(500).json({
             success: false,
             message: "Unable to get enrolled courses",

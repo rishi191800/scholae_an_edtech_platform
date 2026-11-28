@@ -18,7 +18,7 @@ exports.resetPasswordToken = async (req, res) => {
         // checking if user exits or not using this email
         const userData = await User.findOne({ email });
         if (!userData) {
-            return res.status(403).json({
+            return res.status(404).json({
                 success: false,
                 message: "user doesn't exits"
             });
@@ -27,7 +27,7 @@ exports.resetPasswordToken = async (req, res) => {
         // creating unique token for reseting password using crypto (buit-in node module)
         const token = crypto.randomUUID();
         // now update userDetails and add token and resetPasswordExpires in database
-        const updatedUserData = await User.findOneAndUpdate({ email }, { token: token, resetPasswordExpires: Date.now() + 5 * 60 * 1000 }, { new: true });
+        const updatedUserData = await User.findOneAndUpdate({ email }, { token: token, resetPasswordExpires: Date.now() + 5 * 60 * 100 }, { new: true });
         // if updatedUserData not found
         if (!updatedUserData) {
             return res.status(400).json({
@@ -38,7 +38,14 @@ exports.resetPasswordToken = async (req, res) => {
         // now generate link to reset password
         const resetPasswordLink = `http://localhost:3000/update-password/${token}`;
         // send mail along with resetPasswordLink
-        await mailSender(updatedUserData.email, "Reset Your Password through the given link", `Reset Password Link: ${resetPasswordLink}`);
+        const mailResponse = await mailSender(updatedUserData.email, "Reset Your Password through the given link", `Reset Password Link: ${resetPasswordLink}`);
+        console.log("mailResponse is ", mailResponse)
+        if (!mailResponse) {
+            return res.status(400).json({
+                success: false,
+                message: "Unable to send mail"
+            });
+        }
         // all things are done now return response 200
         return res.status(200).json({
             success: true,
