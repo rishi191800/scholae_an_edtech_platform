@@ -271,4 +271,4 @@ This project is licensed under the ISC License.
 
 ---
 
-<p align="center">Made with ❤️ by <strong>Rishikesh Kumar</strong></p>
+<p align="center">Made with ❤️ by <strong>Rishikesh Kumar under the guidance of Love Babbar</strong></p>
