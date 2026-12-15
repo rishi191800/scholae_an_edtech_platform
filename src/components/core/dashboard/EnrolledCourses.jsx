@@ -55,10 +55,20 @@ const EnrolledCourses = () => {
                                         </div>
                                     </div>
                                     <div className="w-1/4 px-2 py-3">{course.totalDuration}</div>
-                                    <div className="flex w-1/5 flex-col gap-2 px-2 py-3">
-                                        <p>Progress: {course?.progressPercentage || 0}%</p>
-                                        {/* progress bar */}
-                                        {/* <ProgressBar completed={course?.progressPercentage || 0} height="8px" width="100%" isLabelVisible={false} /> */}
+                                    <div className="flex flex-1 flex-col gap-2 px-4 py-3">
+                                        <div className="flex items-center justify-between">
+                                            <p className="text-sm font-medium text-richblack-200">
+                                                Course Progress
+                                            </p>
+                                            <p className="text-sm font-bold text-green-400">
+                                                {Math.round(course?.progressPercentage || 0)}%
+                                            </p>
+                                        </div>
+                                        <div className="h-3 w-full overflow-hidden rounded-full bg-richblack-700">
+                                            <div className="h-full rounded-full bg-gradient-to-r from-green-600 via-green-500 to-emerald-400 transition-all duration-700 ease-out"
+                                                style={{width: `${Math.min(100, Math.max(0, Number(course?.progressPercentage) || 0))}%`}}
+                                            />
+                                        </div>
                                     </div>
                                 </div>
                             ))

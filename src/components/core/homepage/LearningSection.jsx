@@ -18,7 +18,7 @@ const LearningSection = () => {
           <img src={planYourLesson} alt="" className="object-contain  lg:-ml-36 lg:-mt-5 -mt-16" />
         </div>
         <div>
-          <CTAButton active={true} timezonel to={"/signup"} text={"Learn More"} />
+          <CTAButton active={true} to={"/signup"} text={"Learn More"} />
         </div>
       </div>
     </div>

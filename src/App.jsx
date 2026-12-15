@@ -25,6 +25,8 @@ import Cart from './components/core/dashboard/cart';
 import EditCourse from './components/core/dashboard/EditCourse';
 import Catalog from './pages/Catalog';
 import CourseDetails from './pages/CourseDetails';
+import VideoDetails from './components/core/viewCourse/VideoDetails'
+import Instructor from './components/core/dashboard/instructorDashboard/Instructor';
 
 function App() {
 
@@ -68,7 +70,7 @@ function App() {
           {/* Route only for Instructors */}
           {user?.accountType === ACCOUNT_TYPE.INSTRUCTOR && (
             <>
-              {/* <Route path="dashboard/instructor" element={<Instructor />} /> */}
+              <Route path="dashboard/instructor" element={<Instructor />} />
               <Route path="dashboard/my-courses" element={<MyCourses />} />
               <Route path="dashboard/add-course" element={<AddCourse />} />
               <Route path="dashboard/edit-course/:courseId" element={<EditCourse />} />
@@ -88,8 +90,7 @@ function App() {
         <Route element={<PrivateRoute><ViewCourse /></PrivateRoute>}>
           {user?.accountType === ACCOUNT_TYPE.STUDENT && (
             <>
-              <Route path="view-course/:courseId/section/:sectionId/sub-section/:subSectionId" element={<ViewCourse />} />
-              <Route path="view-course/:courseId" element={<ViewCourse />} />
+              <Route path="view-course/:courseId/section/:sectionId/sub-section/:subSectionId" element={<VideoDetails />} />
             </>
           )}
         </Route>

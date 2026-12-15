@@ -41,12 +41,13 @@ export const courseEndpoints = {
   PUBLISH_COURSE_API: BASE_URL + "/course/publishCourse",
   GET_FULL_COURSE_DETAILS_AUTHENTICATED: BASE_URL + "/course/getFullCourseDetails",
   LECTURE_COMPLETION_API: BASE_URL + "/course/updateCourseProgress",
-  CREATE_RATING_API: BASE_URL + "/course/createRating",
 }
 
 // RATINGS AND REVIEWS
 export const ratingsEndpoints = {
-  REVIEWS_DETAILS_API: BASE_URL + "/course/getReviews",
+  GET_ALL_RATING_API: BASE_URL + "/course/getReviews",
+  CREATE_RATING_API: BASE_URL + "/course/createRating",
+  GET_AVERAGE_RATING_API: BASE_URL + "/course/getAverageRating",
 }
 
 // CATAGORIES API

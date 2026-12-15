@@ -80,7 +80,10 @@ export async function getInstructorData(token) {
       Authorization: `Bearer ${token}`,
     })
     console.log("GET_INSTRUCTOR_DATA_API API RESPONSE............", response)
-    result = response?.data?.courses
+     if(!response?.data?.success){
+      throw new Error(response.data.message)
+    }
+    result = response?.data
   } catch (error) {
     console.log("GET_INSTRUCTOR_DATA_API API ERROR............", error)
     toast.error("Could Not Get Instructor Data")

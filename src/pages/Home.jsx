@@ -9,6 +9,7 @@ import LearningSection from '../components/core/homepage/LearningSection';
 import InstructorSection from '../components/core/homepage/InstructorSection';
 import Footer from '../components/common/Footer';
 import ExploreMore from '../components/core/homepage/ExploreMore';
+import ReviewSlider from '../components/common/ReviewSlider';
 
 const Home = () => {
     return (
@@ -87,7 +88,7 @@ const Home = () => {
                         <div className="text-4xl font-semibold lg:w-[45%] ">
                             <h2>Get the skills you need for a <HighlightText text={"job that is in demand"} /> </h2>
                         </div>
-                            {/* right section */}
+                        {/* right section */}
                         <div className="flex flex-col items-start gap-10 lg:w-[40%]">
                             <p className='text-[16px]'>The modern StudyNotion is the dictates its own terms. Today, to be a competitive specialist requires more than professional skills.</p>
                             <CTAButton active={true} text={"Learn More"} to={"/signup"} />
@@ -99,13 +100,15 @@ const Home = () => {
             </section>
 
 
-            {/* Section 3 */}
-            <section className="relative mx-auto my-20 flex w-11/12 max-w-maxContent flex-col items-center justify-between gap-8 bg-richblack-900 text-white">
-                <InstructorSection  />
+            {/* Section 3 - Testimonials */}
+            <section className="relative w-full overflow-hidden bg-richblack-900 py-20 text-white">
+                <div className="mx-auto flex w-11/12 max-w-maxContent flex-col items-center gap-12">
+                    <InstructorSection />
+                    <div className="testimonial-section p-10 w-full"><ReviewSlider /></div>
+                </div>
             </section>
-
             {/* Footer */}
-            <Footer  />
+            <Footer />
         </div>
     )
 }

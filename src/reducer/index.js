@@ -1,14 +1,18 @@
 import { combineReducers } from "@reduxjs/toolkit";
 import authReducer from '../slice/authSlice';
-import profielReducer from '../slice/profileSlice';
+import profileReducer from '../slice/profileSlice';
 import cartReducer from '../slice/cartSlice';
 import courseReducer from '../slice/courseSlice';
+import viewCourseReducer from '../slice/viewCourseSlice';
+import ratingAndReviewReducer from '../slice/ratingAndReviewSlice';
 
 const rootReducer = combineReducers({
     auth: authReducer,
-    profile: profielReducer,
+    profile: profileReducer,
     cart: cartReducer,
     course: courseReducer,
+    viewCourse: viewCourseReducer,
+    ratingAndReview: ratingAndReviewReducer
 });
 
 export default rootReducer;
