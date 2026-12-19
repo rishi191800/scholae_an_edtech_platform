@@ -20,11 +20,11 @@ exports.createRating = async(req, res) => {
         if(!rating || !review || !courseId || !id){
             return res.status(401).json({
                 success: false,
-                message: "All fields are rerquired"
+                message: "All fields are required"
             });
         }
         // fetching if the user is enrolled in the course or not
-        const userEnrolled = await Course.findById({_id: courseId}, {studentsEnrolled: {$elemMatch: {$eq: id}}});
+        const userEnrolled = await Course.findById({_id: courseId, studentsEnrolled: {$elemMatch: {_id: id}}});
         // validating userEnrolled
         if(!userEnrolled){
             return res.status(401).json({
@@ -32,7 +32,7 @@ exports.createRating = async(req, res) => {
                 message: "User is not enrolled in the course"
             });
         }
-        // fetching if user has already reviewd or not
+        // fetching if user has already reviewed or not
         const reviewDetails = await RatingAndReviews.findOne({user: id, course: courseId});
         // validating reviewDetials
         if(reviewDetails){

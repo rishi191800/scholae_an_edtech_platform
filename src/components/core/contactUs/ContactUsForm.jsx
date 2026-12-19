@@ -27,6 +27,14 @@ const ContactUsForm = () => {
             reset({firstName: "", lastName: "", email: "", message: "", phoneNumber: ""})
         }
     },[isSubmitSuccessful, reset])
+
+    if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
     return (
         <form className="flex flex-col gap-7" onSubmit={handleSubmit(submitHandler)}>
             <div className="flex flex-col gap-5 lg:flex-row">

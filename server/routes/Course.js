@@ -5,11 +5,11 @@ const express = require('express');
 const router = express.Router();
 
 // importing course controllers
-const {createCourse, getAllCourses, editCourse, getCourseDetails, deleteCourse, getInstructorCourses, publishCourse, getFullCourseDetails} = require('../controllers/Course');
+const {createCourse, getAllCourses, editCourse, getCourseDetails, getInstructorCourses, getFullCourseDetails, deleteCourse, changeCourseStatus} = require('../controllers/Course');
 const { updateCourseProgress, getProgressPercentage } = require('../controllers/CourseProgress');
 
 // importing category controllers
-const {createCategory, getAllCategories, categoryPageDetails} = require('../controllers/Category');
+const {createCategory, getAllCategories, categoryPageDetails, deleteCategory, updateCategory} = require('../controllers/Category');
 
 // importing section controllers
 const {createSection, updateSection, deleteSection} = require('../controllers/Section');
@@ -21,7 +21,7 @@ const {createSubSection, updateSubSection, deleteSubSection} = require('../contr
 const {createRating, getAverageRating, getAllRating} = require('../controllers/RatingAndReviews');
 
 // importing middleware for authorization
-const {auth, isStudent, isInstructor, isAdmin} = require('../middlewares/auth');
+const {auth, isStudent, isInstructor, isAdmin, isAdminOrInstructor} = require('../middlewares/auth');
 
 
 // -------------------------- courses routes --------------------------
@@ -42,8 +42,9 @@ router.post('/updateSubSection', auth, isInstructor, updateSubSection);
 // delete sub section only can be deleted by instructor
 router.post('/deleteSubSection', auth, isInstructor, deleteSubSection);
 // get instructor course details only when user is an instructor
-// publish course only can be published by instructor
-router.post('/publishCourse', auth, isInstructor, publishCourse);
+// change course status only can be changed by admin
+router.post('/changeCourseStatus', auth, isAdminOrInstructor, changeCourseStatus);
+// get instructor courses only when user is an instructor
 router.get('/getInstructorCourses', auth, isInstructor, getInstructorCourses); 
 // get all courses
 router.get('/getAllCourses', getAllCourses);
@@ -55,12 +56,17 @@ router.post("/getFullCourseDetails", auth, getFullCourseDetails)
 router.post("/updateCourseProgress", auth, isStudent, updateCourseProgress)
 // To get Course Progress
 router.post("/getProgressPercentage", auth, isStudent, getProgressPercentage)
-// delete course only can be deleted by instructor
-router.delete('/deleteCourse', auth, isInstructor, deleteCourse);
+// delete course only can be deleted by instructor and admin
+// router.delete('/deleteCourse', auth, isInstructor, deleteCourse);
+router.delete('/deleteCourse', auth, isAdminOrInstructor, deleteCourse);
 
 // -------------------------- category routes (Only for admin) --------------------------
 // create category only can be created by admin
 router.post('/createCategory', auth, isAdmin, createCategory);
+// edit category only can be edited by admin
+router.put('/updateCategory', auth, isAdmin,updateCategory);
+// delete category only can be deleted by admin
+router.delete('/deleteCategory', auth, isAdmin, deleteCategory);
 // get all categories open route (accessible for all)
 router.get('/getAllCategories', getAllCategories);
 // get category page details open route (accessible for all)

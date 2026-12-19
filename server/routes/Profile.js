@@ -4,10 +4,10 @@ const express = require('express');
 const router = express.Router();
 
 // importing profile controllers
-const {updateProfile, getAllUserDetails, deleteProfile, updateProfilePicture, getEnrolledCourses, instructorDashboard} = require('../controllers/Profile');
+const {updateProfile, getAllUserDetails, deleteProfile, updateProfilePicture, getEnrolledCourses, instructorDashboard, adminDashboard} = require('../controllers/Profile');
 
 // importing middleware 
-const {auth, isStudent, isInstructor} = require('../middlewares/auth');
+const {auth, isStudent, isInstructor, isAdmin} = require('../middlewares/auth');
 
 
 // -------------------------- profile routes --------------------------
@@ -21,9 +21,10 @@ router.delete('/deleteProfile', auth, deleteProfile);
 router.put('/updateProfilePicture', auth, updateProfilePicture);
 // get enrolled courses route for students only
 router.get('/getEnrolledCourses', auth, isStudent, getEnrolledCourses);
-// get instructor dashbaord
+// get instructor dashboard
 router.get('/instructorDashboard', auth, isInstructor, instructorDashboard);
-
+// get admin dashboard
+router.get('/adminDashboard', auth, isAdmin, adminDashboard);
 
 // exporting router
 module.exports = router; 

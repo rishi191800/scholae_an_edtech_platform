@@ -28,12 +28,12 @@ const EditCourse = () => {
       }, [])
 
     if (loading) {
-    return (
-      <div className="grid flex-1 place-items-center">
-        <div className="spinner"></div>
-      </div>
-    )
-  }
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
 
     return (
         <div className="mb-14 text-3xl font-medium text-richblack-5">

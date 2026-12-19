@@ -17,10 +17,10 @@ const Sidebar = () => {
 
     if (profileLoading || authLoading) {
         return (
-            <div className="grid h-[calc(100vh-3.5rem)] min-w-[220px] items-center border-r-[1px] border-r-richblack-700 bg-richblack-800">
-                <div className="spinner"></div>
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
             </div>
-        )
+        );
     }
 
     return (

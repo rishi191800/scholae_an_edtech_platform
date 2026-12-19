@@ -32,6 +32,14 @@ const CoursesTable = ({ courses, setCourses }) => {
     setLoading(false);
   };
 
+  if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
+
   return (
     <>
       <Table>
@@ -87,17 +95,17 @@ const CoursesTable = ({ courses, setCourses }) => {
                     <p className="text-[12px] text-white">
                       Created: {formattedDate(course.createdAt)}
                     </p>
-                    {course.status === COURSE_STATUS.DRAFT ? (
+                    {course.status === COURSE_STATUS.DRAFT || course.status === COURSE_STATUS.PENDING_REVIEW ? (
                       <p className="flex w-fit flex-row items-center gap-2 rounded-full bg-richblack-700 px-2 py-[2px] text-[12px] font-medium text-pink-100">
                         <HiClock size={14} />
-                        Drafted
+                        {course?.status}
                       </p>
                     ) : (
                       <div className="flex w-fit flex-row items-center gap-2 rounded-full bg-richblack-700 px-2 py-[2px] text-[12px] font-medium text-yellow-100">
                         <div className="flex h-3 w-3 items-center justify-center rounded-full bg-yellow-100 text-richblack-700">
                           <FaCheck size={8} />
                         </div>
-                        Published
+                        {course?.status}
                       </div>
                     )}
                   </div>

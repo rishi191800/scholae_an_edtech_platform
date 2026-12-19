@@ -5,7 +5,7 @@ import { apiConnector } from "../apiConnector"
 import { profileEndpoints } from "../apis"
 import { logout } from "./authAPI"
 
-const {GET_USER_DETAILS_API, GET_USER_ENROLLED_COURSES_API, GET_INSTRUCTOR_DATA_API} = profileEndpoints
+const {GET_USER_DETAILS_API, GET_USER_ENROLLED_COURSES_API, GET_INSTRUCTOR_DATA_API, GET_ADMIN_DATA_API} = profileEndpoints
 
 export function getUserDetails(token, navigate) {
   return async (dispatch) => {
@@ -90,4 +90,28 @@ export async function getInstructorData(token) {
   }
   toast.dismiss(toastId)
   return result
+}
+
+
+export async function getAdminDashboardData(token, filter) {
+  const toastId = toast.loading("Loading...");
+  let result = {};
+  try {
+    const response = await apiConnector(
+      "GET",
+      GET_ADMIN_DATA_API,
+      null,
+      { Authorization: `Bearer ${token}` },
+      filter ? { filter } : null
+    );
+    if(!response?.data?.success){
+      throw new Error(response?.data?.message);
+    }
+    result = response?.data?.data || {};
+  } catch (error) {
+    console.log("GET_ADMIN_DATA_API_ ERROR.........", error);
+    toast.error("Could not get Admin data");
+  }
+  toast.dismiss(toastId);
+  return result;
 }

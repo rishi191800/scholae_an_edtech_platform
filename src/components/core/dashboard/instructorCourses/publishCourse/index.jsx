@@ -1,19 +1,19 @@
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import IconBtn from "../../../../common/IconBtn";
 import { resetCourseState, setCourse, setStep } from "../../../../../slice/courseSlice";
 import {COURSE_STATUS} from '../../../../../utils/constants';
-import { publishCourse } from "../../../../../services/operations/courseDetailsAPI";
+import { changeCourseStatus } from "../../../../../services/operations/courseDetailsAPI";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 
 const PublishCourse = () => {
-    const { register, handleSubmit, setValue, getValues } = useForm();
     const dispatch = useDispatch();
     const { token } = useSelector((state) => state.auth);
     const { course } = useSelector((state) => state.course);
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    const [check, setCheck] = useState(false);
 
 
     const goBack = () => {
@@ -44,26 +44,40 @@ const PublishCourse = () => {
         navigate("/dashboard/my-courses");
     }
 
-    const onSubmitHandler = () => {
-        handleCoursePublish();
+    const onSubmitHandler = async () => {
+        // handleCoursePublish();
+
+        setLoading(true);
+        try {
+            const response = await changeCourseStatus({courseId: course._id, status: COURSE_STATUS.PENDING_REVIEW, pendingReviewMarked: true}, token);
+            console.log("course pending review status is ", response);
+            if(response){
+                toast.success("Course change status successfully")
+                goToCourses();
+            }
+        } catch (error) {
+            console.log(error);
+        }
+        setLoading(false);
     }
 
-    useEffect(() => {
-        if(course?.status === COURSE_STATUS.PUBLISHED){
-            setValue('public', true);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[])
+    if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
 
     return (
         <div className="rounded-md border-[1px] border-richblack-700 bg-richblack-800 p-6">
-            <p className="text-2xl font-semibold text-richblack-5">Publish Course</p>
-            <form onSubmit={handleSubmit(onSubmitHandler)}>
+            <p className="text-2xl font-semibold text-richblack-5">Send for admin approval</p>
+            <form onSubmit={onSubmitHandler}>
                 {/* Checkbox */}
                 <div className="my-6 mb-8">
                     <label htmlFor="public" className="inline-flex items-center text-lg">
-                        <input type="checkbox" id="public" {...register('public')} className="border-gray-300 h-4 w-4 rounded bg-richblack-500 text-richblack-400 focus:ring-2 focus:ring-richblack-5" />
-                        <span className="ml-2 text-richblack-400">Make this course as public</span>
+                        <input type="checkbox" id="public" checked = {check} onChange={(e) => setCheck(e.target.checked)} className="border-gray-300 h-4 w-4 rounded bg-richblack-500 text-richblack-400 focus:ring-2 focus:ring-richblack-5" required />
+                        <span className="ml-2 text-richblack-400">Send this course for admin approval</span>
                     </label>
                 </div>
 

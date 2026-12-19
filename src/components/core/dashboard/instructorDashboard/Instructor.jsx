@@ -21,7 +21,7 @@ const Instructor = () => {
 
     const calculateTotalStudents = () => {
         const totalStudents = instructorData?.reduce((acc, course) => {
-            return acc + course.totalStudentsEnrolled;
+            return acc + (course.totalStudentsEnrolled || 0);
         }, 0)
         return totalStudents;
     }
@@ -40,7 +40,16 @@ const Instructor = () => {
             setLoading(false);
         }
         fetchInstructorData();
-    }, [token])
+    }, [token]);
+
+    if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
+    
     return (
         <div>
             <div className="space-y-2">
@@ -110,7 +119,7 @@ const Instructor = () => {
                                                     <p className="text-xs font-medium text-richblack-300">
                                                         Rs. {course.price}
                                                     </p>
-                                                </div>``
+                                                </div>
                                             </div>
                                         </div>
                                     ))

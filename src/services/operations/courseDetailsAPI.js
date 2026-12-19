@@ -17,11 +17,14 @@ const {
   UPDATE_SUBSECTION_API,
   DELETE_SECTION_API,
   DELETE_SUBSECTION_API,
-  PUBLISH_COURSE_API,
+  CHANGE_COURSE_STATUS_API,
   GET_ALL_INSTRUCTOR_COURSES_API,
   DELETE_COURSE_API,
   GET_FULL_COURSE_DETAILS_AUTHENTICATED,
   LECTURE_COMPLETION_API,
+  CREATE_CATEGORY_API,
+  UPDATE_CATEGORY_API,
+  DELETE_CATEGORY_API
 } = courseEndpoints
 
 export const getAllCourses = async () => {
@@ -262,21 +265,21 @@ export const deleteSubSection = async (data, token) => {
   return result
 }
 
-export const publishCourse = async (data, token) => {
+export const changeCourseStatus = async (data, token) => {
   let result = null
   const toastId = toast.loading("Loading...")
   try {
-    const response = await apiConnector("POST", PUBLISH_COURSE_API, data, {
+    const response = await apiConnector("POST", CHANGE_COURSE_STATUS_API, data, {
       Authorization: `Bearer ${token}`,
     })
-    console.log("PUBLISH COURSE API RESPONSE............", response)
+    console.log("CHANGE COURSE STATUS API RESPONSE............", response)
     if (!response?.data?.success) {
-      throw new Error("Could Not Publish Course")
+      throw new Error("Could Not Change Course Status")
     }
-    toast.success("Course Published")
+    toast.success(`${response.data.data?.status} successfully`)
     result = response?.data?.data
   } catch (error) {
-    console.log("PUBLISH COURSE API ERROR............", error)
+    console.log("CHANGE COURSE STATUS API ERROR............", error)
     toast.error(error.message)
   }
   toast.dismiss(toastId)
@@ -312,11 +315,9 @@ export const fetchInstructorCourses = async (token) => {
 // delete a course
 export const deleteCourse = async (data, token) => {
   const toastId = toast.loading("Loading...")
-  console.log("course id in delete course api", data);
   try {
     const response = await apiConnector("DELETE", DELETE_COURSE_API, data, {
-      Authorization: `Bearer ${token}`,
-    })
+      Authorization: `Bearer ${token}`})
     console.log("DELETE COURSE API RESPONSE............", response)
     if (!response?.data?.success) {
       throw new Error("Could Not Delete Course")
@@ -388,4 +389,67 @@ export const markLectureAsComplete = async (data, token) => {
   }
   toast.dismiss(toastId)
   return result
+}
+
+// create category
+export const createCategory = async (data, token) => {
+  let result = null;
+  const toastId = toast.loading("Loading...");
+  try {
+    const response = await apiConnector("POST", CREATE_CATEGORY_API, data, {Authorization: `Bearer ${token}`});
+    console.log("CREATE CATEGORY API RESPONSE", response);
+    if(!response?.data?.success){
+      throw new Error(response?.data.error);
+    }
+    toast.success("Category Created");
+    result = response?.data?.data;
+  } catch (error) {
+    console.log("CREATE_CATEGORY_API ERROR .......... ", error);
+    toast.error(error.message);
+    result = false;
+  }
+  toast.dismiss(toastId);
+  return result;
+}
+
+// update category
+export const updateCategory = async (data, token) => {
+  let result = null;
+  const toastId = toast.loading("Loading...");
+  try {
+    const response = await apiConnector("PUT", UPDATE_CATEGORY_API, data, {Authorization: `Bearer ${token}`});
+    console.log("UPDATE CATEGORY API RESPONSE", response);
+    if(!response?.data?.success){
+      throw new Error(response?.data.error);
+    }
+    toast.success("Category Updated");
+    result = response?.data?.data;
+  } catch (error) {
+    console.log("UPDATE_CATEGORY_API ERROR .......... ", error);
+    toast.error(error.message);
+    result = false;
+  }
+  toast.dismiss(toastId);
+  return result;
+}
+
+// delete category
+export const deleteCategory = async (data, token) => {
+  let result = null;
+  const toastId = toast.loading("Loading...");
+  try {
+    const response = await apiConnector("DELETE", DELETE_CATEGORY_API, data, {Authorization: `Bearer ${token}`});
+    console.log("DELETE CATEGORY API RESPONSE", response);
+    if(!response?.data?.success){
+      throw new Error(response?.data.error);
+    }
+    toast.success("Category Deleted");
+    result = response?.data?.data;
+  } catch (error) {
+    console.log("DELETE_CATEGORY_API ERROR .......... ", error);
+    toast.error(error.message);
+    result = false;
+  }
+  toast.dismiss(toastId);
+  return result;
 }

@@ -18,6 +18,7 @@ import { BuyCourse } from "../services/operations/studentFeaturesAPI";
 import toast from "react-hot-toast";
 import { ACCOUNT_TYPE } from "../utils/constants";
 import { addToCart } from "../slice/cartSlice";
+import { isStudentEnrolled } from "../utils/enrollment";
 
 const CourseDetails = () => {
 
@@ -78,7 +79,11 @@ const CourseDetails = () => {
         return <Error />
     }
 
-    const { _id: course_id, courseName, courseDescription, whatYouWillLearn, courseContent, price, thumbnail, studentsEnrolled, instructor, createdAt, ratingAndReviews } = response?.data?.courseDetails;
+    const { _id: course_id, courseName, courseDescription, whatYouWillLearn, courseContent, price, thumbnail, instructor, createdAt, ratingAndReviews } = response?.data?.courseDetails;
+
+    // extracting students enrolled
+    const studentsEnrolled = response?.data?.courseDetails?.studentsEnrolled || [];
+    const isEnrolled = isStudentEnrolled(studentsEnrolled, user?._id);
 
     const handleBuyCourse = async () => {
         if (token) {
@@ -154,13 +159,13 @@ const CourseDetails = () => {
                         </div>
                         <div className="flex w-full flex-col gap-4 border-y border-y-richblack-500 py-4 lg:hidden">
                             <p className="space-x-3 pb-4 text-3xl font-semibold text-richblack-5">Rs. {price}</p>
-                            <button className="yellowButton" onClick={user && response?.data?.courseDetails?.studentsEnrolled.includes(user?._id) ? () => navigate("/dashboard/enrolled-courses") : handleBuyCourse}>
+                            <button className="yellowButton" onClick={isEnrolled ? () => navigate("/dashboard/enrolled-courses") : handleBuyCourse}>
                                 {
-                                    user && response?.data?.courseDetails?.studentsEnrolled.includes(user?._id) ? "Go to Course" : "Buy Now"
+                                    isEnrolled ? "Go to Course" : "Buy Now"
                                 }
                             </button>
                             {
-                                !user || !response?.data?.courseDetails?.studentsEnrolled.includes(user?._id) && (<button onClick={handleAddToCart} className="blackButton">Add to Cart</button>)
+                                (!user || !isEnrolled) && (<button onClick={handleAddToCart} className="blackButton">Add to Cart</button>)
                             }
                         </div>
                     </div>

@@ -7,6 +7,14 @@ import SignupForm from "./SignupForm"
 function Template({ title, description1, description2, image, formType }) {
   const { loading } = useSelector((state) => state.auth)
 
+  if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
+
   return (
     <div className="grid min-h-[calc(100vh-3.5rem)] place-items-center">
       {loading ? (

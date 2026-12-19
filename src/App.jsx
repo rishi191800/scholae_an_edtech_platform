@@ -27,6 +27,14 @@ import Catalog from './pages/Catalog';
 import CourseDetails from './pages/CourseDetails';
 import VideoDetails from './components/core/viewCourse/VideoDetails'
 import Instructor from './components/core/dashboard/instructorDashboard/Instructor';
+import AdminPanel from './pages/AdminPanel';
+import AdminDashboard from './components/core/adminDashboard/AdminDashboard';
+import ManageCategories from './components/core/adminDashboard/ManageCategories';
+import ManageUsers from './components/core/adminDashboard/ManageUsers';
+import Payments from './components/core/adminDashboard/Payments';
+import supportAndQueries from './components/core/adminDashboard/SupportAndQueries';
+import ManageCourses from './components/core/adminDashboard/ManageCourses';
+import AdminSettings from './components/core/adminDashboard/AdminSettings';
 
 function App() {
 
@@ -94,6 +102,20 @@ function App() {
             </>
           )}
         </Route>
+
+
+        {/* Admin Route */}
+        <Route element={<PrivateRoute><AdminPanel /></PrivateRoute>}>
+          <Route path='/panel/admin/dashboard' element = {<AdminDashboard/>} />
+          <Route path='/panel/admin/manageCategories' element = {<ManageCategories />} />
+          <Route path='/panel/admin/manageCourses' element = {<ManageCourses />} />
+          <Route path='/panel/admin/manageUsers' element = {<ManageUsers />} />
+          <Route path='/panel/admin/payments' element = {<Payments />} />
+          <Route path='/panel/admin/supportAndQueries' element = {<supportAndQueries />} />
+          <Route path='/panel/admin/settings' element = {<AdminSettings />} />
+        </Route>
+
+
         {/* 404 Page */}
         <Route path="*" element={<Error />} />
       </Routes>

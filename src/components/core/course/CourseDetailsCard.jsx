@@ -7,6 +7,7 @@ import { addToCart } from "../../../slice/cartSlice";
 import { BsFillCaretRightFill } from 'react-icons/bs'
 import { FaShareSquare } from "react-icons/fa";
 import copy from 'copy-to-clipboard';
+import { isStudentEnrolled } from "../../../utils/enrollment";
 
 
 const CourseDetailsCard = ({ course, setConfirmationModal, handleBuyCourse, handleAddToCart }) => {
@@ -16,6 +17,7 @@ const CourseDetailsCard = ({ course, setConfirmationModal, handleBuyCourse, hand
     const { user } = useSelector((state => state.profile));
     const { token } = useSelector((state) => state.auth);
     const { thumbnail: ThumbnailImage, price: CurrentPrice } = course;
+    const isEnrolled = isStudentEnrolled(course?.studentsEnrolled, user?._id);
 
     const handleShare = () => {
         copy(window.location.href);
@@ -38,13 +40,13 @@ const CourseDetailsCard = ({ course, setConfirmationModal, handleBuyCourse, hand
                 <div className="px-4">
                     <div className="space-x-3 pb-4 text-3xl font-semibold">Rs. {CurrentPrice}</div>
                     <div className="flex flex-col gap-4">
-                        <button className="yellowButton cursor-pointer" onClick={user && course?.studentsEnrolled.includes(user?._id) ? () => navigate("/dashboard/enrolled-courses") : handleBuyCourse}>
+                        <button className="yellowButton cursor-pointer" onClick={isEnrolled ? () => navigate("/dashboard/enrolled-courses") : handleBuyCourse}>
                             {
-                                user && course?.studentsEnrolled.includes(user?._id) ? "Go to Course" : "Buy Now"
+                                isEnrolled ? "Go to Course" : "Buy Now"
                             }
                         </button>
                         {
-                            !user || !course?.studentsEnrolled.includes(user?._id) && (<button onClick={handleAddToCart} className="blackButton">Add to Cart</button>)
+                            (!user || !isEnrolled) && (<button onClick={handleAddToCart} className="blackButton">Add to Cart</button>)
                         }
                     </div>
                     <div>

@@ -45,6 +45,7 @@ const Catalog = () => {
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     },[categoryId])
+    
 
     return (
         <div>

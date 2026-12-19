@@ -123,6 +123,7 @@ const ChangeProfilePicture = () => {
     }, [profilePicture]);
 
     // ── JSX / UI ─────────────────────────────────────────────────────────────
+
     return (
         <>
             {/* ── Main Profile Picture Card ─────────────────────────────────── */}
@@ -170,7 +171,7 @@ const ChangeProfilePicture = () => {
                             {/* "Upload" button — sends the profilePicture File to the server */}
                             <IconBtn
                                 text={loading ? "Uploading..." : "Upload"}
-                                onclick={handleFileUpload}
+                                onClick={handleFileUpload}
                             >
                                 {!loading && (
                                     <FiUpload className="text-lg text-richblack-900" />

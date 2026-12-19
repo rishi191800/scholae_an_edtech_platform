@@ -47,15 +47,22 @@ const courseSchema = new mongoose.Schema({
         type: [String],
         required: true
     }
-,    category: {
+    , category: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Category",
         required: true
     },
     studentsEnrolled: [
         {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "User",
+            student: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "User",
+                required: true
+            },
+            purchasedDate: {
+                type: Date,
+                default: Date.now,
+            },
         }
     ],
     instructions: {
@@ -63,7 +70,8 @@ const courseSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ["Draft", "Published"]
+        enum: ["Draft", "Published", "Pending Review"],
+        default: "Draft"
     },
     createdAt: {
         type: Date,

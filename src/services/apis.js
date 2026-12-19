@@ -14,6 +14,7 @@ export const profileEndpoints = {
   GET_USER_DETAILS_API: BASE_URL + "/profile/getUserDetails",
   GET_USER_ENROLLED_COURSES_API: BASE_URL + "/profile/getEnrolledCourses",
   GET_INSTRUCTOR_DATA_API: BASE_URL + "/profile/instructorDashboard",
+  GET_ADMIN_DATA_API: BASE_URL + "/profile/adminDashboard",
 }
 
 // STUDENTS ENDPOINTS
@@ -38,9 +39,12 @@ export const courseEndpoints = {
   DELETE_SECTION_API: BASE_URL + "/course/deleteSection",
   DELETE_SUBSECTION_API: BASE_URL + "/course/deleteSubSection",
   DELETE_COURSE_API: BASE_URL + "/course/deleteCourse",
-  PUBLISH_COURSE_API: BASE_URL + "/course/publishCourse",
+  CHANGE_COURSE_STATUS_API: BASE_URL + "/course/changeCourseStatus",
   GET_FULL_COURSE_DETAILS_AUTHENTICATED: BASE_URL + "/course/getFullCourseDetails",
   LECTURE_COMPLETION_API: BASE_URL + "/course/updateCourseProgress",
+  CREATE_CATEGORY_API: BASE_URL + "/course/createCategory",
+  DELETE_CATEGORY_API: BASE_URL + "/course/deleteCategory",
+  UPDATE_CATEGORY_API: BASE_URL + "/course/updateCategory",
 }
 
 // RATINGS AND REVIEWS

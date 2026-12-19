@@ -28,7 +28,7 @@ exports.createCourse = async (req, res) => {
         const { courseName, courseDescription, whatYouWillLearn, price, category, tag, status = "Draft", instructions } = req.body;
         // fetching user id 
         const { id } = req.user;
-        // fetching coruse thumbnailImage
+        // fetching course thumbnailImage
         const thumbnailImage = req.files ? req.files.thumbnailImage : null;
         // validating data
         if (!courseName || !courseDescription || !whatYouWillLearn || !price || !thumbnailImage || !category || !tag || !status || !id || !instructions) {
@@ -38,7 +38,7 @@ exports.createCourse = async (req, res) => {
             });
         }
 
-        // fetching instructor details so that in course seciton i can add instructor id
+        // fetching instructor details so that in course section i can add instructor id
         const instructorDetails = await User.findById({ _id: id });
         // validating instructor details and the account belongs to instructor or not
         if (!instructorDetails || instructorDetails.accountType !== "Instructor") {
@@ -47,9 +47,9 @@ exports.createCourse = async (req, res) => {
                 message: "Instructor not found"
             });
         }
-        // fetching category details, note - the actual category which is recieved in the body is id not actual category value for further details see course schema.
+        // fetching category details, note - the actual category which is received in the body is id not actual category value for further details see course schema.
         const categoryDetails = await Category.findById({ _id: category });
-        // validating categorydetails
+        // validating category details
         if (!categoryDetails) {
             return res.status(401).json({
                 success: false,
@@ -226,7 +226,7 @@ exports.editCourse = async (req, res) => {
 exports.getAllCourses = async (req, res) => {
     try {
         // fetching all courses from the database
-        const allCoursesDetails = await Course.find({}, { courseName: true, courseDescription: true, instructor: true, thumbnail: true, price: true, ratingAndReviews: true, studentsEnrolled: true }).populate('instructor').exec();
+        const allCoursesDetails = await Course.find({}).populate('instructor').select({ courseName: true, courseDescription: true, instructor: true, thumbnail: true, price: true, ratingAndReviews: true, studentsEnrolled: true }).exec();
         // validating all courses details
         if (!allCoursesDetails) {
             return res.status(401).json({
@@ -303,7 +303,7 @@ exports.getCourseDetails = async (req, res) => {
 exports.deleteCourse = async (req, res) => {
     try {
         // fetching courseId
-        const { courseId } = req.body;
+        const { courseId } = req.body || req.query || req.params;
         // fetching user id
         const { id } = req.user;
         // validating course id
@@ -314,7 +314,7 @@ exports.deleteCourse = async (req, res) => {
             });
         }
         // fetching courseDetails
-        const courseDetails = await Course.findById({ _id: courseId }).populate({ path: "courseContent", populate: { path: "subSection" } }).populate("ratingAndReviews").populate('studentsEnrolled').exec();
+        const courseDetails = await Course.findById({ _id: courseId }).populate({ path: "courseContent", populate: { path: "subSection" } }).populate("ratingAndReviews").populate({ path: "studentsEnrolled" }).exec();
         // validating courseDetails
         if (!courseDetails) {
             return res.status(401).json({
@@ -343,17 +343,26 @@ exports.deleteCourse = async (req, res) => {
             // now delete section also
             await Section.findByIdAndDelete({ _id: sectionDetails._id });
         }
-        // finding studentEnrolled length
-        const studentsEnrolledLength = courseDetails.studentsEnrolled.length;
-        // now unenroll all the student from the course
-        // Does this required to be done ? 
-        for (let index = 0; index < studentsEnrolledLength; index++) {
-            const updatedCourseDetails = await Course.findByIdAndUpdate({ _id: courseDetails._id }, { $pull: { studentsEnrolled: courseDetails.studentsEnrolled[index]._id } }, { returnDocument: "after" });
-            // validating updatedCourseDetails
-            if (!updatedCourseDetails) {
+        // Unenroll all students and remove the course from each student's courses list
+        const enrolledStudents = courseDetails.studentsEnrolled || [];
+        for (const enrollment of enrolledStudents) {
+            const studentId = enrollment?.student?._id || enrollment?.student || enrollment;
+            if (!studentId) continue;
+            // removing all the student from the course
+            const updatedCourseProgress = await Course.findByIdAndUpdate({ _id: courseId }, { $pullAll: { studentsEnrolled: studentId } }, { new: true });
+            // validating updatedCourseProgress
+            if (!updatedCourseProgress) {
                 return res.status(401).json({
                     success: false,
-                    message: "Unable to unenroll students from the course"
+                    message: "Unable to remove students from the course"
+                });
+            }
+            // removing course from students list
+            const updatedStudent = await User.findByIdAndUpdate({ _id: studentId }, { $pull: { courses: courseId } }, { returnDocument: "after" });
+            if (!updatedStudent) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Unable to delete course from student account"
                 });
             }
         }
@@ -364,30 +373,18 @@ exports.deleteCourse = async (req, res) => {
             await RatingAndReviews.findByIdAndDelete({ _id: courseDetails.ratingAndReviews[index]._id });
         }
         // after deleting everything from the course now delete courses from the instructor account
-        const updatedInstructor = await User.findByIdAndUpdate({ _id: id }, {$pull: {courses: courseId}}, {returnDocument: "after"});
+        const updatedInstructor = await User.findByIdAndUpdate({ _id: id }, { $pull: { courses: courseId } }, { returnDocument: "after" });
         // validating updatedInstructor
-        if(!updatedInstructor){
+        if (!updatedInstructor) {
             return res.status(401).json({
                 success: false,
                 message: "Unable to update user details"
             });
         }
-        // delete courses from the students account
-        // Note: during development this was found to be not required but in tasting phase and in production, it's good to keep it for the sake of user experience.
-        for(let i = 0; i < studentsEnrolledLength; i++){
-            const updatedStudents = await User.findByIdAndUpdate({_id: courseDetails?.studentsEnrolled[i]._id}, {$pull: {courses: courseId}}, {returnDocument: 'after'});
-            // validating updatedStudents
-            if(!updatedStudents){
-                return res.status(401).json({
-                    success: false,
-                    message: "Unable to delete course from student account"
-                });
-            }
-        }
         // now finally delete course
         const deletedCourseDetails = await Course.findByIdAndDelete({ _id: courseId });
         // validating deletedCourseDetails
-        if(!deletedCourseDetails){
+        if (!deletedCourseDetails) {
             return res.status(401).json({
                 success: false,
                 message: "Unable to delete course"
@@ -457,17 +454,18 @@ exports.getInstructorCourses = async (req, res) => {
 
 
 // creating a function to publish course
-exports.publishCourse = async (req, res) => {
+exports.changeCourseStatus = async (req, res) => {
     try {
-        const { courseId, status } = req.body;
-        if (!courseId || !status) {
+        // fetching user details
+        const { courseId, status, pendingReviewMarked = false } = req.body;
+        // fetching user id
+        const { id } = req.user;
+        // validating course id and status
+        if (!courseId || !status || !id) {
             return res.status(401).json({
                 success: false,
                 message: "Course id or status not found"
             });
-        }
-        if (status === false) {
-            return;
         }
         const courseDetails = await Course.findById({ _id: courseId });
         if (!courseDetails) {
@@ -476,12 +474,61 @@ exports.publishCourse = async (req, res) => {
                 message: "Course details not found"
             });
         }
-        courseDetails.status = "Published";
-        await courseDetails.save();
+        let updateCourseDetails = null;
+        // if course is marked as pending review
+        if (status === "Pending Review" && pendingReviewMarked === true) {
+            console.log("pending course and marked true")
+            updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Pending Review" }, { returnDocument: "after" });
+            // if course is not marked as pending review
+            if (!updateCourseDetails) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Unable to mark course as pending review"
+                });
+            }
+        }
+        else if (status === "Pending Review") {
+            console.log("pending course but marked false default")
+            updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Published" }, { returnDocument: "after" });
+            // if course is not marked as pending review
+            if (!updateCourseDetails) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Unable to mark course as published"
+                });
+            }
+        }
+        // check if course status draft
+        if (status === "Draft") {
+            console.log("inside draft course")
+            // publish the course
+            updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Published" }, { returnDocument: "after" });
+            // if course is not published 
+            if (!updateCourseDetails) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Unable to publish course"
+                });
+            }
+        }
+        else if (status === "Published") {
+            console.log("inside published course")
+            // unpublish the course
+            updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Draft" }, { returnDocument: "after" });
+            // if course is not published 
+            if (!updateCourseDetails) {
+                return res.status(401).json({
+                    success: false,
+                    message: "Unable to unpublish course"
+                });
+            }
+        }
+
+        // everything is done now return res 200 ok
         return res.status(200).json({
             success: true,
-            message: "Course published successfully",
-            data: courseDetails
+            message: `Course ${status === "Draft" ? "published" : status === "Published" ? "Unpublished" : status === "Pending Review" ? "Published" : "Pending Review"} successfully`,
+            data: updateCourseDetails
         });
     } catch (error) {
         console.log(error);

@@ -115,6 +115,15 @@ const VideoDetails = () => {
         }
     };
 
+
+    if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
+
     return (
         <div className="flex flex-col gap-5 text-white">
             {
@@ -130,11 +139,11 @@ const VideoDetails = () => {
                                     <div className="flex flex-col justify-center items-center gap-y-3">
                                         {
                                             !completedLectures.includes(subSectionId) && (
-                                                <IconBtn disabled={loading} onclick={() => handleLectureCompletion()} text={!loading ? "Mark As Completed" : "Loading..."} customClasses="text-xl max-w-max px-4 mx-auto" />
+                                                <IconBtn disabled={loading} onClick={() => handleLectureCompletion()} text={!loading ? "Mark As Completed" : "Loading..."} customClasses="text-xl max-w-max px-4 mx-auto" />
                                             )
                                         }
 
-                                        <IconBtn disabled={loading} onclick={() => {
+                                        <IconBtn disabled={loading} onClick={() => {
                                             if (playerRef?.current) {
                                                 // set the current time of the video to 0
                                                 playerRef.current.currentTime = 0;

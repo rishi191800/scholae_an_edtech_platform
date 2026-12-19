@@ -26,6 +26,14 @@ const EnrolledCourses = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
+    if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
+
     return (
         <>
             <div className="text-3xl text-richblack-50">Enrolled Courses</div>

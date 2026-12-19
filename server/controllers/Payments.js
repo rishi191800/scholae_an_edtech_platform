@@ -43,8 +43,12 @@ exports.capturePayment = async (req, res) => {
                     })
                 }
                 // checking if the user has already purchased the course or not
-                const uid = new mongoose.Types.ObjectId(id);
-                if (course.studentsEnrolled.includes(uid)) {
+                const isAlreadyEnrolled = (course.studentsEnrolled || []).some(
+                    (enrollment) =>
+                        enrollment?.student?.toString() === id.toString() ||
+                        enrollment?.toString() === id.toString()
+                );
+                if (isAlreadyEnrolled) {
                     return res.status(200).json({
                         success: false,
                         message: "You have already purchased this course",
@@ -105,6 +109,7 @@ exports.verifyPayment = async (req, res) => {
         const razorpay_payment_id = req.body?.razorpay_payment_id;
         const razorpay_signature = req.body?.razorpay_signature;
         const courses = req.body?.courses;
+        console.log("Printing courses in verify payment ", courses);
         const { id } = req.user;
         // validating all the fetched values
         if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !courses || !id) {
@@ -131,9 +136,10 @@ exports.verifyPayment = async (req, res) => {
         let user;
         let course;
         for (let i = 0; i < courses.length; i++) {
-            user = await User.findByIdAndUpdate(uid, { $push: { courses: courses[i] } }, { new: true });
+            user = await User.findByIdAndUpdate(uid, { $push: { courses: courses[i] } }, { returnDocument: 'after' });
             // updating the courses student list
-            course = await Course.findByIdAndUpdate(courses[i], { $push: { studentsEnrolled: uid } }, { new: true });
+            course = await Course.findByIdAndUpdate({_id: courses[i]}, { $push: { studentsEnrolled: { student: uid, purchasedDate: new Date() } } }, { new: true });
+            console.log("printing user and course in verify payment after updating", user, course);
             // validating if user and course are found or not
             if (!user || !course) {
                 return res.status(404).json({
@@ -143,7 +149,7 @@ exports.verifyPayment = async (req, res) => {
             }
             // creating course progress of all the courses
             const courseProgressDetails = await CourseProgress.create({courseId: courses[i], userId: uid});
-            // validing courseProgressDetails
+            // validating courseProgressDetails
             if(!courseProgressDetails){
                 return res.status(400).json({
                     success: false,
@@ -152,7 +158,7 @@ exports.verifyPayment = async (req, res) => {
             }
         }
         // send mail to user
-        const emailResponse = await mailSender(user.email, "Congratulation for purchasing the course", courseEnrollmentEmail(course.title, user.firstName));
+        const emailResponse = await mailSender(user.email, "Congratulation for purchasing the course", courseEnrollmentEmail(course.courseName, user.firstName));
         // validating if the mail is sent or not
         if (!emailResponse) {
             return res.status(500).json({
@@ -251,6 +257,7 @@ exports.verifyPayment = async (req, res) => {
 
 
 // creating a function to verify signature so that the payment was done by actual student and enrolled into the courses
+
 exports.verifySignature = async (req, res) => {
     try {
         // fetching webhook secret from environement variable
@@ -292,7 +299,7 @@ exports.verifySignature = async (req, res) => {
             });
         }
         // fetch the course and enroll the student in the course
-        const courseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { $push: { studentsEnrolled: id } }, { new: true });
+        const courseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { $push: { studentsEnrolled: {student: id}} }, { new: true });
         // validating courseDetails
         if (!courseDetails) {
             return res.status(401).json({
@@ -321,7 +328,7 @@ exports.verifySignature = async (req, res) => {
         // now all things are done return res 200
         return res.status(200).json({
             success: true,
-            message: "You have successfully purchased the coruse and enrolled the course",
+            message: "You have successfully purchased the course and enrolled the course",
             data: { courseDetails, updatedUserDetails }
         });
     } catch (error) {

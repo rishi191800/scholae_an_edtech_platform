@@ -13,7 +13,7 @@ const profileRoute = require('./routes/Profile');
 // importing course route
 const courseRoute = require('./routes/Course');
 // importing cloudinary connect 
-const {cloudinaryConnect} = require('./config/cloudinary');
+const { cloudinaryConnect } = require('./config/cloudinary');
 // importing cors
 const cors = require('cors');
 // importing express file uploader for uploading file 
@@ -24,16 +24,17 @@ const cookieParser = require('cookie-parser');
 // creating an instance of express 
 const app = express();
 // fetching environment variable for port 
-const port  = process.env.PORT || 4000;
+const port = process.env.PORT || 4000;
 
 // adding express json middleware
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 // adding cookieParser middleware
 app.use(cookieParser());
 // adding cors middleware
-app.use(cors({origin: `http://localhost:5173`, credentials: true}));
+app.use(cors({ origin: `http://localhost:5173`, credentials: true }));
 // adding file uploader middleware
-app.use(fileUploader({useTempFiles: true, tempFileDir: "/tmp/"}));
+app.use(fileUploader({ useTempFiles: true, tempFileDir: "/tmp/" }));
 
 // connect to cloudinary
 cloudinaryConnect();
@@ -46,7 +47,7 @@ app.use("/api/v1/profile", profileRoute);
 app.use("/api/v1/course", courseRoute);
 // payment base routes
 app.use("/api/v1/payment", paymentRoute);
- 
+
 
 // creating default route
 app.get("/", (req, res) => {

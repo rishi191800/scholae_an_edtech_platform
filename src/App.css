@@ -25,6 +25,23 @@ body {
   --color-richblack-900: #000814;
 }
 
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-richblack-800);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-richblack-800);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+td::after{
+  content: "" !important;
+}
+
 .spinner {
   width: 56px;
   height: 56px;

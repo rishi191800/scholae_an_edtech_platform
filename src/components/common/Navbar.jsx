@@ -59,13 +59,30 @@ const Navbar = () => {
         return matchPath({ path: route }, location.pathname);
     }
 
+    if (loading) {
+        return (
+            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+            </div>
+        );
+    }
+
     return (
         <div className='flex h-14 items-center justify-center border-b-[1px] border-b-richblue-700'>
             <div className='flex w-11/12 max-w-maxContent items-center justify-between'>
-                {/* adding navbar logo */}
-                <Link to={"/"}>
-                    <img src={logo} alt="Logo" width={160} height={42} loading='lazy' />
-                </Link>
+                <div className='flex items-center justify-center gap-x-3'>
+                    {/* adding navbar logo */}
+                    <Link to={"/"} className='cursor-pointer'>
+                        <img src={logo} alt="Logo" width={160} height={42} loading='lazy' />
+                    </Link>
+
+                    {/* if admin login then show admin sign */}
+                    {
+                        user && user?.accountType === ACCOUNT_TYPE.ADMIN && (
+                            <span className='bg-yellow-50 px-2 py-1 rounded-xl font-bold text-xs'>ADMIN</span>
+                        )
+                    }
+                </div>
 
                 {/* nav links */}
                 <nav>

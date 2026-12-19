@@ -2,7 +2,7 @@
 const jwt = require('jsonwebtoken');
 // importing dotenv for environment variable
 require('dotenv').config();
-// importing user schema for identificaton wheather user is admin or instructor or studnet
+// importing user schema for identification weather user is admin or instructor or student
 const User = require('../models/User');
 
 
@@ -17,7 +17,7 @@ exports.auth = async(req, res, next) => {
         if(!token){
             return res.status(401).json({
                 success: false,
-                message: "Unauthorised user"
+                message: "Unauthorized user"
             });
         }
 
@@ -54,7 +54,7 @@ exports.isStudent = async (req, res, next) => {
         if(req.user.role !== "Student"){
             return res.status(401).json({
                 success: false,
-                message: "This is a procted route for student only"
+                message: "This is a protected route for student only"
             })
         }
         next();
@@ -75,7 +75,7 @@ exports.isInstructor = async (req, res, next) => {
         if(req.user.role !== "Instructor"){
             return res.status(401).json({
                 success: false,
-                message: "This is a procted route for instructor only"
+                message: "This is a protected route for instructor only"
             })
         }
         next();
@@ -96,7 +96,28 @@ exports.isAdmin = async (req, res, next) => {
         if(req.user.role !== "Admin"){
             return res.status(401).json({
                 success: false,
-                message: "This is a procted route for admin only"
+                message: "This is a protected route for admin only"
+            })
+        }
+        next();
+    } catch (error) {
+        console.log(error)
+        return res.status(500).json({
+            success: false,
+            message: "user role cannot be verified, please try again",
+            error: error.message
+        })
+    }
+}
+
+// creating a middleware for isAdmin and isInstructor
+exports.isAdminOrInstructor = async (req, res, next) => {
+    try {
+        // fetching user details using payload which has already been passed in the req.body while log in
+        if(req.user.role !== "Admin" && req.user.role !== "Instructor"){
+            return res.status(401).json({
+                success: false,
+                message: "This is a protected route for admin or instructor only"
             })
         }
         next();
