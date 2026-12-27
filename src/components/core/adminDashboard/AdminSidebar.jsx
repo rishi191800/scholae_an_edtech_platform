@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { adminSidebarLinks } from "../../../data/adminData";
 import { useDispatch, useSelector } from "react-redux";
 import { matchPath, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { MdMenuOpen, MdDashboard, MdFolder, MdLibraryBooks, MdPeople, MdCurrencyRupee, MdMessage, MdSettings, MdLogout } from "react-icons/md";
+import { MdMenuOpen, MdDashboard, MdFolder, MdLibraryBooks, MdPeople, MdCurrencyRupee, MdMessage, MdSettings, MdArrowBack } from "react-icons/md";
 import { fetchInstructorCourses } from "../../../services/operations/courseDetailsAPI";
+import { getAdminDashboardData } from '../../../services/operations/profileAPI';
 
-const IconMapping = { MdDashboard: MdDashboard, MdFolder: MdFolder, MdLibraryBooks: MdLibraryBooks, MdPeople: MdPeople, MdCurrencyRupee: MdCurrencyRupee, MdMessage: MdMessage, MdSettings: MdSettings, MdLogout: MdLogout };
+const IconMapping = { MdDashboard: MdDashboard, MdFolder: MdFolder, MdLibraryBooks: MdLibraryBooks, MdPeople: MdPeople, MdCurrencyRupee: MdCurrencyRupee, MdMessage: MdMessage, MdSettings: MdSettings, MdArrowBack: MdArrowBack };
 
 const AdminSidebar = () => {
     const [activeMenu, setActiveMenu] = useState(true);
@@ -18,6 +19,9 @@ const AdminSidebar = () => {
     const [loading, setLoading] = useState(false);
     const [courses, setCourses] = useState([]);
 
+    // to find number of draft courses
+    const pending = courses?.filter((course) => course.status === "Pending Review");
+
     const matchRoute = (route) => {
         return matchPath({ path: route }, location.pathname);
     }
@@ -25,13 +29,11 @@ const AdminSidebar = () => {
     const fetchAdminData = async () => {
         setLoading(true);
         try {
-            const result = await fetchInstructorCourses(token);
-            console.log("result -  admin sidebar", result)
-            if (result) {
-                setCourses(result);
-            }
+            const result = await getAdminDashboardData(token);
+
+            setCourses(result.allCourse);
         } catch (error) {
-            console.log("Error fetching admin data:", error);
+            // console.log("Error fetching admin data:", error);
         }
         setLoading(false);
     };
@@ -71,9 +73,9 @@ const AdminSidebar = () => {
                                         <span className={`${matchRoute(link.path) ? "" : "hidden"} absolute left-0 top-0 h-full w-0.5 bg-yellow-50`}></span>
                                         {Icon && <Icon className="w-4 h-4 shrink-0" size={25} />}
                                         {activeMenu && (
-                                            <div>
-                                                <span className="whitespace-nowrap">{link.name}</span>
-                                                <span>{ }</span>
+                                            <div className="flex items-center justify-between w-full">
+                                                <p className="whitespace-nowrap">{link.name}</p>
+                                                <p className={`${pending.length > 0 && "text-yellow-5 bg-yellow-200/20"} p-1 rounded-full w-6 h-6 flex items-center justify-center`}>{pending.length > 0 && pending.length}</p>
                                             </div>
                                         )}
                                     </NavLink>

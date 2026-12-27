@@ -4,10 +4,13 @@ const express = require('express');
 const router = express.Router();
 
 // importing profile controllers
-const {updateProfile, getAllUserDetails, deleteProfile, updateProfilePicture, getEnrolledCourses, instructorDashboard, adminDashboard} = require('../controllers/Profile');
+const {updateProfile, getAllUserDetails, deleteProfile, updateProfilePicture, getEnrolledCourses, instructorDashboard, adminDashboard, changeUserStatus, getAdminSettings, updateAdminSettings, getMaintenanceStatus} = require('../controllers/Profile');
 
 // importing middleware 
-const {auth, isStudent, isInstructor, isAdmin} = require('../middlewares/auth');
+const {auth, isStudent, isInstructor, isAdmin, isAdminOrInstructor, isStudentOrInstructor, isStudentOrInstructorOrAdmin} = require('../middlewares/auth');
+
+// importing query controller
+const { createQuery, updateQuery, getAllQuery } = require('../controllers/Query');
 
 
 // -------------------------- profile routes --------------------------
@@ -25,6 +28,25 @@ router.get('/getEnrolledCourses', auth, isStudent, getEnrolledCourses);
 router.get('/instructorDashboard', auth, isInstructor, instructorDashboard);
 // get admin dashboard
 router.get('/adminDashboard', auth, isAdmin, adminDashboard);
+// change user status
+router.post("/changeUserStatus", auth, isAdmin, changeUserStatus);
+// get public maintenance mode status (accessible without login)
+router.get("/getMaintenanceStatus", getMaintenanceStatus);
+// get admin settings
+router.get("/getAdminSetting", auth, isAdmin, getAdminSettings);
+// update admin settings
+router.put("/updateAdminSetting", auth, isAdmin, updateAdminSettings);
+
+
+
+// --------------------------- routes for query --------------------------
+// route for creating a query only for those who are logged in
+router.post('/createQuery', auth, isStudentOrInstructor, createQuery);
+// route for updating a query only for those who are logged in
+router.post('/updateQuery', auth, isStudentOrInstructorOrAdmin, updateQuery);
+// route for getting all query only for those who are logged in
+router.get('/getAllQuery', auth, getAllQuery);
+
 
 // exporting router
-module.exports = router; 
+module.exports = router;

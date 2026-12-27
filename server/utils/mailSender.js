@@ -4,14 +4,14 @@ const nodemailer = require('nodemailer');
 require('dotenv').config();
 
 // creating a function to send email
-const mailSender = async(email, title, body) => {
+const mailSender = async (email, title, body) => {
     try {
         // creating transporter 
         const transporter = nodemailer.createTransport({
             host: process.env.MAIL_HOST,
             auth: {
                 user: process.env.MAIL_USER,
-                pass : process.env.MAIL_PASS
+                pass: process.env.MAIL_PASS
             },
             secure: false
         })
@@ -23,11 +23,11 @@ const mailSender = async(email, title, body) => {
             html: body,
         })
 
-        console.log(info.response);
+        // console.log(info.response);
         return info;
     } catch (error) {
-        console.log(error.message);
-        console.log("Unable to send mail")
+        // console.log(error.message);
+        // console.log("Unable to send mail")
     }
 }
 

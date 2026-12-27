@@ -38,10 +38,10 @@ const CourseDetails = () => {
         const fetchDetails = async () => {
             try {
                 const res = await fetchCourseDetails(courseId);
-                console.log("course details res = ", res);
+                // console.log("course details res = ", res);
                 setResponse(res);
             } catch (error) {
-                console.log("Could not fetch course details", error);
+                // console.log("Could not fetch course details", error);
             }
         };
         fetchDetails();
@@ -120,7 +120,7 @@ const CourseDetails = () => {
     }
 
     if (paymentLoading) {
-        // console.log("payment loading")
+        // // console.log("payment loading")
         return (
             <div className="grid min-h-[calc(100vh-3.5rem)] place-items-center">
                 <div className="spinner"></div>

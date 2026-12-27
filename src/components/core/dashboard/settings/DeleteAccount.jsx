@@ -17,7 +17,7 @@ const DeleteAccount = () => {
             await dispatch(deleteProfile(token, navigate));
             navigate("/");
         } catch (error) {
-            console.log("ERROR IN DELETING ACCOUNT", error);
+            // console.log("ERROR IN DELETING ACCOUNT", error);
         }
     }
 

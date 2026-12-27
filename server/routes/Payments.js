@@ -4,7 +4,7 @@ const express = require('express');
 const router = express.Router();
 
 // importing payments controller
-const {capturePayment, verifyPayment, sendPaymentSuccessEmail} = require('../controllers/Payments');
+const {capturePayment, verifyPayment, sendPaymentSuccessEmail, paymentFailed} = require('../controllers/Payments');
 
 // importing middleware 
 const {auth, isStudent} = require('../middlewares/auth');
@@ -15,6 +15,8 @@ router.post('/capturePayment', auth, isStudent, capturePayment);
 router.post('/verifyPayment', auth, isStudent, verifyPayment);
 // send payment success mail 
 router.post('/sendPaymentSuccessEmail', auth, isStudent, sendPaymentSuccessEmail);
+// record failed payment
+router.post('/paymentFailed', auth, isStudent, paymentFailed);
 
 // exporting router
 module.exports = router;

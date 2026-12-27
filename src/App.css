@@ -7,6 +7,10 @@ body {
   overflow-y: auto;
   box-sizing: border-box;
   scroll-behavior: smooth;
+  /* scrollbar remove */
+  --webkit-scrollbar: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 
@@ -153,6 +157,50 @@ td::after{
   border-color: #ffd60a;
   box-shadow: 0 15px 35px rgba(255, 214, 10, 0.08);
 }
+
+
+/* SVG Animations */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes blinkLed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes progressShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(110%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .gear-cw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinSlow 10s linear infinite;
+    }
+    .gear-ccw {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: spinReverse 7s linear infinite;
+    }
+    .led-1 { animation: blinkLed 1.6s ease-in-out infinite; }
+    .led-2 { animation: blinkLed 1.6s ease-in-out 0.5s infinite; }
+    .led-3 { animation: blinkLed 1.6s ease-in-out 1s infinite; }
+    .float-slow { animation: floatY 4s ease-in-out infinite; }
+    .shimmer-bar { animation: progressShimmer 2.2s linear infinite; }
+    .toast-enter { animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
 
 .blackButton {

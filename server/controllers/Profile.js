@@ -6,6 +6,10 @@ const User = require('../models/User');
 const Course = require('../models/Course');
 // importing course progress schema
 const CourseProgress = require('../models/CourseProgress');
+// importing payment schema
+const Payment = require('../models/Payment');
+// importing admin settings schema
+const AdminSettings = require('../models/AdminSettings');
 // importing upload image to cloudinary for uploading profile picture
 const { uploadImageToCloudinary } = require('../utils/imageUploader');
 // importing dotenv config for accessing environment variable
@@ -54,7 +58,7 @@ exports.updateProfile = async (req, res) => {
             data: { userDetails, updatedProfileDetails }
         })
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to update profile",
@@ -105,13 +109,15 @@ exports.deleteProfile = async (req, res) => {
                 });
             }
         }
+        // delete user form the user schema
+        await User.findByIdAndDelete({ _id: id });
         // now all things are done return res 200
         return res.status(200).json({
             success: true,
             message: "User deleted successfully"
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to delete user profile",
@@ -127,14 +133,12 @@ exports.updateProfilePicture = async (req, res) => {
         // fetching user id
         const { id } = req.user;
         // fetching image file from req.files.profilePicture
-        const profilePicture = req.files.profilePicture;
-        console.log(profilePicture);
+        const profilePicture = req.files?.profilePicture;
         // validating data
         if (!profilePicture || !id) {
-            return res.status(401).json({
+            return res.status(400).json({
                 success: false,
-                message: "all fields are required",
-                data: { profilePicture, id }
+                message: "Please select a profile picture to upload.",
             });
         }
         // uploading profile picture to cloudinary
@@ -162,7 +166,7 @@ exports.updateProfilePicture = async (req, res) => {
             data: updatedUserDetails
         })
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "internal server error, Unable to update profile picture",
@@ -200,7 +204,7 @@ exports.getAllUserDetails = async (req, res) => {
             data: userDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to get all user details",
@@ -290,7 +294,7 @@ exports.getEnrolledCourses = async (req, res) => {
         });
 
     } catch (error) {
-        console.log("error in getting enrolled courses", error);
+        // console.log("error in getting enrolled courses", error);
         return res.status(500).json({
             success: false,
             message: "Unable to get enrolled courses",
@@ -342,7 +346,7 @@ exports.instructorDashboard = async (req, res) => {
             data: courseData, courseDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal Server Error"
@@ -363,8 +367,8 @@ exports.adminDashboard = async (req, res) => {
                 message: "Unauthorized access"
             });
         }
-        // fetching all user details
-        const allUser = await User.find();
+        // fetching all user details (excluding password hashes)
+        const allUser = await User.find().select("-password");
         // validating all user
         if (!allUser) {
             return res.status(404).json({
@@ -373,7 +377,7 @@ exports.adminDashboard = async (req, res) => {
             });
         }
         // fetching all course details
-        const allCourse = await Course.find().populate({ path: "courseContent", populate: { path: "subSection" }}).populate("instructor").populate("category").exec();
+        const allCourse = await Course.find().populate({ path: "courseContent", populate: { path: "subSection" } }).populate("instructor").populate("category").exec();
         // validating all course
         if (!allCourse) {
             return res.status(404).json({
@@ -385,8 +389,9 @@ exports.adminDashboard = async (req, res) => {
         const totalStudentsEnrolled = allCourse.reduce((acc, course) => acc + (course.studentsEnrolled?.length || 0), 0);
         // calculate total amount earned 
         const totalAmountEarned = allCourse.reduce((acc, course) => acc + (course.studentsEnrolled?.length || 0) * (course.price || 0), 0);
-        // calculate total instructor
+        // calculate total instructor and students
         const totalInstructor = allUser.filter((user) => user.accountType === "Instructor");
+        const allStudents = allUser.filter((user) => user.accountType === "Student");
         // calculate all published course
         const allPublishedCourse = allCourse.filter((course) => course.status === "Published");
         // calculate all drafts course
@@ -472,8 +477,9 @@ exports.adminDashboard = async (req, res) => {
         // Calculate percentage change
         let revenuePercentage = 0;
 
-        if (previousPeriodRevenue > 0) {revenuePercentage = (revenueDifference / previousPeriodRevenue) * 100;
-        } 
+        if (previousPeriodRevenue > 0) {
+            revenuePercentage = (revenueDifference / previousPeriodRevenue) * 100;
+        }
         else if (currentPeriodRevenue > 0) {
             revenuePercentage = 100;
         }
@@ -554,6 +560,16 @@ exports.adminDashboard = async (req, res) => {
 
         const analyticsChart = buildAnalyticsChart(allCourse, filter, now);
 
+        // fetching all payment records for admin Payments & Revenue dashboard
+        const paymentDetails = await Payment.find({})
+            .populate("user", "firstName lastName email")
+            .populate("courses", "courseName price")
+            .sort({ createdAt: -1 })
+            .exec();
+
+        // fetching platform settings from database
+        const settings = await AdminSettings.getSettings();
+
         // creating all admin dashboard data
         const allAdminDashboardData = {
             allPublishedCourse,
@@ -562,6 +578,11 @@ exports.adminDashboard = async (req, res) => {
             totalAmountEarned,
             totalStudentsEnrolled,
             totalInstructor,
+            allStudents,
+            paymentDetails,
+            commissionPercent: settings.commissionPercent,
+            autoApproveCourses: settings.autoApproveCourses,
+            maintenanceMode: settings.maintenanceMode,
             currentMonthEarning,
             pastMonthEarning,
             currentPeriodRevenue,
@@ -578,7 +599,7 @@ exports.adminDashboard = async (req, res) => {
             data: allAdminDashboardData
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal Server Error",
@@ -586,3 +607,180 @@ exports.adminDashboard = async (req, res) => {
         })
     }
 }
+
+
+// function to change user status
+exports.changeUserStatus = async (req, res) => {
+    try {
+        // fetching user details
+        const { userId, status } = req.body;
+        // fetching user by id
+        const { id } = req.user;
+        // validating data
+        if (!userId || !status || !id) {
+            return res.status(400).json({
+                success: false,
+                message: "User ID and status are required.",
+                error: "Invalid input"
+            })
+        }
+        // fetching user by id
+        const userDetails = await User.findById({ _id: userId });
+        // validating user details
+        if (!userDetails) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found."
+            });
+        }
+        let updatedUser = null;
+        if (status === "Active") {
+            updatedUser = await User.findByIdAndUpdate({ _id: userId }, { status: "Suspended" }, { returnDocument: "after" });
+            if (!updatedUser) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Unable to suspend user account."
+                });
+            }
+        }
+        else if (status === "Suspended") {
+            updatedUser = await User.findByIdAndUpdate({ _id: userId }, { status: "Active" }, { returnDocument: "after" });
+            if (!updatedUser) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Unable to activate user account."
+                });
+            }
+        }
+        else {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid user status value."
+            });
+        }
+        // everything is ok now return response 200
+        return res.status(200).json({
+            success: true,
+            message: "User status updated successfully",
+            data: updatedUser
+        });
+    } catch (error) {
+        // console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Internal Server Error",
+            error: error.message
+        })
+    }
+}
+
+
+// Public endpoint returning only non-sensitive maintenance status for all visitors
+exports.getMaintenanceStatus = async (req, res) => {
+    try {
+        const settings = await AdminSettings.getSettings();
+        return res.status(200).json({
+            success: true,
+            data: {
+                maintenanceMode: Boolean(settings.maintenanceMode),
+            },
+        });
+    } catch (error) {
+        // console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch maintenance status",
+            error: error.message,
+        });
+    }
+};
+
+
+// Fetch persisted admin platform settings
+exports.getAdminSettings = async (req, res) => {
+    try {
+        // fetching admin id
+        const { id } = req.user;
+        // validating id
+        if (!id) {
+            return res.status(400).json({
+                success: false,
+                message: "Admin ID is required."
+            })
+        }
+        // fetching admin by id
+        const adminDetails = await User.findById({ _id: id });
+        // validating admin details
+        if (!adminDetails || adminDetails.accountType !== "Admin") {
+            return res.status(404).json({
+                success: false,
+                message: "Admin not found."
+            });
+        }
+        const settings = await AdminSettings.getSettings();
+
+        return res.status(200).json({
+            success: true,
+            message: "Admin settings fetched successfully",
+            data: settings,
+        });
+    } catch (error) {
+        // console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to fetch admin settings",
+            error: error.message,
+        });
+    }
+};
+
+
+// Update persisted admin platform settings
+exports.updateAdminSettings = async (req, res) => {
+    try {
+        const { commissionPercent, autoApproveCourses, maintenanceMode } = req.body;
+        const { id } = req.user;
+
+        if (commissionPercent === undefined || commissionPercent === "" || !id) {
+            return res.status(400).json({
+                success: false,
+                message: "Commission percent is required",
+            });
+        }
+
+        const parsedCommission = Number(commissionPercent);
+        if (!Number.isFinite(parsedCommission) || parsedCommission < 0 || parsedCommission > 100) {
+            return res.status(400).json({
+                success: false,
+                message: "Commission percent must be between 0 and 100",
+            });
+        }
+
+        const settings = await AdminSettings.getSettings();
+        const updatedSettings = await AdminSettings.findByIdAndUpdate(
+            settings._id,
+            {
+                $set: {
+                    commissionPercent: parsedCommission,
+                    autoApproveCourses: Boolean(autoApproveCourses),
+                    maintenanceMode: Boolean(maintenanceMode),
+                    updatedBy: id,
+                },
+            },
+            { new: true, runValidators: true }
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Platform settings updated successfully",
+            data: updatedSettings,
+        });
+    } catch (error) {
+        // console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to update admin settings",
+            error: error.message,
+        });
+    }
+};

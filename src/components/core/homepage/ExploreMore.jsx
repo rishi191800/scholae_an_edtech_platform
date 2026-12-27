@@ -6,7 +6,7 @@ import CourseCard from './CourseCard';
 
 const tabsName = [
     "Free",
-    "New to Coding",
+    "New to Tech",
     "Most Popular",
     "Skill Paths",
     "Career Paths"
@@ -29,9 +29,9 @@ const ExploreMore = () => {
         <div>
             {/* heading */}
             <div>
-                <div className="text-4xl font-semibold text-center my-10">Unlock the <HighlightText text={"Power of Code"} />
-                    <p className="text-center text-richblack-300 text-lg font-semibold mt-1">
-                        Learn to Build Anything You Can Imagine
+                <div className="text-4xl font-semibold text-center my-10">Unlock the <HighlightText text={"Power of Building"} />
+                    <p className="text-center text-richblack-300 text-lg mt-1">
+                        Learn to design, code, and deploy anything you can imagine
                     </p>
                 </div>
             </div>

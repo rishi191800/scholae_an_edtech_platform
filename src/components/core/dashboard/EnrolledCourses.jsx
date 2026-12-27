@@ -17,7 +17,7 @@ const EnrolledCourses = () => {
             const filterPublishCourse = (courses || []).filter((ele) => ele.status !== "Draft")
             setEnrolledCourses(filterPublishCourse);
         } catch (error) {
-            console.log("Unable to fetch enrolled courses", error.message);
+            // console.log("Unable to fetch enrolled courses", error.message);
         }
         setLoading(false);
     }
@@ -73,9 +73,7 @@ const EnrolledCourses = () => {
                                             </p>
                                         </div>
                                         <div className="h-3 w-full overflow-hidden rounded-full bg-richblack-700">
-                                            <div className="h-full rounded-full bg-gradient-to-r from-green-600 via-green-500 to-emerald-400 transition-all duration-700 ease-out"
-                                                style={{width: `${Math.min(100, Math.max(0, Number(course?.progressPercentage) || 0))}%`}}
-                                            />
+                                            <div className="h-full rounded-full bg-gradient-to-r from-green-500 to-green-600 transition-all duration-700 ease-out" style={{ width: `${Math.min(100, Math.max(0, Number(course?.progressPercentage) || 0))}%` }} />
                                         </div>
                                     </div>
                                 </div>

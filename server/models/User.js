@@ -56,7 +56,22 @@ const userSchema = new mongoose.Schema({
             type: mongoose.Schema.Types.ObjectId,
             ref: "CourseProgress"
         }
-    ]
+    ],
+    query: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Query"
+        }
+    ],
+    status: {
+        type: String,
+        enum: ["Active", "Suspended"],
+        default: "Active"
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now
+    }
 });
 
 // exporting models

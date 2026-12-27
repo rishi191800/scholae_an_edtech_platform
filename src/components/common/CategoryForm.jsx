@@ -12,7 +12,6 @@ const CategoryForm = ({ createCategoryFlag, setCreateCategoryFlag, updateCategor
     const navigate = useNavigate();
 
     const onSubmitHandler = async (data) => {
-        console.log("Category data ", data);
         let response = null;
         if (createCategoryFlag) {
             response = await createCategory(data, token);
@@ -20,7 +19,6 @@ const CategoryForm = ({ createCategoryFlag, setCreateCategoryFlag, updateCategor
         else {
             response = await updateCategory({ ...data, categoryId: categoryId }, token);
         }
-        console.log("Response after creation/update: ", response);
         if (response) {
             if (createCategoryFlag) {
                 setCreateCategoryFlag(false);
@@ -31,9 +29,6 @@ const CategoryForm = ({ createCategoryFlag, setCreateCategoryFlag, updateCategor
         }
         navigate('/panel/admin/manageCategories');
     }
-
-    console.log("Value of updateCategoryFlag: ", updateCategoryFlag);
-    console.log("Value of createCategoryFlag: ", createCategoryFlag);
 
     return (
         createCategoryFlag ? (

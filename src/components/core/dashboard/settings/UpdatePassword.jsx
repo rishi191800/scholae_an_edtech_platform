@@ -20,7 +20,7 @@ const UpdatePassword = () => {
             await changePassword(token, data);
             reset();
         } catch (error) {
-            console.log("Error Message ", error.message);
+            // console.log("Error Message ", error.message);
         }
     }
 

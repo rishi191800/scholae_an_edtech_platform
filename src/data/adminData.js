@@ -33,19 +33,25 @@ export const adminSidebarLinks = [
     {
         id: 6,
         name: "Support Queries",
-        path: "/panel/admin/supportAndQueries",
+        path: "/panel/admin/support-and-queries",
         icon: "MdMessage"
     },
     {
         id: 7,
+        name: "Reach",
+        path: "/panel/admin/reach",
+        icon: "MdMessage"
+    },
+    {
+        id: 8,
         name: "Settings",
         path: "/panel/admin/settings",
         icon: "MdSettings"
     },
     {
-        id: 8,
+        id: 9,
         name: "Go Back",
-        icon: "MdLogout"
+        icon: "MdArrowBack"
     }
 ]
 
@@ -87,5 +93,57 @@ export const manageCoursesFilterData = [
     {
         id: 4,
         name: "Draft"
+    }
+]
+
+export const manageUserFilterData = [
+    {
+        id: 1,
+        name: "All Users"
+    },
+    {
+        id: 2,
+        name: "Students"
+    },
+    {
+        id: 3,
+        name: "Instructors"
+    }
+]
+
+export const COMMISSION_RATE = 20;
+
+
+export const contactUsFilterData = [
+    {
+        id: 1,
+        name: "All"
+    },
+    {
+        id: 2,
+        name: "Pending"
+    },
+    {
+        id: 3,
+        name: "In Progress"
+    },
+    {
+        id: 4,
+        name: "Resolved"
+    }
+]
+
+export const updateContactStatusData = [
+    {
+        id: 1,
+        name: "Pending"
+    },
+    {
+        id: 2,
+        name: "In Progress"
+    },
+    {
+        id: 3,
+        name: "Resolved"
     }
 ]

@@ -108,7 +108,7 @@ const ChangeProfilePicture = () => {
                 setLoading(false); // Upload complete — re-enable buttons
             });
         } catch (error) {
-            console.log("ERROR MESSAGE - ", error.message);
+            // console.log("ERROR MESSAGE - ", error.message);
             setLoading(false); // Reset loading state even if there's an error
         }
     };
@@ -191,7 +191,7 @@ const ChangeProfilePicture = () => {
                         audio={false} // We don't need microphone access, just video
                         height={300}
                         width={800}
-                        mirrored = {true}
+                        mirrored={true}
                         ref={webcamRef} // Attach the ref so we can call webcamRef.current.getScreenshot()
                         screenshotFormat="image/jpeg" // Format of the captured image
                         videoConstraints={videoConstraints} // Camera settings (resolution, front/back camera)

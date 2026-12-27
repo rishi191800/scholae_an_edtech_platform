@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { useSelector } from "react-redux"
 import ReactPlayer from "react-player";
-import {FiUploadCloud} from 'react-icons/fi';
+import { FiUploadCloud } from 'react-icons/fi';
 
 const Upload = ({ name, label, register, setValue, errors, video = false, viewData = null, editData = null }) => {
 
@@ -12,18 +12,18 @@ const Upload = ({ name, label, register, setValue, errors, video = false, viewDa
     const [previewSource, setPreviewSource] = useState(viewData ? viewData : editData ? editData : "");
 
     const onDrop = (acceptedFiles) => {
-    const file = acceptedFiles[0]
-    if (file) {
-      previewFile(file)
-      setSelectedFile(file)
+        const file = acceptedFiles[0]
+        if (file) {
+            previewFile(file)
+            setSelectedFile(file)
+        }
     }
-  }
 
-  const previewFile = (file) => {
-    // console.log(file)
-    const previewUrl = URL.createObjectURL(file)
-    setPreviewSource(previewUrl)
-  }
+    const previewFile = (file) => {
+        // // console.log(file)
+        const previewUrl = URL.createObjectURL(file)
+        setPreviewSource(previewUrl)
+    }
 
     // DropZone
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ accept: !video ? { "image/*": [".jpeg", ".jpg", ".png"] } : { "video/*": [".mp4"] }, onDrop });
@@ -32,13 +32,13 @@ const Upload = ({ name, label, register, setValue, errors, video = false, viewDa
     useEffect(() => {
         register(name, { required: !editData });
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[editData, name, register]);
+    }, [editData, name, register]);
 
 
     useEffect(() => {
         setValue(name, selectedFile);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[selectedFile, setValue]);
+    }, [selectedFile, setValue]);
 
     return (
         <div className="flex flex-col space-y-2">

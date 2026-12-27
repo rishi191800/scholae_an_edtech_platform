@@ -8,6 +8,8 @@ require('dotenv').config();
 const userRoutes = require('./routes/User');
 // importing payment Route
 const paymentRoute = require('./routes/Payments');
+// importing contact route
+const contactRoute = require('./routes/Contact');
 // importing profile Route
 const profileRoute = require('./routes/Profile');
 // importing course route
@@ -47,6 +49,8 @@ app.use("/api/v1/profile", profileRoute);
 app.use("/api/v1/course", courseRoute);
 // payment base routes
 app.use("/api/v1/payment", paymentRoute);
+// contact base routes
+app.use("/api/v1/contact", contactRoute);
 
 
 // creating default route
@@ -57,7 +61,7 @@ app.get("/", (req, res) => {
 // connecting to database
 connectToDB()
 
-// Listning on port 
+// Listening on port 
 app.listen(port, () => {
-    console.log(`Server is running on port http://localhost:${port}`);
+    // console.log(`Server is running on port http://localhost:${port}`);
 })

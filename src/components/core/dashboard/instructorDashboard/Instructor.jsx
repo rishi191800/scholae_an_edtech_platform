@@ -31,11 +31,11 @@ const Instructor = () => {
             setLoading(true)
             try {
                 const response = await getInstructorData(token);
-                console.log("Instructor Data :", response);
+                // console.log("Instructor Data :", response);
                 setInstructorData(response?.data || []);
                 setCourses(response?.courseDetails || []);
             } catch (error) {
-                console.log("Error fetching instructor data:", error);
+                // console.log("Error fetching instructor data:", error);
             }
             setLoading(false);
         }
@@ -49,7 +49,7 @@ const Instructor = () => {
             </div>
         );
     }
-    
+
     return (
         <div>
             <div className="space-y-2">

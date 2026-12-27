@@ -67,7 +67,7 @@
     
     <body>
         <div class="container">
-            <a href="https://scholae-edtech-project.vercel.app"><img class="logo" src="https://i.ibb.co/7Xyj3PC/logo.png"
+            <a href="https://scholae-edtech-project.vercel.app"><img class="logo" src="${process.env.FRONTEND_URL || "https://scholae-edtech-project.vercel.app"}/Scholae_logo.png"
                     alt="Scholae Logo"></a>
             <div class="message">Course Registration Confirmation</div>
             <div class="body">

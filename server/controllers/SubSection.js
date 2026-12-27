@@ -24,7 +24,7 @@ exports.createSubSection = async (req, res) => {
         }
         // uploading video to the cloudinary
         const uploadedVideo = await uploadVideoToCloudinary(video, process.env.CLOUDINARY_FOLDER);
-        console.log("upload video details ", uploadedVideo);
+        // console.log("upload video details ", uploadedVideo);
         // validating uploaded video
         if (!uploadedVideo) {
             return res.status(400).json({
@@ -62,7 +62,7 @@ exports.createSubSection = async (req, res) => {
             data: updatedSectionDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to create sub section",
@@ -111,10 +111,10 @@ exports.updateSubSection = async (req, res) => {
         return res.status(200).json({
             success: true,
             message: "Sub section updated successfully",
-            data: subSectionDetails 
+            data: subSectionDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to update sub section",
@@ -154,7 +154,7 @@ exports.deleteSubSection = async (req, res) => {
             data: updatedSectionDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to delete sub section",

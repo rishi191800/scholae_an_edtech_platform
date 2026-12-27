@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import IconBtn from "../../../../common/IconBtn";
 import { resetCourseState, setCourse, setStep } from "../../../../../slice/courseSlice";
-import {COURSE_STATUS} from '../../../../../utils/constants';
+import { COURSE_STATUS } from '../../../../../utils/constants';
 import { changeCourseStatus } from "../../../../../services/operations/courseDetailsAPI";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
@@ -25,8 +25,8 @@ const PublishCourse = () => {
         navigate("/dashboard/my-courses")
     }
 
-    const handleCoursePublish = async() => {
-        if((course?.status === COURSE_STATUS.PUBLISHED && getValues('public') === true) || (course?.status === COURSE_STATUS.DRAFT && getValues('public') === false)){
+    const handleCoursePublish = async () => {
+        if ((course?.status === COURSE_STATUS.PUBLISHED && getValues('public') === true) || (course?.status === COURSE_STATUS.DRAFT && getValues('public') === false)) {
             goToCourses();
             return; // Does this line work - in my opinion it will not work. because of gotToCourses function navigate the path think about it  
         }
@@ -35,9 +35,9 @@ const PublishCourse = () => {
         const courseStatus = getValues('public') ? COURSE_STATUS.PUBLISHED : COURSE_STATUS.DRAFT;
         formData.append('status', courseStatus);
         setLoading(true);
-        console.log(formData);
+        // console.log(formData);
         const result = await publishCourse(formData, token);
-        if(result){
+        if (result) {
             goToCourses();
         }
         setLoading(false);
@@ -49,14 +49,14 @@ const PublishCourse = () => {
 
         setLoading(true);
         try {
-            const response = await changeCourseStatus({courseId: course._id, status: COURSE_STATUS.PENDING_REVIEW, pendingReviewMarked: true}, token);
-            console.log("course pending review status is ", response);
-            if(response){
+            const response = await changeCourseStatus({ courseId: course._id, status: COURSE_STATUS.PENDING_REVIEW, pendingReviewMarked: true }, token);
+            // console.log("course pending review status is ", response);
+            if (response) {
                 toast.success("Course change status successfully")
                 goToCourses();
             }
         } catch (error) {
-            console.log(error);
+            // console.log(error);
         }
         setLoading(false);
     }
@@ -76,7 +76,7 @@ const PublishCourse = () => {
                 {/* Checkbox */}
                 <div className="my-6 mb-8">
                     <label htmlFor="public" className="inline-flex items-center text-lg">
-                        <input type="checkbox" id="public" checked = {check} onChange={(e) => setCheck(e.target.checked)} className="border-gray-300 h-4 w-4 rounded bg-richblack-500 text-richblack-400 focus:ring-2 focus:ring-richblack-5" required />
+                        <input type="checkbox" id="public" checked={check} onChange={(e) => setCheck(e.target.checked)} className="border-gray-300 h-4 w-4 rounded bg-richblack-500 text-richblack-400 focus:ring-2 focus:ring-richblack-5" required />
                         <span className="ml-2 text-richblack-400">Send this course for admin approval</span>
                     </label>
                 </div>

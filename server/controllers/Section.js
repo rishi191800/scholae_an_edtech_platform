@@ -10,27 +10,27 @@ const Course = require('../models/Course');
 exports.createSection = async (req, res) => {
     try {
         // fetching section data
-        const {sectionName,  courseId} = req.body;
+        const { sectionName, courseId } = req.body;
         // validating data
-        if(!sectionName  || !courseId){
+        if (!sectionName || !courseId) {
             return res.status(400).json({
                 success: false,
                 message: "All fields are required"
             });
         }
         // create section entry in database
-        const sectionDetails = await Section.create({sectionName});
+        const sectionDetails = await Section.create({ sectionName });
         // validating sectionDetails
-        if(!sectionDetails){
+        if (!sectionDetails) {
             return res.status(400).json({
                 success: false,
                 message: "Unable to create section"
             });
         }
         // now add section id in course schema
-        const updatedCourseDetails = await Course.findByIdAndUpdate({_id: courseId}, {$push: {courseContent: sectionDetails._id}}, {new: true}).populate({path: "courseContent", populate: {path: "subSection"}}).exec();
+        const updatedCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { $push: { courseContent: sectionDetails._id } }, { new: true }).populate({ path: "courseContent", populate: { path: "subSection" } }).exec();
         // validating updateCourseDetails
-        if(!updatedCourseDetails){
+        if (!updatedCourseDetails) {
             return res.status(400).json({
                 success: false,
                 message: "Unable to add section in course courseContent section"
@@ -43,7 +43,7 @@ exports.createSection = async (req, res) => {
             data: updatedCourseDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to create section",
@@ -54,21 +54,21 @@ exports.createSection = async (req, res) => {
 
 
 // creating function to update section
-exports.updateSection = async(req, res) => {
+exports.updateSection = async (req, res) => {
     try {
         // fetching section data to update it
-        const {sectionName, sectionId, courseId} = req.body;
+        const { sectionName, sectionId, courseId } = req.body;
         // validating data
-        if(!sectionName || !sectionId){
+        if (!sectionName || !sectionId) {
             return res.status(400).json({
                 success: false,
                 message: "All fields are required"
             });
         }
         // fetching section details and update in database
-        const updatedSectionDetails = await Section.findByIdAndUpdate({_id: sectionId}, {sectionName}, {new: true});
+        const updatedSectionDetails = await Section.findByIdAndUpdate({ _id: sectionId }, { sectionName }, { new: true });
         // validating updatedSectionDetails
-        if(!updatedSectionDetails){
+        if (!updatedSectionDetails) {
             return res.status(400).json({
                 success: false,
                 message: "Unable to update section"
@@ -89,7 +89,7 @@ exports.updateSection = async(req, res) => {
             data: updatedCourse
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to update section",
@@ -100,21 +100,21 @@ exports.updateSection = async(req, res) => {
 
 
 // creating function to delte section
-exports.deleteSection = async(req, res) => {
+exports.deleteSection = async (req, res) => {
     try {
         // fetching sectionId
-        const {sectionId, courseId} = req.body; // does sectionId can tbe fetched from req.body or req.params verify it 
+        const { sectionId, courseId } = req.body; // does sectionId can tbe fetched from req.body or req.params verify it 
         // validating section id
-        if(!sectionId || !courseId){
+        if (!sectionId || !courseId) {
             return res.status(400).json({
                 success: false,
                 message: "section is not available"
             });
         }
         // fetching section details so that all subsectoin can be removed from the database
-        const sectionDetails = await Section.findById({_id: sectionId}).populate('subSection').exec();
+        const sectionDetails = await Section.findById({ _id: sectionId }).populate('subSection').exec();
         // validating sectiondetails
-        if(!sectionDetails){
+        if (!sectionDetails) {
             return res.status(400).json({
                 success: false,
                 message: "Section not found"
@@ -123,11 +123,11 @@ exports.deleteSection = async(req, res) => {
         // finding the length of the subsection for traversing through for loop
         const subSectionLength = sectionDetails.subSection.length;
         // is it good or bad or even does it need this
-        for(let index = 0; index < subSectionLength; index++){
+        for (let index = 0; index < subSectionLength; index++) {
             // fetching subsection and delete them
-            const subSectionDetails = await SubSection.findByIdAndDelete({_id: sectionDetails.subSection[index]});
+            const subSectionDetails = await SubSection.findByIdAndDelete({ _id: sectionDetails.subSection[index] });
             // validating subsection details
-            if(!subSectionDetails){
+            if (!subSectionDetails) {
                 return res.status(400).json({
                     success: false,
                     message: "Unable to delete sub section"
@@ -135,16 +135,16 @@ exports.deleteSection = async(req, res) => {
             }
         }
         // delete section id form course but i think it doesn't need to do but..... let's go for it
-        const updatedCourseDetails = await Course.findByIdAndUpdate({_id: courseId}, {$pull: {courseContent: sectionId}}, {new: true}).populate({path: "courseContent", populate: {path: "subSection"}}).exec();
+        const updatedCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { $pull: { courseContent: sectionId } }, { new: true }).populate({ path: "courseContent", populate: { path: "subSection" } }).exec();
         // validating updatedCoruseDetails
-        if(!updatedCourseDetails){
+        if (!updatedCourseDetails) {
             return res.status(400).json({
                 success: false,
                 message: "Unable to remove section from the course"
             });
         }
         // now final thing to delete the section 
-        const updatedSectionDetails = await Section.findByIdAndDelete({_id: sectionId});
+        const updatedSectionDetails = await Section.findByIdAndDelete({ _id: sectionId });
         // now all things are done return res 200
         return res.status(200).json({
             success: true,
@@ -152,7 +152,7 @@ exports.deleteSection = async(req, res) => {
             data: updatedCourseDetails
         })
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to delete section",

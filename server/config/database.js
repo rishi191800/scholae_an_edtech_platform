@@ -7,10 +7,10 @@ require('dotenv').config();
 const databaseUrl = process.env.DATABASE_URL;
 const connectToDB = () => {
     mongoose.connect(databaseUrl).then(() => {
-        console.log("Database connected successfully");
+        // console.log("Database connected successfully");
     }).catch((error) => {
-        console.log(error.message);
-        console.log("Unable to connect to database");
+        // console.log(error.message);
+        // console.log("Unable to connect to database");
         process.exit(1);
     })
 }

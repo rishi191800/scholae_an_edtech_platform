@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import navbarlinks from '../../data/navbar-links';
 import { Link, matchPath, NavLink, useLocation } from 'react-router-dom';
-import logo from '../../assets/Logo/Logo-Full-Light.png'
 import { useSelector } from 'react-redux';
 import { ChevronDown, ShoppingCartIcon } from 'lucide-react';
 import { ACCOUNT_TYPE } from '../../utils/constants';
@@ -34,24 +33,24 @@ const Navbar = () => {
     const { token } = useSelector((state) => state.auth);
     // fetching user from profile slice
     const { user } = useSelector((state) => state.profile);
-    const { totalItems, total } = useSelector((state) => state.cart);
+    const { totalItems } = useSelector((state) => state.cart);
     const [subLinks, setSubLinks] = useState([]);
     const [loading, setLoading] = useState(false)
 
     const fetchSubLinks = async () => {
+        setLoading(true);
         try {
-            setLoading(true);
             const result = await apiConnector("GET", categories.CATEGORIES_API);
             setSubLinks(result?.data?.data);
-            setLoading(false);
         } catch (error) {
-            console.log(error.message);
-            console.log("Unable to fetch api");
+            // console.log(error.message);
         }
+        setLoading(false);
     }
 
     useEffect(() => {
         fetchSubLinks();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     const location = useLocation();
@@ -59,13 +58,7 @@ const Navbar = () => {
         return matchPath({ path: route }, location.pathname);
     }
 
-    if (loading) {
-        return (
-            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
-                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
-            </div>
-        );
-    }
+
 
     return (
         <div className='flex h-14 items-center justify-center border-b-[1px] border-b-richblue-700'>
@@ -73,7 +66,7 @@ const Navbar = () => {
                 <div className='flex items-center justify-center gap-x-3'>
                     {/* adding navbar logo */}
                     <Link to={"/"} className='cursor-pointer'>
-                        <img src={logo} alt="Logo" width={160} height={42} loading='lazy' />
+                        <img src="/Scholae_logo.png" alt="Scholae Logo" className="h-15 w-auto object-contain" loading="lazy" />
                     </Link>
 
                     {/* if admin login then show admin sign */}

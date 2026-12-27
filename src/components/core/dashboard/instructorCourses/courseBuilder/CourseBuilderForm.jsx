@@ -44,7 +44,7 @@ const CourseBuilderForm = () => {
       toast.error("Please add at least one section");
       return;
     }
-    if (course.courseContent.some((section) => section.subSection.length === 0)){
+    if (course.courseContent.some((section) => section.subSection.length === 0)) {
       toast.error("Please add at least one lecture in each section");
       return;
     }
@@ -66,11 +66,11 @@ const CourseBuilderForm = () => {
         token,
       );
     } else {
-      result = await createSection({ sectionName: data.sectionName, courseId: course._id },token,);
+      result = await createSection({ sectionName: data.sectionName, courseId: course._id }, token,);
     }
 
     if (result) {
-       console.log("section result", result)
+      // console.log("section result", result)
       dispatch(setCourse(result));
       setEditSectionName(null);
       setValue("sectionName", "");
@@ -88,12 +88,12 @@ const CourseBuilderForm = () => {
   };
 
   if (loading) {
-        return (
-            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
-                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
-            </div>
-        );
-    }
+    return (
+      <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+        <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8 rounded-md border-[1px] border-richblack-700 bg-richblack-800 p-6">

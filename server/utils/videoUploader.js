@@ -5,13 +5,13 @@ const cloudinary = require('cloudinary').v2;
 exports.uploadVideoToCloudinary = async (file, folder, hegiht, quality) => {
     try {
         // creting options
-        const options = {file, folder};
+        const options = { file, folder };
         // if height is passed in the paramerter than include it in the options
-        if(hegiht){
+        if (hegiht) {
             options.hegiht = hegiht;
         }
         // if quality is passed in the parameter than include it in the options
-        if(quality){
+        if (quality) {
             options.quality = quality;
         }
         // VVI include resource_type auto in the options for detecting video type for cloudinary
@@ -19,7 +19,7 @@ exports.uploadVideoToCloudinary = async (file, folder, hegiht, quality) => {
         // now return the video to the server
         return await cloudinary.uploader.upload(file.tempFilePath, options);
     } catch (error) {
-        console.log(error);
-        console.log("Error while uploading video ", error.message);
+        // console.log(error);
+        // console.log("Error while uploading video ", error.message);
     }
 }

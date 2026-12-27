@@ -49,4 +49,19 @@ export const sidebarLinks = [
     type: ACCOUNT_TYPE.STUDENT,
     icon: "VscArchive",
   },
+  {
+    id: 8,
+    name: "Raise Your Ticket",
+    path: "/dashboard/raised-your-ticket",
+    type: ACCOUNT_TYPE.STUDENT,
+    icon: "VscAskCompact"
+  },
+  {
+    id: 9,
+    name: "Raise Your Ticket",
+    path: "/dashboard/raised-your-ticket",
+    type: ACCOUNT_TYPE.INSTRUCTOR,
+    icon: "VscAskCompact"
+  }
+
 ]

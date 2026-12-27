@@ -77,7 +77,7 @@ exports.updateCourseProgress = async (req, res) => {
             data: updatedCourseProgressDetails
         })
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         res.status(500).json({
             success: false,
             message: "Internal Server Error",
@@ -124,7 +124,7 @@ exports.getProgressPercentage = async (req, res) => {
             message: "Successfully fetched Course progress",
         })
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal Server Error"

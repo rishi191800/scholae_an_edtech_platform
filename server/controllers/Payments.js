@@ -2,6 +2,10 @@
 const { instance } = require('../config/razorpay');
 // importing course schema
 const Course = require('../models/Course');
+// importing payment schema
+const Payment = require('../models/Payment');
+// importing admin settings schema
+const AdminSettings = require('../models/AdminSettings');
 // importing user schema
 const User = require('../models/User');
 // importing mail sender
@@ -19,6 +23,14 @@ const crypto = require('crypto');
 // creating a function to capture payment and initiate razorpay order (this can purchase multiple courses at a time)
 exports.capturePayment = async (req, res) => {
     try {
+        // block checkout while platform maintenance mode is active
+        const settings = await AdminSettings.getSettings();
+        if (settings.maintenanceMode) {
+            return res.status(503).json({
+                success: false,
+                message: "Course checkout is temporarily disabled due to maintenance mode",
+            });
+        }
         // fetching courses and user id from req body
         const { courses } = req.body;
         const { id } = req.user;
@@ -29,13 +41,22 @@ exports.capturePayment = async (req, res) => {
                 message: "No courses found"
             });
         }
+        // fetching userDetails
+        const userDetails = await User.findById({ _id: id }).populate('courses').exec();
+        // validating if userDetails is found or not
+        if (!userDetails) {
+            return res.status(404).json({
+                success: false,
+                message: "User details not found",
+            });
+        }
         // calculating total amount
         let totalAmount = 0;
         // looping through courses to add the price of each course
         for (let i = 0; i < courses.length; i++) {
             let course;
             try {
-                course = await Course.findById(courses[i]);
+                course = await Course.findById(courses[i]).populate().exec();
                 if (!course) {
                     return res.status(404).json({
                         success: false,
@@ -49,14 +70,14 @@ exports.capturePayment = async (req, res) => {
                         enrollment?.toString() === id.toString()
                 );
                 if (isAlreadyEnrolled) {
-                    return res.status(200).json({
+                    return res.status(400).json({
                         success: false,
-                        message: "You have already purchased this course",
+                        message: `You have already purchased "${course.courseName}".`,
                     })
                 }
                 totalAmount += course.price;
             } catch (error) {
-                console.log(error);
+                // console.log(error);
                 return res.status(500).json({
                     success: false,
                     message: "Internal server error unable to find the price of the course",
@@ -70,13 +91,24 @@ exports.capturePayment = async (req, res) => {
             currency: "INR",
             receipt: Math.random(Date.now()).toString(),
             notes: {
-                courses,
-                userId: id,
+                courses: JSON.stringify(courses),
+                userId: id.toString(),
             }
         }
         // creating order
         try {
             const order = await instance.orders.create(options);
+
+            // Persist pending payment record so admin dashboard tracks all initiated orders
+            await Payment.create({
+                orderId: order.id,
+                user: id,
+                courses,
+                amount: order.amount,
+                currency: order.currency || "INR",
+                status: "created",
+            });
+
             // now all things are done return res 200
             return res.status(200).json({
                 success: true,
@@ -84,7 +116,7 @@ exports.capturePayment = async (req, res) => {
                 order,
             });
         } catch (error) {
-            console.log(error);
+            // console.log(error);
             return res.status(500).json({
                 success: false,
                 message: "Failed to create order",
@@ -92,7 +124,7 @@ exports.capturePayment = async (req, res) => {
             });
         }
     } catch (error) {
-        console.log(error)
+        // console.log(error)
         return res.status(500).json({
             success: false,
             message: "Failed to capture payment",
@@ -109,7 +141,7 @@ exports.verifyPayment = async (req, res) => {
         const razorpay_payment_id = req.body?.razorpay_payment_id;
         const razorpay_signature = req.body?.razorpay_signature;
         const courses = req.body?.courses;
-        console.log("Printing courses in verify payment ", courses);
+        // console.log("Printing courses in verify payment ", courses);
         const { id } = req.user;
         // validating all the fetched values
         if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !courses || !id) {
@@ -124,9 +156,16 @@ exports.verifyPayment = async (req, res) => {
         const expectedSignature = crypto.createHmac("sha256", process.env.RAZORPAY_SECRET).update(body.toString()).digest("hex");
         // comparing expectedSignature with the signature sent by the user
         if (expectedSignature !== razorpay_signature) {
+            await Payment.findOneAndUpdate(
+                { orderId: razorpay_order_id },
+                {
+                    ...(razorpay_payment_id ? { paymentId: razorpay_payment_id } : {}),
+                    status: "failed",
+                }
+            );
             return res.status(400).json({
                 success: false,
-                message: "Invalid signature",
+                message: "Payment signature verification failed. Please contact support if money was deducted.",
             });
         }
         // enrollment of user
@@ -135,11 +174,12 @@ exports.verifyPayment = async (req, res) => {
         // updating the users course list
         let user;
         let course;
+        let totalAmount = 0;
         for (let i = 0; i < courses.length; i++) {
             user = await User.findByIdAndUpdate(uid, { $push: { courses: courses[i] } }, { returnDocument: 'after' });
             // updating the courses student list
-            course = await Course.findByIdAndUpdate({_id: courses[i]}, { $push: { studentsEnrolled: { student: uid, purchasedDate: new Date() } } }, { new: true });
-            console.log("printing user and course in verify payment after updating", user, course);
+            course = await Course.findByIdAndUpdate({ _id: courses[i] }, { $push: { studentsEnrolled: { student: uid, purchasedDate: new Date() } } }, { new: true });
+            // console.log("printing user and course in verify payment after updating", user, course);
             // validating if user and course are found or not
             if (!user || !course) {
                 return res.status(404).json({
@@ -147,25 +187,42 @@ exports.verifyPayment = async (req, res) => {
                     message: "User or course not found",
                 });
             }
+            totalAmount += Number(course.price || 0);
             // creating course progress of all the courses
-            const courseProgressDetails = await CourseProgress.create({courseId: courses[i], userId: uid});
+            const courseProgressDetails = await CourseProgress.create({ courseId: courses[i], userId: uid });
             // validating courseProgressDetails
-            if(!courseProgressDetails){
+            if (!courseProgressDetails) {
                 return res.status(400).json({
                     success: false,
                     message: "unable to create course progress"
                 });
             }
         }
-        // send mail to user
-        const emailResponse = await mailSender(user.email, "Congratulation for purchasing the course", courseEnrollmentEmail(course.courseName, user.firstName));
-        // validating if the mail is sent or not
-        if (!emailResponse) {
-            return res.status(500).json({
-                success: false,
-                message: "Failed to send mail",
-                error: emailResponse.error.message
-            });
+
+        // Save or update captured payment record in Payment collection
+        await Payment.findOneAndUpdate(
+            { orderId: razorpay_order_id },
+            {
+                orderId: razorpay_order_id,
+                paymentId: razorpay_payment_id,
+                user: uid,
+                courses,
+                amount: totalAmount * 100,
+                currency: "INR",
+                status: "captured",
+            },
+            { upsert: true, new: true }
+        );
+
+        // send mail to user (non-blocking if SMTP fails)
+        try {
+            await mailSender(
+                user.email,
+                "Congratulation for purchasing the course",
+                courseEnrollmentEmail(course.courseName, user.firstName)
+            );
+        } catch (mailError) {
+            // console.log("Enrollment email error:", mailError);
         }
         // now all things are done return res 200
         return res.status(200).json({
@@ -174,7 +231,7 @@ exports.verifyPayment = async (req, res) => {
         });
     }
     catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Failed to verify signature",
@@ -230,9 +287,9 @@ exports.verifyPayment = async (req, res) => {
 //         // proceed to payment
 //         try {
 //             var paymentDetails = await instance.orders.create(options);
-//             console.log("Payment details are ", paymentDetails);
+//             // console.log("Payment details are ", paymentDetails);
 //         } catch (error) {
-//             console.log(error);
+//             // console.log(error);
 //             return res.status(403).json({
 //                 success: false,
 //                 message: "Payment failure",
@@ -246,7 +303,7 @@ exports.verifyPayment = async (req, res) => {
 //             data: { paymentDetails, courseDetails, orderId: paymentDetails.id }
 //         })
 //     } catch (error) {
-//         console.log(error);
+//         // console.log(error);
 //         return res.status(500).json({
 //             success: false,
 //             message: "Internal server error Unable to capture payments",
@@ -299,7 +356,7 @@ exports.verifySignature = async (req, res) => {
             });
         }
         // fetch the course and enroll the student in the course
-        const courseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { $push: { studentsEnrolled: {student: id}} }, { new: true });
+        const courseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { $push: { studentsEnrolled: { student: id } } }, { new: true });
         // validating courseDetails
         if (!courseDetails) {
             return res.status(401).json({
@@ -332,7 +389,7 @@ exports.verifySignature = async (req, res) => {
             data: { courseDetails, updatedUserDetails }
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error Unable to capture payments",
@@ -381,7 +438,7 @@ exports.sendPaymentSuccessEmail = async (req, res) => {
             data: { orderId, paymentId, amount, user }
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Unable to send payment email",
@@ -389,3 +446,38 @@ exports.sendPaymentSuccessEmail = async (req, res) => {
         })
     }
 }
+
+// Mark a Razorpay order as failed when checkout emits payment.failed
+exports.paymentFailed = async (req, res) => {
+    try {
+        const { orderId, paymentId } = req.body;
+        if (!orderId) {
+            return res.status(400).json({
+                success: false,
+                message: "Order id is required",
+            });
+        }
+
+        const updatedPayment = await Payment.findOneAndUpdate(
+            { orderId },
+            {
+                ...(paymentId ? { paymentId } : {}),
+                status: "failed",
+            },
+            { new: true }
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Payment status updated to failed",
+            data: updatedPayment,
+        });
+    } catch (error) {
+        // console.log(error);
+        return res.status(500).json({
+            success: false,
+            message: "Unable to record failed payment",
+            error: error.message,
+        });
+    }
+};

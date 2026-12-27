@@ -17,11 +17,11 @@ const EditProfile = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const [formattedDOB, setFormattedDOB] = useState("");
     setTimeout(() => {
-        const dummyDateOfBirth =  user?.additionalDetails?.dateOfBirth?.split('.') || "";
-    const date = dummyDateOfBirth != "" && dummyDateOfBirth[0];
-    const month = dummyDateOfBirth != "" && dummyDateOfBirth[1];
-    const year = dummyDateOfBirth != "" && dummyDateOfBirth[2];
-    const finalFormattedDOB = dummyDateOfBirth != "" ? `${month}/${date}/${year}` : "";
+        const dummyDateOfBirth = user?.additionalDetails?.dateOfBirth?.split('.') || "";
+        const date = dummyDateOfBirth != "" && dummyDateOfBirth[0];
+        const month = dummyDateOfBirth != "" && dummyDateOfBirth[1];
+        const year = dummyDateOfBirth != "" && dummyDateOfBirth[2];
+        const finalFormattedDOB = dummyDateOfBirth != "" ? `${month}/${date}/${year}` : "";
         setFormattedDOB(finalFormattedDOB);
     }, [1000])
 

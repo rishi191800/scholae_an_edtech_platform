@@ -10,8 +10,8 @@ const {logIn, signUp, sendOTP, changePassword} = require('../controllers/Auth');
 const {resetPasswordToken, resetPassword} = require('../controllers/ResetPassword');
 
 // importing middleware
-const {auth} = require('../middlewares/auth');
-
+const {auth, isStudentOrInstructor, isAdmin} = require('../middlewares/auth');
+const { createContactMessage, updateContactMessage, getAllContactMessages } = require('../controllers/ContactUs');
 
 // -------------------------- routes for login, signup and authentication --------------------------
 // route for login open routes
@@ -29,7 +29,6 @@ router.post('/changePassword', auth, changePassword);
 router.post('/reset-password-token', resetPasswordToken);
 // routes for rest password
 router.post('/reset-password', resetPassword);
-
 
 // exporting router
 module.exports = router;

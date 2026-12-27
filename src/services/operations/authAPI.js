@@ -1,10 +1,11 @@
 import { toast } from "react-hot-toast"
 
-import { setLoading, setToken } from "../../slice/authSlice"
-import { resetCart, setCart } from "../../slice/cartSlice"
+import { setLoading, setToken } from "../../slice/authSlice";
+import { resetCart, setCart } from "../../slice/cartSlice";
 import { setUser } from "../../slice/profileSlice"
-import { apiConnector } from "../apiConnector"
-import { endpoints } from "../apis"
+import { apiConnector } from "../apiConnector";
+import { endpoints } from "../apis";
+import { getApiErrorMessage } from "../../utils/errorHandler";
 
 const {
   SENDOTP_API,
@@ -23,9 +24,9 @@ export function sendOtp(email, navigate) {
         email,
         checkUserPresent: true,
       })
-      console.log("SENDOTP API RESPONSE............", response)
+      // console.log("SENDOTP API RESPONSE............", response)
 
-      console.log(response.data.success)
+      // console.log(response.data.success)
 
       if (!response.data.success) {
         throw new Error(response.data.message)
@@ -34,8 +35,8 @@ export function sendOtp(email, navigate) {
       toast.success("OTP Sent Successfully")
       navigate("/verify-email")
     } catch (error) {
-      console.log("SENDOTP API ERROR............", error)
-      toast.error("Could Not Send OTP")
+      // console.log("SENDOTP API ERROR............", error)
+      toast.error(getApiErrorMessage(error, "Could not send OTP. Please try again."))
     }
     dispatch(setLoading(false))
     toast.dismiss(toastId)
@@ -66,7 +67,7 @@ export function signUp(
         otp,
       })
 
-      console.log("SIGNUP API RESPONSE............", response)
+      // console.log("SIGNUP API RESPONSE............", response)
 
       if (!response.data.success) {
         throw new Error(response.data.message)
@@ -74,8 +75,8 @@ export function signUp(
       toast.success("Signup Successful")
       navigate("/login")
     } catch (error) {
-      console.log("SIGNUP API ERROR............", error)
-      toast.error("Signup Failed")
+      // console.log("SIGNUP API ERROR............", error)
+      toast.error(getApiErrorMessage(error, "Sign-up failed. Please try again."))
       navigate("/signup")
     }
     dispatch(setLoading(false))
@@ -88,12 +89,9 @@ export function login(email, password, navigate) {
     const toastId = toast.loading("Loading...")
     dispatch(setLoading(true))
     try {
-      const response = await apiConnector("POST", LOGIN_API, {
-        email,
-        password,
-      })
+      const response = await apiConnector("POST", LOGIN_API, { email, password })
 
-      console.log("LOGIN API RESPONSE............", response)
+      // console.log("LOGIN API RESPONSE............", response)
 
       if (!response?.data?.success) {
         throw new Error(response.data.message)
@@ -122,8 +120,8 @@ export function login(email, password, navigate) {
 
       navigate("/dashboard/my-profile")
     } catch (error) {
-      console.log("LOGIN API ERROR............", error)
-      toast.error("Login Failed")
+      // console.log("LOGIN API ERROR............", error)
+      toast.error(getApiErrorMessage(error, "Login failed. Please check your credentials."))
     }
     dispatch(setLoading(false))
     toast.dismiss(toastId)
@@ -135,9 +133,9 @@ export function getPasswordResetToken(email, setEmailSent) {
     const toastId = toast.loading("Loading...")
     dispatch(setLoading(true))
     try {
-      const response = await apiConnector("POST", RESETPASSTOKEN_API, {email});
+      const response = await apiConnector("POST", RESETPASSTOKEN_API, { email });
 
-      console.log("RESETPASSTOKEN RESPONSE............", response);
+      // console.log("RESETPASSTOKEN RESPONSE............", response);
 
       if (!response?.data?.success) {
         throw new Error(response.data.message)
@@ -146,9 +144,9 @@ export function getPasswordResetToken(email, setEmailSent) {
       toast.success("Reset Email Sent")
       setEmailSent(true)
     } catch (error) {
-      console.log("RESETPASSTOKEN ERROR............", error)
-      toast.error("Failed To Send Reset Email")
-      console.log(error.message)
+      // console.log("RESETPASSTOKEN ERROR............", error)
+      toast.error(getApiErrorMessage(error, "Failed to send password reset email."))
+      // console.log(error.message)
     }
     toast.dismiss(toastId)
     dispatch(setLoading(false))
@@ -166,7 +164,7 @@ export function resetPassword(password, confirmPassword, token, navigate) {
         token,
       })
 
-      console.log("RESETPASSWORD RESPONSE............", response)
+      // console.log("RESETPASSWORD RESPONSE............", response)
 
       if (!response.data.success) {
         throw new Error(response.data.message)
@@ -175,8 +173,8 @@ export function resetPassword(password, confirmPassword, token, navigate) {
       toast.success("Password Reset Successfully")
       navigate("/login")
     } catch (error) {
-      console.log("RESETPASSWORD ERROR............", error)
-      toast.error("Failed To Reset Password")
+      // console.log("RESETPASSWORD ERROR............", error)
+      toast.error(getApiErrorMessage(error, "Failed to reset password."))
     }
     toast.dismiss(toastId)
     dispatch(setLoading(false))

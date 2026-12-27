@@ -10,50 +10,53 @@ const mongoose = require('mongoose');
 
 
 // creating a function create rating 
-exports.createRating = async(req, res) => {
+exports.createRating = async (req, res) => {
     try {
         // fetching rating and reviews data
-        const {rating, review, courseId} = req.body;
+        const { rating, review, courseId } = req.body;
         // fetching user id
-        const {id} = req.user;
+        const { id } = req.user;
         // validating data
-        if(!rating || !review || !courseId || !id){
-            return res.status(401).json({
+        if (!rating || !review || !courseId || !id) {
+            return res.status(400).json({
                 success: false,
-                message: "All fields are required"
+                message: "Rating, review, and course ID are required."
             });
         }
         // fetching if the user is enrolled in the course or not
-        const userEnrolled = await Course.findById({_id: courseId, studentsEnrolled: {$elemMatch: {_id: id}}});
+        const userEnrolled = await Course.findOne({
+            _id: courseId,
+            "studentsEnrolled.student": id,
+        });
         // validating userEnrolled
-        if(!userEnrolled){
-            return res.status(401).json({
+        if (!userEnrolled) {
+            return res.status(403).json({
                 success: false,
-                message: "User is not enrolled in the course"
+                message: "You must be enrolled in this course to submit a review."
             });
         }
         // fetching if user has already reviewed or not
-        const reviewDetails = await RatingAndReviews.findOne({user: id, course: courseId});
+        const reviewDetails = await RatingAndReviews.findOne({ user: id, course: courseId });
         // validating reviewDetials
-        if(reviewDetails){
+        if (reviewDetails) {
             return res.status(400).json({
                 success: false,
-                message: "user has already reviews the course"
+                message: "You have already reviewed this course."
             });
         }
         // create reviews
-        const ratingReview = await RatingAndReviews.create({rating, review, user: id, course: courseId});
+        const ratingReview = await RatingAndReviews.create({ rating, review, user: id, course: courseId });
         // validating rating review
-        if(!ratingReview){
+        if (!ratingReview) {
             return res.status(401).json({
                 success: false,
                 message: "Unable to create rating and review"
             });
         }
         // add rating and review in the course details
-        const updatedCourseDetails = await Course.findByIdAndUpdate({_id: courseId}, {$push: {ratingAndReviews: ratingReview._id}}, {new: true});
+        const updatedCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { $push: { ratingAndReviews: ratingReview._id } }, { new: true });
         // validating data
-        if(!updatedCourseDetails){
+        if (!updatedCourseDetails) {
             return res.status(401).json({
                 success: false,
                 message: "Unable to update rating and reviews in course schema"
@@ -66,7 +69,7 @@ exports.createRating = async(req, res) => {
             data: ratingReview
         })
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to create rating",
@@ -77,21 +80,21 @@ exports.createRating = async(req, res) => {
 
 
 // creating a function to get average rating 
-exports.getAverageRating = async(req, res) => {
+exports.getAverageRating = async (req, res) => {
     try {
         // fetching course id
-        const {courseId} = req.body;
+        const { courseId } = req.body;
         // validating course id
-        if(!courseId){
+        if (!courseId) {
             return res.status(401).json({
                 success: false,
                 message: "Course id not found"
             });
         }
         // fetching average rating
-        const averageRating = await RatingAndReviews.aggregate([{$match: {course: new mongoose.Types.ObjectId(courseId)}}, {$group: {id: null, averageRating: {$avg: "$rating"}}}]);
+        const averageRating = await RatingAndReviews.aggregate([{ $match: { course: new mongoose.Types.ObjectId(courseId) } }, { $group: { id: null, averageRating: { $avg: "$rating" } } }]);
         // validating averageRating
-        if(!averageRating){
+        if (!averageRating) {
             return res.status(401).json({
                 success: false,
                 message: "Average rating not found",
@@ -105,7 +108,7 @@ exports.getAverageRating = async(req, res) => {
             data: averageRating
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to get average rating",
@@ -116,12 +119,12 @@ exports.getAverageRating = async(req, res) => {
 
 
 // creating a function to get all rating and reveiws
-exports.getAllRating = async(req, res) => {
+exports.getAllRating = async (req, res) => {
     try {
         // fetching all rating and reviews 
-        const allRatingAndReviews = await RatingAndReviews.find({}).sort({rating: "desc"}).populate({path: "user", select: "firstName lastName email image",}).populate({path: "course", select: "courseName"}).exec();
+        const allRatingAndReviews = await RatingAndReviews.find({}).sort({ rating: "desc" }).populate({ path: "user", select: "firstName lastName email image", }).populate({ path: "course", select: "courseName" }).exec();
         // validating allRatingAndReviews
-        if(!allRatingAndReviews){
+        if (!allRatingAndReviews) {
             return res.status(401).json({
                 success: false,
                 message: "All Rating and Reviews not found"
@@ -129,12 +132,12 @@ exports.getAllRating = async(req, res) => {
         }
         // now return res 200
         return res.status(200).json({
-            success : true,
+            success: true,
             message: "All rating and reveiws fetched successfully",
             data: allRatingAndReviews
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to get all rating",

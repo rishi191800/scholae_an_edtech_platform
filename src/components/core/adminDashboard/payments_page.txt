@@ -1,0 +1,150 @@
+import { DownloadIcon, IndianRupee } from "lucide-react"
+import { useSelector } from "react-redux"
+import { Table, Tbody, Td, Th, Thead, Tr } from "react-super-responsive-table"
+
+const Payments = () => {
+
+const { paymentDetails } = useSelector((state) => state.admin);
+// console.log("PAYMENT DETAILS.............", paymentDetails);
+return (
+<div className="text-richblack-5 flex flex-col justify-center gap-8">
+    {/* top section */}
+    <section className="flex items-center justify-between">
+        {/* heading */}
+        <div className="flex flex-col gap-1">
+            <h1 className="text-3xl font-bold">Payments & Revenue</h1>
+            <p className="text-richblack-400 font-medium">Razorpay transaction logs, platform commission, and instructor
+                payouts.</p>
+        </div>
+        <button
+            className="flex items-center justify-center gap-2 bg-richblack-800 py-2 px-4 text-richblack-300 rounded-lg border border-richblack-600 cursor-pointer tracking-wider">
+            <DownloadIcon size={20} />
+            <span>Export CSV</span>
+        </button>
+    </section>
+
+    {/* second section revenue */}
+    <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {/* cross volume razorpay */}
+        <div className="flex flex-col gap-2 bg-richblack-800 p-6 rounded-xl border border-richblack-600">
+            <p className="text-sm text-richblack-400">Gross Volume (Razorpay)</p>
+            <p className="text-2xl font-bold text-richblack-5 flex items-center">
+                <IndianRupee size={20} /> 12,45,800
+            </p>
+            <span
+                className="text-sm text-caribbeangreen-200 bg-caribbeangreen-200/10 font-medium py-1 px-3 rounded-lg w-fit">100%
+                settled</span>
+        </div>
+
+        {/* platform commission 20% */}
+        <div className="flex flex-col gap-2 bg-richblack-800 p-6 rounded-xl border border-richblack-600">
+            <p className="text-sm text-richblack-400">Platform Commission (20%)</p>
+            <p className="text-2xl font-bold text-yellow-100 flex items-center">
+                <IndianRupee size={20} /> 2,49,160
+            </p>
+            <span
+                className="text-sm text-caribbeangreen-200 bg-caribbeangreen-200/10 font-medium py-1 px-3 rounded-lg w-fit">Net
+                Scholae Revenue</span>
+        </div>
+
+        {/* pending instructor payout */}
+        <div className="flex flex-col gap-2 bg-richblack-800 p-6 rounded-xl border border-richblack-600">
+            <p className="text-sm text-richblack-400">Pending Instructor Payouts</p>
+            <p className="text-2xl font-bold text-richblack-5 flex items-center">
+                <IndianRupee size={20} /> 1,84,500
+            </p>
+            <span className="text-sm text-blue-200 bg-blue-200/10 font-medium py-1 px-3 rounded-lg w-fit">Scheduled for
+                1st of month</span>
+        </div>
+    </section>
+
+    {/* razorpay recent transaction */}
+    <section className="bg-richblack-800 rounded-xl border border-richblack-600">
+        {/* heading */}
+        <div className="text-lg font-bold text-richblack-5 p-6">Razorpay Recent Transactions</div>
+        {/* table heading */}
+        {
+        paymentDetails.length > 0 ? (
+        <div className="overflow-x-auto">
+            <Table className="w-full text-left border-collapse">
+                <Thead>
+                    <Tr className="bg-richblack-900/80 border border-richblack-700">
+                        <Th className="py-5 px-5 text-xs font-semibold uppercase tracking-wider text-richblack-300">
+                            ORDER ID</Th>
+                        <Th className="py-5 px-5 text-xs font-semibold uppercase tracking-wider text-richblack-300">
+                            STUDENT</Th>
+                        <Th
+                            className="flex-1 py-5 px-5 text-xs font-semibold uppercase tracking-wider text-richblack-300">
+                            COURSE</Th>
+                        <Th className="py-5 px-5 text-xs font-semibold uppercase tracking-wider text-richblack-300">
+                            AMOUNT</Th>
+                        <Th className="py-5 px-5 text-xs font-semibold uppercase tracking-wider text-richblack-300">DATE
+                        </Th>
+                        <Th className="py-5 px-5 text-xs font-semibold uppercase tracking-wider text-richblack-300">
+                            STATUS</Th>
+                    </Tr>
+                </Thead>
+
+                {/* table body */}
+                <Tbody>
+                    {
+                    paymentDetails.map((payment) => (
+                    <Tr key={payment?._id}>
+                        {/* order id */}
+                        <Td className="py-4 px-4">
+                            <span className={`text-xs px-3 py-1.5 text-richblack-100`}>
+                                {payment?._id}
+                            </span>
+                        </Td>
+
+                        {/* student details */}
+                        <Td className="py-4 px-4">
+                            <span className={`text-xs px-3 py-1.5
+                                text-richblack-100`}>{payment?.notes?.userDetails?.firstName}
+                                {payment?.notes?.userDetails?.lastName}</span>
+                        </Td>
+
+                        {/* course details */}
+                        <Td className="py-4 px-4">
+                            <span className={`text-xs px-3 py-1.5 text-richblack-100`}>
+                                {payment?.notes?.courseName}
+                            </span>
+                        </Td>
+
+                        {/* amount */}
+                        <Td className="py-4 px-4">
+                            <span className={`text-xs px-3 py-1.5 text-richblack-100`}>
+                                {(payment.amount / 100).toLocaleString('en-In')}
+                            </span>
+                        </Td>
+
+                        {/* date */}
+                        <Td className="py-4 px-4">
+                            <span className={`text-xs px-3 py-1.5 text-richblack-100`}>
+                                {(payment.createdAt).toLocaleDateString('en-in')}
+                            </span>
+                        </Td>
+
+                        {/* status */}
+                        <Td className="py-4 px-4">
+                            <span className={`text-xs px-3 py-1.5 text-richblack-100`}>
+                                {payment.status}
+                            </span>
+                        </Td>
+                    </Tr>
+                    ))
+                    }
+                </Tbody>
+            </Table>
+        </div>
+        ) : (
+        <div className="text-lg text-richblack-400 text-center min-h-[20vh] flex items-center justify-center">No payment
+            details available</div>
+        )
+        }
+    </section>
+</div>
+)
+}
+
+export default Payments

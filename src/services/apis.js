@@ -15,6 +15,13 @@ export const profileEndpoints = {
   GET_USER_ENROLLED_COURSES_API: BASE_URL + "/profile/getEnrolledCourses",
   GET_INSTRUCTOR_DATA_API: BASE_URL + "/profile/instructorDashboard",
   GET_ADMIN_DATA_API: BASE_URL + "/profile/adminDashboard",
+  CHANGE_USER_STATUS_API: BASE_URL + "/profile/changeUserStatus",
+  CREATE_QUERY_API: BASE_URL + "/profile/createQuery",
+  UPDATE_QUERY_API: BASE_URL + "/profile/updateQuery",
+  GET_ALL_QUERY_API: BASE_URL + "/profile/getAllQuery",
+  GET_ADMIN_SETTING_API: BASE_URL + "/profile/getAdminSetting",
+  UPDATE_ADMIN_SETTING_API: BASE_URL + "/profile/updateAdminSetting",
+  GET_MAINTENANCE_STATUS_API: BASE_URL + "/profile/getMaintenanceStatus",
 }
 
 // STUDENTS ENDPOINTS
@@ -22,6 +29,7 @@ export const studentEndpoints = {
   COURSE_PAYMENT_API: BASE_URL + "/payment/capturePayment",
   COURSE_VERIFY_API: BASE_URL + "/payment/verifyPayment",
   SEND_PAYMENT_SUCCESS_EMAIL_API: BASE_URL + "/payment/sendPaymentSuccessEmail",
+  PAYMENT_FAILED_API: BASE_URL + "/payment/paymentFailed",
 }
 
 // COURSE ENDPOINTS
@@ -64,8 +72,11 @@ export const catalogData = {
   CATALOGPAGEDATA_API: BASE_URL + "/course/getCategoryPageDetails",
 }
 // CONTACT-US API
-export const contactusEndpoint = {
-  CONTACT_US_API: BASE_URL + "/reach/contact",
+export const contactUsEndpoint = {
+  CREATE_CONTACT_MESSAGE_API: BASE_URL + "/contact/createContactMessage",
+  UPDATE_CONTACT_MESSAGE_API: BASE_URL + "/contact/updateContactMessage",
+  GET_ALL_CONTACT_MESSAGES_API: BASE_URL + "/contact/getAllContactMessages",
+  DELETE_CONTACT_MESSAGE_API: BASE_URL + "/contact/deleteContactMessage",
 }
 
 // SETTINGS PAGE API

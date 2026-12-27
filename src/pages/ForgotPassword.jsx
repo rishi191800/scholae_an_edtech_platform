@@ -10,9 +10,9 @@ const ForgotPassword = () => {
     const dispatch = useDispatch();
     const { loading } = useSelector((state) => state.auth);
 
-    const handleOnSubmit = (event)=> {
+    const handleOnSubmit = (event) => {
         event.preventDefault();
-        // console.log("user email is ", email);
+        // // console.log("user email is ", email);
         dispatch(getPasswordResetToken(email, setEmailSent));
     }
 

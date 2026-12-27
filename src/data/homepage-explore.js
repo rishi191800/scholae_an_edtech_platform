@@ -3,45 +3,45 @@ export const HomePageExplore = [
         tag: 'Free',
         courses : [
             {
-                heading : "Learn HTML",
-                description : "This course covers the basic concepts of HTML including creating and structuring web pages, adding text, links, images, and more.",
+                heading : "HTML5 & Modern CSS",
+                description : "Build responsive, accessible web layouts with Flexbox, Grid, and clean semantic markup.",
                 level : 'Beginner',
-                lessionNumber : 6
+                lessionNumber : 12
             },
             {
-                heading : "Learn CSS",
-                description : "This course explores advanced topics in HTML5 and CSS3, including animations, transitions, and layout techniques",
+                heading : "JavaScript Foundation",
+                description : "Master closures, async/await, DOM manipulation, and ES2026 best practices from scratch.",
                 level : 'Beginner',
-                lessionNumber : 6
+                lessionNumber : 16
             },
             {
-                heading : "Responsive Web design",
-                description : "This course teaches responsive web design techniques, allowing web pages to adapt to different devices and screen sizes",
+                heading : "Git & GitHub Workflows",
+                description : "Collaborate like a pro with branching strategies, pull requests, and CI/CD basics.",
                 level : 'Beginner',
-                lessionNumber : 6
+                lessionNumber : 8
             },
         ]
     },
     {
-        tag: 'New to Coding',
+        tag: 'New to Tech',
         courses : [
             {
-                heading : "HTML",
-                description : "This course covers the basic concepts of HTML including creating and structuring web pages, adding text, links, images, and more.",
+                heading : "Python for Everyone",
+                description : "Write your first Python scripts, automate daily tasks, and build data-driven mini apps.",
                 level : 'Beginner',
-                lessionNumber : 6
+                lessionNumber : 18
             },
             {
-                heading : "CSS",
-                description : "This course explores advanced topics in HTML5 and CSS3, including animations, transitions, and layout techniques",
+                heading : "Computer Science Basics",
+                description : "Understand how the internet, memory, databases, and operating systems work under the hood.",
                 level : 'Beginner',
-                lessionNumber : 6
+                lessionNumber : 14
             },
             {
-                heading : "Responsive ",
-                description : "This course teaches responsive web design techniques, allowing web pages to adapt to different devices and screen sizes",
+                heading : "SQL & Relational Data",
+                description : "Design normalized schemas and write fast analytical queries in PostgreSQL.",
                 level : 'Beginner',
-                lessionNumber : 6
+                lessionNumber : 15
             },
         ]
     },
@@ -49,45 +49,45 @@ export const HomePageExplore = [
         tag: 'Most Popular',
         courses : [
             {
-                heading : "Java",
-                description : "This course covers the basic concepts of HTML including creating and structuring web pages, adding text, links, images, and more.",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "Full-Stack MERN Mastery",
+                description : "TBuild and deploy production apps using MongoDB, Express, React, and Node.js.",
+                level : 'Intermediate',
+                lessionNumber : 42
             },
             {
-                heading : "Python",
-                description : "This course explores advanced topics in HTML5 and CSS3, including animations, transitions, and layout techniques",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "Applied Generative AI",
+                description : "Create RAG pipelines, AI agents, and LLM-powered web applications with Python.",
+                level : 'Intermediate',
+                lessionNumber : 28
             },
             {
-                heading : "SCSS",
-                description : "This course teaches responsive web design techniques, allowing web pages to adapt to different devices and screen sizes",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "DSA & Interview Prep",
+                description : "Solve 200+ curated algorithm problems with step-by-step pattern breakdowns.",
+                level : 'Intermediate',
+                lessionNumber : 36
             },
         ]
     },
     {
-        tag: 'Skills Paths',
+        tag: 'Skill Paths',
         courses : [
             {
-                heading : "Flask",
-                description : "This course covers the basic concepts of HTML including creating and structuring web pages, adding text, links, images, and more.",
+                heading : "React & Next.js Pro",
+                description : "Server components, state architecture, performance tuning, and Tailwind UI systems.",
                 level : 'Beginner',
-                lessionNumber : 6
+                lessionNumber : 30
             },
             {
-                heading : "Django",
-                description : "This course explores advanced topics in HTML5 and CSS3, including animations, transitions, and layout techniques",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "Docker & Kubernetes",
+                description : "TContainerize microservices and orchestrate resilient deployments in the cloud.",
+                level : 'Advanced',
+                lessionNumber : 24
             },
             {
-                heading : "Fast API",
-                description : "This course teaches responsive web design techniques, allowing web pages to adapt to different devices and screen sizes",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "System Design Essentials",
+                description : "TLearn load balancing, caching, sharding, and event-driven architecture.",
+                level : 'Advanced',
+                lessionNumber : 22
             },
         ]
     },
@@ -95,22 +95,22 @@ export const HomePageExplore = [
         tag: 'Career Paths',
         courses : [
             {
-                heading : "Next.js",
-                description : "This course covers the basic concepts of HTML including creating and structuring web pages, adding text, links, images, and more.",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "Frontend Engineer Track",
+                description : "End-to-end roadmap from UI fundamentals to production React & TypeScript apps.",
+                level : 'All Levels',
+                lessionNumber : 64
             },
             {
-                heading : "Nuxt.js",
-                description : "This course explores advanced topics in HTML5 and CSS3, including animations, transitions, and layout techniques",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "Backend Architect Track",
+                description : "Master Node.js, Go, distributed databases, security, and cloud infrastructure.",
+                level : 'Intermediate',
+                lessionNumber : 58
             },
             {
-                heading : "Sanity",
-                description : "This course teaches responsive web design techniques, allowing web pages to adapt to different devices and screen sizes",
-                level : 'Beginner',
-                lessionNumber : 6
+                heading : "AI Engineer Track",
+                description : "Deep learning, fine-tuning, vector search, and scalable ML deployment.",
+                level : 'Advanced',
+                lessionNumber : 52
             },
         ]
     },

@@ -1,7 +1,6 @@
 import React from 'react'
 import { FooterLink2 } from '../../data/footer-links'
 import { Link } from 'react-router-dom'
-import Logo from '../../assets/Logo/Logo-Full-Light.png'
 import { FaFacebook, FaGoogle, FaTwitter, FaYoutube } from "react-icons/fa"
 const BottomFooter = ["Privacy Policy", "Cookie Policy", "Terms"];
 const Resources = ["Articles", "Blog", "Chart Sheet", "Code challenges", "Docs", "Projects", "Videos", "Workspaces"];
@@ -18,7 +17,7 @@ const Footer = () => {
           {/* section 1 */}
           <div className="lg:w-[50%] flex flex-wrap flex-row justify-between lg:border-r lg:border-richblack-700 pl-3 lg:pr-5 gap-3">
             <div className="w-[30%] flex flex-col gap-3 lg:w-[30%] mb-7 lg:pl-0">
-              <img src={Logo} alt="" className="object-contain" />
+              <img src="/Scholae_logo.png" alt="Scholae Logo" className="h-11 w-fit object-contain" />
               <h1 className="text-richblack-50 font-semibold text-[16px]">Company</h1>
               <div className="flex flex-col gap-2">
                 {
@@ -112,7 +111,7 @@ const Footer = () => {
               ))
             }
           </div>
-          <div className="text-center">Made with ❤️ CodeHelp © {year} Scholae - An EdTech Platform</div>
+          <div className="text-center">Made by Rishikesh Kumar under the guidance of code Help - Love Babbar © {year} Scholae - An EdTech Platform</div>
         </div>
       </div>
     </div>

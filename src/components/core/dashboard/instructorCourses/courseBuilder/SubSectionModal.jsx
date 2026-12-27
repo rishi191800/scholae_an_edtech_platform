@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
-import {createSubSection,updateSubSection} from "../../../../../services/operations/courseDetailsAPI";
+import { createSubSection, updateSubSection } from "../../../../../services/operations/courseDetailsAPI";
 import { setCourse } from "../../../../../slice/courseSlice";
 import { RxCross2 } from "react-icons/rx";
 import Upload from "../Upload";
@@ -56,7 +56,7 @@ const SubSectionModal = ({
       formData.append("video", currentValues.video);
     }
 
-    console.log("The value of formData is ", formData);
+    // console.log("The value of formData is ", formData);
     const result = await updateSubSection(formData, token);
     if (result) {
       // update the structure of course VVI
@@ -88,14 +88,14 @@ const SubSectionModal = ({
     formData.append("title", data.title);
     formData.append("description", data.description);
     formData.append("video", data.video);
-    // console.log("Form data and data is", formData, data);
-    // console.log("Value of section id is ", modalData);
-    // console.log("value of title is ", data.title);
-    // console.log("value of description is ", data.description);
-    // console.log("value of video is ", data.video);
+    // // console.log("Form data and data is", formData, data);
+    // // console.log("Value of section id is ", modalData);
+    // // console.log("value of title is ", data.title);
+    // // console.log("value of description is ", data.description);
+    // // console.log("value of video is ", data.video);
     setLoading(true);
     const result = await createSubSection(formData, token);
-    console.log("Value of result after creating sub section is ", result);
+    // console.log("Value of result after creating sub section is ", result);
     if (result) {
       // update the structure of the course VVI
       const updatedCourseContent = course.courseContent.map((section) =>
@@ -118,12 +118,12 @@ const SubSectionModal = ({
   }, []);
 
   if (loading) {
-        return (
-            <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
-                <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
-            </div>
-        );
-    }
+    return (
+      <div className="w-full min-h-[calc(100vh-10rem)] flex items-center justify-center">
+        <div className="w-16 h-16 border-4 border-richblack-500 border-t-yellow-50 rounded-full animate-spin"></div>
+      </div>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-[1000] !mt-0 grid h-screen w-screen place-items-center overflow-auto bg-opacity-10 backdrop-blur-sm">

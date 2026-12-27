@@ -1,18 +1,15 @@
-import { useState } from "react"
-import { useDispatch } from "react-redux"
-import { Link, useNavigate } from "react-router-dom"
-import { login } from "../../../services/operations/authAPI"
-import { Eye, EyeClosed } from "lucide-react"
+import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import { login } from "../../../services/operations/authAPI";
+import { Eye, EyeClosed } from "lucide-react";
 
 function LoginForm() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  })
+  const [formData, setFormData] = useState({ email: "", password: "" })
 
-  const [showPassword, setShowPassword] = useState(false)
+  const [showPassword, setShowPassword] = useState(false);
 
   const { email, password } = formData
 

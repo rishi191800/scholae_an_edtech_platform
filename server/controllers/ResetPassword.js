@@ -4,15 +4,16 @@ const User = require('../models/User');
 const mailSender = require('../utils/mailSender');
 // importing bcrypt for password hashing
 const bcrypt = require('bcrypt');
-// creating a controller for reseting password using token by sending email
+const crypto = require('crypto');
+// creating a controller for resetting password using token by sending email
 exports.resetPasswordToken = async (req, res) => {
     try {
         // fetching email form req.body
         const { email } = req.body;
         if (!email) {
-            return res.status(401).json({
+            return res.status(400).json({
                 success: false,
-                message: "Please enter your email id"
+                message: "Please enter your email address."
             });
         }
         // checking if user exits or not using this email
@@ -20,26 +21,27 @@ exports.resetPasswordToken = async (req, res) => {
         if (!userData) {
             return res.status(404).json({
                 success: false,
-                message: "user doesn't exits"
+                message: "No account is registered with this email address."
             });
         }
 
-        // creating unique token for reseting password using crypto (buit-in node module)
+        // creating unique token for resetting password using crypto (built-in node module)
         const token = crypto.randomUUID();
-        // now update userDetails and add token and resetPasswordExpires in database
-        const updatedUserData = await User.findOneAndUpdate({ email }, { token: token, resetPasswordExpires: Date.now() + 5 * 60 * 100 }, { new: true });
+        // now update userDetails and add token and resetPasswordExpires in database (5 minutes)
+        const updatedUserData = await User.findOneAndUpdate({ email }, { token: token, resetPasswordExpires: Date.now() + 5 * 60 * 1000 }, { new: true });
         // if updatedUserData not found
         if (!updatedUserData) {
             return res.status(400).json({
                 success: false,
-                message: "Unable to update user in database"
+                message: "Unable to generate password reset link. Please try again."
             });
         }
         // now generate link to reset password
-        const resetPasswordLink = `http://localhost:3000/update-password/${token}`;
+        const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
+        const resetPasswordLink = `${frontendUrl}/update-password/${token}`;
         // send mail along with resetPasswordLink
         const mailResponse = await mailSender(updatedUserData.email, "Reset Your Password through the given link", `Reset Password Link: ${resetPasswordLink}`);
-        console.log("mailResponse is ", mailResponse)
+        // console.log("mailResponse is ", mailResponse)
         if (!mailResponse) {
             return res.status(400).json({
                 success: false,
@@ -53,7 +55,7 @@ exports.resetPasswordToken = async (req, res) => {
             data: resetPasswordLink
         });
     } catch (error) {
-        console.log(error)
+        // console.log(error)
         return res.status(500).json({
             success: false,
             message: "Internal server error, unable to send reset password token",
@@ -68,34 +70,34 @@ exports.resetPassword = async (req, res) => {
         // fetching id, password and confirm password form req.body
         const { password, confirmPassword, token } = req.body;
         if (!token || !password || !confirmPassword) {
-            return res.status(401).json({
+            return res.status(400).json({
                 success: false,
-                message: "All fields are required",
+                message: "All fields are required.",
             })
         }
         // matching password and confirm password
         if (password !== confirmPassword) {
             return res.status(400).json({
                 success: false,
-                message: "password is not matching"
+                message: "Password and confirm password do not match."
             });
         }
         // hashing password
         const passwordHashed = await bcrypt.hash(password, 10);
         // if password is unable to hash
         if (!passwordHashed) {
-            return res.status(403).json({
+            return res.status(500).json({
                 success: false,
-                message: "Unable to encrypt the password"
+                message: "Unable to encrypt password. Please try again."
             });
         }
         // fetching user details and update password in database using token
-        const updatedUserData = await User.findOneAndUpdate({ token }, { password: passwordHashed }, { new: true });
+        const updatedUserData = await User.findOneAndUpdate({ token }, { password: passwordHashed, token: null }, { new: true });
         // if user data unable to update
         if (!updatedUserData) {
-            return res.status(401).json({
+            return res.status(400).json({
                 success: false,
-                message: "Unable to update password or token has been expired"
+                message: "Password reset link is invalid or has expired."
             });
         }
         // now all things are done return res 200
@@ -104,7 +106,7 @@ exports.resetPassword = async (req, res) => {
             message: "Password has been updated successfully"
         });
     } catch (error) {
-        console.log(error)
+        // console.log(error)
         return res.status(500).json({
             success: false,
             message: "Internal server error, unable to reset password",

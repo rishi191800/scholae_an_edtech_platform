@@ -1,88 +1,77 @@
-import { SearchIcon, Trash2Icon } from "lucide-react"
-import { useEffect, useState } from "react";
-import { manageCoursesFilterData, filterData } from "../../../data/adminData";
+import { RefreshCw, SearchIcon, Trash2Icon } from "lucide-react"
+import { useEffect, useMemo, useState } from "react";
+import { manageCoursesFilterData } from "../../../data/adminData";
 import { Table, Tbody, Td, Th, Thead, Tr } from "react-super-responsive-table";
 import "react-super-responsive-table/dist/SuperResponsiveTableStyle.css"
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getAdminDashboardData } from "../../../services/operations/profileAPI";
 import toast from "react-hot-toast";
-import {changeCourseStatus, deleteCourse} from '../../../services/operations/courseDetailsAPI'
+import { changeCourseStatus, deleteCourse } from '../../../services/operations/courseDetailsAPI'
 
 const ManageCourses = () => {
-
+    const dispatch = useDispatch();
     const [filterButton, setFilterButton] = useState(manageCoursesFilterData[0].name);
-    const [loading, setLoading] = useState(false);
-    const [adminData, setAdminData] = useState({});
+    const [searchQuery, setSearchQuery] = useState("");
     const { token } = useSelector((state) => state.auth);
-    const [filteredData, setFilteredData] = useState(filterData[0].name);
-    const [courses, setCourses] = useState([]);
+    const { allCourses, filter: filteredData, loading } = useSelector((state) => state.admin);
 
     const fetchAdminData = async () => {
-        setLoading(true);
         try {
-            const response = await getAdminDashboardData(token, filteredData);
-            setAdminData(response || {});
-            setCourses(response.allCourse || []);
-
+            await getAdminDashboardData(token, filteredData, dispatch);
         } catch (error) {
-            console.log("Error fetching admin data:", error);
+            // console.log("Error fetching admin data:", error);
         }
-        setLoading(false);
     };
 
-    const onChangeHandler = (event) => {
-        const value = event.target.value;
+    const courses = useMemo(() => {
+        const query = searchQuery.trim().toLowerCase();
+        return (allCourses || []).filter((course) => {
+            const matchesStatus = filterButton === "All" || course?.status === filterButton;
+            if (!matchesStatus) return false;
+            if (!query) return true;
+            return (
+                course?.courseName?.toLowerCase().includes(query) ||
+                course?.instructor?.firstName?.toLowerCase().includes(query) ||
+                course?.instructor?.lastName?.toLowerCase().includes(query) ||
+                course?.category?.name?.toLowerCase().includes(query)
+            );
+        });
+    }, [allCourses, filterButton, searchQuery]);
 
-        if (value.trim() === "") {
-            setCourses(adminData.allCourse || []);
-            return;
-        }
-        const searchFilterData = courses.filter((course) => course?.courseName?.toLowerCase()?.includes(value?.toLowerCase()) || course?.instructor?.firstName?.toLowerCase().includes(value?.toLowerCase()) || course?.instructor?.lastName?.toLowerCase().includes(value?.toLowerCase()) || course?.category?.name?.toLowerCase().includes(value?.toLowerCase()));
-        if (searchFilterData) {
-            setCourses(searchFilterData);
-        }
-    }
+    const onChangeHandler = (event) => {
+        setSearchQuery(event.target.value);
+    };
 
     const onClickFilterHandler = (value) => {
         setFilterButton(value);
-        if (value !== "All") {
-            const filteredCourses = adminData.allCourse.filter((course) => course.status === value);
-            setCourses(filteredCourses);
-        }
-        else {
-            setCourses(adminData.allCourse || []);
-        }
-    }
+    };
 
     const onHandleCourseStatus = async (courseId, courseStatus) => {
-        setLoading(true);
         try {
-            const response = await changeCourseStatus({courseId: courseId, status: courseStatus}, token)
-            console.log("Change course Status response ", response);
+            const response = await changeCourseStatus({ courseId: courseId, status: courseStatus }, token);
+            // console.log("Change course Status response ", response);
+            await fetchAdminData();
         } catch (error) {
-            console.log(error);
-            toast.error(error);
+            // console.log(error);
+            toast.error(error?.message || "Failed to update course status");
         }
-        fetchAdminData();
-        setLoading(false);
-    }
+    };
 
     const onHandleDeleteCourse = async (courseId) => {
-        setLoading(true);
         try {
             await deleteCourse({ courseId: courseId }, token);
-            fetchAdminData();
+            await fetchAdminData();
         } catch (error) {
-            console.log(error);
-            toast.error(error);
+            // console.log(error);
+            toast.error(error?.message || "Failed to delete course");
         }
-        setLoading(false);
-    }
+    };
 
     useEffect(() => {
-        if (!token) return;
-        fetchAdminData();
-    }, [token, filteredData]);
+        if (!token || allCourses?.length > 0) return;
+        getAdminDashboardData(token, filteredData, dispatch);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [token]);
 
     if (loading) {
         return (
@@ -91,14 +80,17 @@ const ManageCourses = () => {
             </div>
         );
     }
-    // console.log("admin data is ", adminData);
+    // // console.log("admin data is ", adminData);
     return (
         <div className="text-richblack-5 flex flex-col gap-y-5">
             {/* top section */}
-            <section>
+            <section className="flex flex-wrap gap-y-4 items-center justify-between">
                 {/* heading */}
-                <h1 className="text-3xl font-bold">Manage Courses</h1>
-                <p className="text-sm text-richblack-300">Inspect, approve, unpublish, or remove courses on the platform.</p>
+                <div>
+                    <h1 className="text-3xl font-bold">Manage Courses</h1>
+                    <p className="text-sm text-richblack-300">Inspect, approve, unpublish, or remove courses on the platform.</p>
+                </div>
+                <button type="button" onClick={() => token && fetchAdminData()} disabled={loading} className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-richblack-600 bg-richblack-800 px-4 py-3 text-sm font-semibold text-richblack-25 transition-all hover:border-caribbeangreen-200 hover:text-caribbeangreen-200 disabled:cursor-not-allowed disabled:opacity-40"><RefreshCw size={16} className={loading ? "animate-spin" : ""} /> Refresh</button>
             </section>
 
             {/* search and filter section */}
@@ -106,7 +98,7 @@ const ManageCourses = () => {
                 {/* input box with search logo */}
                 <div className="relative flex flex-1 max-w-md items-center gap-x-3 rounded-lg">
                     <SearchIcon size={15} className="w-4 h-4 text-richblack-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input type="text" placeholder="Search by title, courses, category or instructor" className="w-full bg-richblack-900 border border-richblack-700 rounded-lg pl-10 pr-4 py-2 text-sm text-richblack-5 placeholder-richblack-300 focus:outline-none focus:border-yellow-50" onChange={onChangeHandler} />
+                    <input type="text" value={searchQuery} placeholder="Search by title, courses, category or instructor" className="w-full bg-richblack-900 border border-richblack-700 rounded-lg pl-10 pr-4 py-2 text-sm text-richblack-5 placeholder-richblack-300 focus:outline-none focus:border-yellow-50" onChange={onChangeHandler} />
                 </div>
                 {/* filter button */}
                 <div className="flex flex-wrap items-center gap-3">
@@ -120,7 +112,7 @@ const ManageCourses = () => {
 
             {/* table section */}
             <section className="bg-richblack-800 border border-richblack-700 rounded-2xl overflow-hidden shadow-lg">
-                {adminData?.allCourse?.length > 0 ? (
+                {allCourses?.length > 0 ? (
                     <div className="overflow-x-auto">
                         <Table className="w-full text-left border-collapse">
                             {/* Table Header */}

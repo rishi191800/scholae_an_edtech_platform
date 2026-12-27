@@ -16,6 +16,8 @@ const { uploadImageToCloudinary } = require('../utils/imageUploader');
 const CourseProgress = require('../models/CourseProgress');
 // importing rating and review schema
 const RatingAndReviews = require('../models/RatingAndReviews');
+// importing admin settings schema
+const AdminSettings = require('../models/AdminSettings');
 // importing convert seconds to duration
 const { convertSecondsToDuration } = require('../utils/secToDuration');
 const { default: mongoose } = require('mongoose');
@@ -58,7 +60,7 @@ exports.createCourse = async (req, res) => {
         }
         // upload thumbnail image to cloudinary
         const uploadDetails = await uploadImageToCloudinary(thumbnailImage, process.env.CLOUDINARY_FOLDER);
-        console.log("upload details are ", uploadDetails);
+        // console.log("upload details are ", uploadDetails);
         // validating uploadDetails
         if (!uploadDetails) {
             return res.status(400).json({
@@ -100,7 +102,7 @@ exports.createCourse = async (req, res) => {
             data: courseDetails,
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to create coruse",
@@ -212,7 +214,7 @@ exports.editCourse = async (req, res) => {
             data: updatedCourseDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error, Unable to update course",
@@ -226,7 +228,7 @@ exports.editCourse = async (req, res) => {
 exports.getAllCourses = async (req, res) => {
     try {
         // fetching all courses from the database
-        const allCoursesDetails = await Course.find({}).populate('instructor').select({ courseName: true, courseDescription: true, instructor: true, thumbnail: true, price: true, ratingAndReviews: true, studentsEnrolled: true }).exec();
+        const allCoursesDetails = await Course.find({ status: "Published" }).populate('instructor').populate('category').select({ courseName: true, courseDescription: true, instructor: true, thumbnail: true, price: true, ratingAndReviews: true, studentsEnrolled: true, category: true }).exec();
         // validating all courses details
         if (!allCoursesDetails) {
             return res.status(401).json({
@@ -241,7 +243,7 @@ exports.getAllCourses = async (req, res) => {
             data: allCoursesDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to get all courses",
@@ -289,7 +291,7 @@ exports.getCourseDetails = async (req, res) => {
             data: { courseDetails, totalDuration },
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to get all courses",
@@ -349,7 +351,7 @@ exports.deleteCourse = async (req, res) => {
             const studentId = enrollment?.student?._id || enrollment?.student || enrollment;
             if (!studentId) continue;
             // removing all the student from the course
-            const updatedCourseProgress = await Course.findByIdAndUpdate({ _id: courseId }, { $pullAll: { studentsEnrolled: studentId } }, { new: true });
+            const updatedCourseProgress = await Course.findByIdAndUpdate({ _id: courseId }, { $pull: { studentsEnrolled: studentId } }, { new: true });
             // validating updatedCourseProgress
             if (!updatedCourseProgress) {
                 return res.status(401).json({
@@ -396,7 +398,7 @@ exports.deleteCourse = async (req, res) => {
             message: "Course deleted successfully"
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Internal server error unable to delete course",
@@ -443,7 +445,7 @@ exports.getInstructorCourses = async (req, res) => {
             data: instructorCourseDetails
         });
     } catch (error) {
-        console.log(error.message);
+        // console.log(error.message);
         return res.status(500).json({
             success: false,
             message: "Unable to fetch instructor courses",
@@ -475,20 +477,24 @@ exports.changeCourseStatus = async (req, res) => {
             });
         }
         let updateCourseDetails = null;
-        // if course is marked as pending review
+        // if course is submitted for review by instructor, honor autoApproveCourses setting
         if (status === "Pending Review" && pendingReviewMarked === true) {
-            console.log("pending course and marked true")
-            updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Pending Review" }, { returnDocument: "after" });
-            // if course is not marked as pending review
+            const settings = await AdminSettings.getSettings();
+            const targetStatus = settings.autoApproveCourses ? "Published" : "Pending Review";
+            updateCourseDetails = await Course.findByIdAndUpdate(
+                { _id: courseId },
+                { status: targetStatus },
+                { returnDocument: "after" }
+            );
             if (!updateCourseDetails) {
                 return res.status(401).json({
                     success: false,
-                    message: "Unable to mark course as pending review"
+                    message: "Unable to update course status"
                 });
             }
         }
         else if (status === "Pending Review") {
-            console.log("pending course but marked false default")
+            // console.log("pending course but marked false default")
             updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Published" }, { returnDocument: "after" });
             // if course is not marked as pending review
             if (!updateCourseDetails) {
@@ -500,7 +506,7 @@ exports.changeCourseStatus = async (req, res) => {
         }
         // check if course status draft
         if (status === "Draft") {
-            console.log("inside draft course")
+            // console.log("inside draft course")
             // publish the course
             updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Published" }, { returnDocument: "after" });
             // if course is not published 
@@ -512,7 +518,7 @@ exports.changeCourseStatus = async (req, res) => {
             }
         }
         else if (status === "Published") {
-            console.log("inside published course")
+            // console.log("inside published course")
             // unpublish the course
             updateCourseDetails = await Course.findByIdAndUpdate({ _id: courseId }, { status: "Draft" }, { returnDocument: "after" });
             // if course is not published 
@@ -527,11 +533,11 @@ exports.changeCourseStatus = async (req, res) => {
         // everything is done now return res 200 ok
         return res.status(200).json({
             success: true,
-            message: `Course ${status === "Draft" ? "published" : status === "Published" ? "Unpublished" : status === "Pending Review" ? "Published" : "Pending Review"} successfully`,
+            message: `Course ${updateCourseDetails?.status || status} successfully`,
             data: updateCourseDetails
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Unable to publish course",
@@ -595,7 +601,7 @@ exports.getFullCourseDetails = async (req, res) => {
             }
         });
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         return res.status(500).json({
             success: false,
             message: "Unable to get full details of course",

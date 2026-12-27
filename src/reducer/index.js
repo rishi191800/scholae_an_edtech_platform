@@ -5,6 +5,7 @@ import cartReducer from '../slice/cartSlice';
 import courseReducer from '../slice/courseSlice';
 import viewCourseReducer from '../slice/viewCourseSlice';
 import ratingAndReviewReducer from '../slice/ratingAndReviewSlice';
+import adminReducer from '../slice/adminSlice';
 
 const rootReducer = combineReducers({
     auth: authReducer,
@@ -12,7 +13,8 @@ const rootReducer = combineReducers({
     cart: cartReducer,
     course: courseReducer,
     viewCourse: viewCourseReducer,
-    ratingAndReview: ratingAndReviewReducer
+    ratingAndReview: ratingAndReviewReducer,
+    admin: adminReducer,
 });
 
 export default rootReducer;

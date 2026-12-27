@@ -6,6 +6,7 @@ import ReactStarsRating from "react-awesome-stars-rating";
 import { useEffect, useState } from "react";
 import { getAllRatings } from "../../services/operations/ratingAndReviewsAPI";
 import { FaQuoteLeft, FaStar } from "react-icons/fa";
+
 const ReviewSlider = () => {
     const [reviews, setReviews] = useState([]);
     useEffect(() => {
@@ -14,12 +15,12 @@ const ReviewSlider = () => {
                 const result = await getAllRatings();
                 setReviews(result || []);
             } catch (error) {
-                console.log(error);
+                // console.log(error);
             }
         };
         fetchAllReviews();
     }, []);
-    
+
     return (
         <section className="w-full py-10">
             {/* Heading */}

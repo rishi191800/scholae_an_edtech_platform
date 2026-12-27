@@ -2,52 +2,49 @@ import { Folder, PencilIcon, Plus, Trash2 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { deleteCategory, fetchCourseCategories } from "../../../services/operations/courseDetailsAPI";
 import CategoryForm from "../../common/CategoryForm";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setCategories } from "../../../slice/adminSlice";
 
 const ManageCategories = () => {
-
-    const [categoryData, setCategoryData] = useState([]);
+    const dispatch = useDispatch();
+    const { categories: categoryData } = useSelector((state) => state.admin);
     const [createCategoryFlag, setCreateCategoryFlag] = useState(false);
     const [updateCategoryFlag, setUpdateCategoryFlag] = useState(false);
     const [categoryId, setCategoryId] = useState(null);
-    const {token} = useSelector((state) => state.auth);
+    const { token } = useSelector((state) => state.auth);
 
-    const handleCategoryFlag = (categoryId = null) => {
-        if(categoryId){
+    const handleCategoryFlag = (id = null) => {
+        if (id) {
             setUpdateCategoryFlag(true);
-            setCategoryId(categoryId);
-        }
-        else{
+            setCategoryId(id);
+        } else {
             setCreateCategoryFlag(true);
         }
-    }
+    };
 
-    const handleDeleteCategory = async (categoryId) => {
-        // console.log("category id in handle delete category is ", {categoryId})
+    const handleDeleteCategory = async (id) => {
         try {
-            const response = await deleteCategory({categoryId}, token);
-            console.log("delete response ", response)
-            if(response){
-                setCategoryData(response);
+            const response = await deleteCategory({ categoryId: id }, token);
+            if (response) {
+                dispatch(setCategories(response));
             }
         } catch (error) {
-            console.log("Error in deleting category", error);
+            // console.log("Error in deleting category", error);
         }
-    }
+    };
 
     useEffect(() => {
         const fetchCategoryData = async () => {
             const response = await fetchCourseCategories();
-            console.log("Printing category data ", response);
-            setCategoryData(response);
-        }
+            dispatch(setCategories(response || []));
+        };
         fetchCategoryData();
-    }, [categoryId, updateCategoryFlag, createCategoryFlag]);
+    }, [categoryId, updateCategoryFlag, createCategoryFlag, dispatch]);
 
     return (
         createCategoryFlag || updateCategoryFlag ? (
             <div className="inset-0 top-0 right-0 bottom-0 left-0 bg-transparent w-full h-[calc(100vh-10rem)] flex items-center justify-center backdrop-blur-sm">
-                <CategoryForm createCategoryFlag = {createCategoryFlag} setCreateCategoryFlag={setCreateCategoryFlag} updateCategoryFlag = {updateCategoryFlag} setUpdateCategoryFlag={setUpdateCategoryFlag} categoryId = {categoryId}  />
+                <CategoryForm createCategoryFlag={createCategoryFlag} setCreateCategoryFlag={setCreateCategoryFlag} updateCategoryFlag={updateCategoryFlag} setUpdateCategoryFlag={setUpdateCategoryFlag} categoryId={categoryId} />
             </div>
         ) :
             (
@@ -57,7 +54,7 @@ const ManageCategories = () => {
                         {/* first part */}
                         <div>
                             <h2 className="text-3xl font-bold">Manage Categories</h2>
-                            <p className="text-sm text-richblack-300 mt-1">Create, update, and organize StudyNotion course catalog categories.</p>
+                            <p className="text-sm text-richblack-300 mt-1">Create, update, and organize Scholae course catalog categories.</p>
                         </div>
 
                         {/* second part */}

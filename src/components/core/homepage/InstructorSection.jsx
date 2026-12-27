@@ -6,18 +6,54 @@ const InstructorSection = () => {
   return (
     <div>
       <div className="flex flex-col lg:flex-row gap-20 items-center">
-            {/* left image section */}
-            <div className='lg:w-[50%]'>
-                <img src={instructor} alt="Instructor" className="shadow-white shadow-[-20px_-20px_0_0]" />
-            </div>
-            {/* right section */}
-            <div className='lg:w-[50%] flex flex-col gap-10'>
-                <div className='text-4xl font-semibold lg:w-[50%]'>
-                    <p>Become an <HighlightText text={"Instructor"} /> </p>
+        {/* left image section */}
+        <div className='lg:w-[50%]'>
+          {/* <img src={instructor} alt="Instructor" className="shadow-white shadow-[-20px_-20px_0_0]" /> */}
+          <div class="relative max-w-lg mx-auto lg:mx-0 w-full">
+            <div class="rounded-2xl bg-richblack-800 border border-richblack-700 p-6 shadow-[-14px_-14px_0px_0px_#F1F2FF]">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-richblack-700">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-yellow-50 to-[#12D8FA] text-richblack-900 font-extrabold text-sm flex items-center justify-center">RK</div>
+                  <div>
+                    <p class="text-sm font-bold text-richblack-5">Prof. R. Kumar</p>
+                    <p class="text-xs text-richblack-300">Verified Scholae Educator</p>
+                  </div>
                 </div>
-                <p className="font-medium text-[16px] text-justify w-[90%] text-richblack-300">Instructors from around the world teach millions of students on StudyNotion. We provide the tools and skills to teach what you love.</p>
-                <CTAButton active={true} text={"Start teching today"} to={"/signup "} />
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#06D6A0]/15 text-[#06D6A0]">
+                  Top Mentor
+                </span>
+              </div>
+
+              {/* Teaching Dashboard Metrics */}
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="p-3.5 rounded-xl bg-richblack-900 border border-richblack-700">
+                  <p class="text-[11px] text-richblack-300">Total Students</p>
+                  <p class="text-xl font-bold text-richblack-5 mt-1">18,420</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-richblack-900 border border-richblack-700">
+                  <p class="text-[11px] text-richblack-300">Instructor Rating</p>
+                  <p class="text-xl font-bold text-yellow-50 mt-1">4.95 ★</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-richblack-900 border border-richblack-700 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-richblack-5">Course Builder Studio</p>
+                  <p class="text-[11px] text-richblack-300 mt-0.5">HD Video Hosting • Quiz Engine • Payouts</p>
+                </div>
+                <i data-lucide="video" class="w-5 h-5 text-[#12D8FA]"></i>
+              </div>
             </div>
+          </div>
+        </div>
+        {/* right section */}
+        <div className='lg:w-[50%] flex flex-col gap-10'>
+          <div className='text-4xl font-semibold lg:w-[50%]'>
+            <p>Tech on <HighlightText text={"Scholae"} /> </p>
+          </div>
+          <p className="font-medium text-[16px] text-justify w-[90%] text-richblack-300">Educators and industry engineers from around the world inspire thousands of learners on Scholae. We provide the studio tools, interactive lab infrastructure, and global reach to share what you love.</p>
+          <CTAButton active={true} text={"Start Teaching Today"} to={"/signup "} />
+        </div>
       </div>
     </div>
   )

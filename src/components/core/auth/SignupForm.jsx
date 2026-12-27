@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { toast } from "react-hot-toast"
 import { useDispatch } from "react-redux"
 import { useNavigate } from "react-router-dom"
@@ -8,6 +8,7 @@ import { setSignupData } from "../../../slice/authSlice"
 import { ACCOUNT_TYPE } from "../../../utils/constants"
 import Tab from "../../Common/Tab"
 import { Eye, EyeClosed } from "lucide-react"
+import { getAdminSetting } from '../../../services/operations/profileAPI';
 
 function SignupForm() {
   const navigate = useNavigate()

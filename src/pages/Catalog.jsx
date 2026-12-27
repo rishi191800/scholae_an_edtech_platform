@@ -4,48 +4,52 @@ import Footer from "../components/common/Footer";
 import { useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import {apiConnector} from '../services/apiConnector';
-import {categories} from '../services/apis';
+import { apiConnector } from '../services/apiConnector';
+import { categories } from '../services/apis';
 import { getCatalogPageData } from "../services/operations/pageAndComponntDatas";
 
 const Catalog = () => {
 
-    const {loading} = useSelector((state) => state.auth);
-    const {catalogName} = useParams();
+    const [loading, setLoading] = useState(false);
+    const { catalogName } = useParams();
     const [active, setActive] = useState(1);
     const [catalogPageData, setCatalogPageData] = useState(null);
     const [categoryId, setCategoryId] = useState("");
-    
+
     const getCategories = async () => {
+        setLoading(true);
         const response = await apiConnector("GET", categories.CATEGORIES_API);
-        // console.log("response->", response)
+        // // console.log("response->", response)
         const categoryId = response?.data?.data?.filter((category) => category?.name?.split(" ")?.join("-")?.toLowerCase() === catalogName)[0]._id;
-        // console.log("categoryId->", categoryId)
+        // // console.log("categoryId->", categoryId)
         setCategoryId(categoryId);
+        setLoading(false);
     }
 
-    const getCategoryDetails = async() => {
+    const getCategoryDetails = async () => {
+        setLoading(true);
         try {
             const response = await getCatalogPageData(categoryId);
-            // console.log("response->", response)
+            // // console.log("response->", response)
             setCatalogPageData(response);
         } catch (error) {
-            console.log(error.message);
+            // console.log(error.message);
         }
+        setLoading(false);
     }
 
     useEffect(() => {
         getCategories();
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[catalogName])
+    }, [catalogName])
 
     useEffect(() => {
-        if(categoryId){
+        if (categoryId) {
             getCategoryDetails();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    },[categoryId])
-    
+    }, [categoryId])
+
 
     return (
         <div>
@@ -80,7 +84,7 @@ const Catalog = () => {
                 <div className="section_heading">Frequently Bought</div>
                 <div className="py-8">
                     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                        {catalogPageData?.data?.topSellingCourses?.slice(0,4).map((course, i) => (<CourseCard course={course} key={i} Height={"h-[400px]"} />))}
+                        {catalogPageData?.data?.topSellingCourses?.slice(0, 4).map((course, i) => (<CourseCard course={course} key={i} Height={"h-[400px]"} />))}
                     </div>
                 </div>
             </div>

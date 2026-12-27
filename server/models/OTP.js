@@ -23,22 +23,22 @@ const OTPSchema = new mongoose.Schema({
 });
 
 // creating a pre middleware for sending email before creating an entry in database
-async function sendVerificationEmail(email, otp){
+async function sendVerificationEmail(email, otp) {
     try {
         const mailResponse = await mailSender(email, "Verification email from Scholae - An EdTech Platform", emailVerificationTemplate(otp));
-        if(mailResponse){
-            console.log("Email Send Successfully ", mailResponse);
+        if (mailResponse) {
+            // console.log("Email Send Successfully ", mailResponse);
         }
 
     } catch (error) {
-        console.log(error.message);
-        console.log("Unable to send verification email");
+        // console.log(error.message);
+        // console.log("Unable to send verification email");
         throw error.message
     }
 }
 
-OTPSchema.pre("save", async function(){
-    if(this.isNew){
+OTPSchema.pre("save", async function () {
+    if (this.isNew) {
         await sendVerificationEmail(this.email, this.otp);
     }
 });

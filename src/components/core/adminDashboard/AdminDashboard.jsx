@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { getAdminDashboardData } from "../../../services/operations/profileAPI";
 import { filterData } from "../../../data/adminData";
-import { ArrowRight, BookOpenCheck, CirclePlay, Clock, GraduationCap, IndianRupee, Play, TrendingDown, TrendingUp, UserCheck } from "lucide-react";
+import { ArrowRight, BookOpenCheck, CirclePlay, Clock, GraduationCap, IndianRupee, Play, RefreshCw, TrendingDown, TrendingUp, User, UserCheck } from "lucide-react";
 import { Chart as ChartJS, registerables } from "chart.js";
 import { Doughnut, Line } from "react-chartjs-2";
 import { deleteCourse, fetchCourseCategories } from "../../../services/operations/courseDetailsAPI";
@@ -30,13 +30,13 @@ const AdminDashboard = () => {
     const [analyticsGraphData, setAnalyticsGraphData] = useState("Revenue");
     const [categoryData, setCategoryData] = useState([]);
     const [loading, setLoading] = useState(false);
+    const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const handleCourseStatus = async (courseId) => {
         setLoading(true);
         try {
             const response = await deleteCourse({ courseId: courseId }, token);
-            console.log("Delete course response ", response);
             if (response.success) {
                 toast.success(response.message);
                 fetchAdminData();
@@ -44,7 +44,6 @@ const AdminDashboard = () => {
                 toast.error(response.message);
             }
         } catch (error) {
-            console.log(error);
             toast.error(error);
         }
         setLoading(false);
@@ -57,13 +56,14 @@ const AdminDashboard = () => {
             const categoryResponse = await fetchCourseCategories();
             setCategoryData(categoryResponse || []);
         } catch (error) {
-            console.log("Error fetching admin data:", error);
+            // console.log("Error fetching admin data:", error);
         }
     };
 
     useEffect(() => {
         if (!token) return;
         fetchAdminData();
+        // eslint-disable-next-line
     }, [token, filteredData]);
 
     const isRevenueChart = analyticsGraphData === "Revenue";
@@ -168,7 +168,6 @@ const AdminDashboard = () => {
             },
         ],
     };
-    // console.log("admin data is ", adminData);
 
     if (loading) {
         return (
@@ -188,6 +187,8 @@ const AdminDashboard = () => {
                 </div>
                 {/* filter by days */}
                 <div className="flex items-center gap-x-2">
+                    <button type="button" onClick={() => token && fetchAdminData()} disabled={loading} className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-richblack-600 bg-richblack-800 px-4 py-3 text-sm font-semibold text-richblack-25 transition-all hover:border-caribbeangreen-200 hover:text-caribbeangreen-200 disabled:cursor-not-allowed disabled:opacity-40"><RefreshCw size={16} className={loading ? "animate-spin" : ""} /> Refresh</button>
+
                     <select name="filter" id="filter" value={filteredData} onChange={(e) => setFilteredData(e.target.value)} className="cursor-pointer rounded-lg border border-richblack-200 bg-richblack-800 px-3 py-2 text-richblack-50 focus:border-yellow-50 focus:outline-none">
                         {filterData.map((item) => (
                             <option key={item.id} value={item.name}>
@@ -229,7 +230,7 @@ const AdminDashboard = () => {
                     </div>
                     {/* bottom */}
                     <div className="flex flex-col justify-between mt-5 gap-y-1">
-                        <h2 className="flex items-center font-bold text-2xl"><IndianRupee /> {(adminData.totalStudentsEnrolled || 0).toLocaleString("en-IN")}</h2>
+                        <h2 className="flex items-center font-bold text-2xl">{(adminData.totalStudentsEnrolled || 0).toLocaleString("en-IN")}</h2>
                         {
                             adminData.currentMonthEarning - adminData.pastMonthEarning > 0 ? (
                                 <p className="flex items-center gap-x-2 text-caribbeangreen-200"><TrendingUp /> +{adminData.totalStudentsEnrolled}% active learners</p>
@@ -249,7 +250,7 @@ const AdminDashboard = () => {
                     </div>
                     {/* bottom */}
                     <div className="flex flex-col justify-between mt-5 gap-y-1">
-                        <h2 className="flex items-center font-bold text-2xl"><IndianRupee /> {(adminData.totalInstructor?.length || 0).toLocaleString("en-IN")}</h2>
+                        <h2 className="flex items-center font-bold text-2xl">{(adminData.totalInstructor?.length || 0).toLocaleString("en-IN")}</h2>
                         {
                             adminData.currentMonthEarning - adminData.pastMonthEarning > 0 ? (
                                 <p className="flex items-center gap-x-2 text-caribbeangreen-200"><TrendingUp /> +{adminData.totalStudentsEnrolled}% verified Educators</p>
@@ -269,7 +270,7 @@ const AdminDashboard = () => {
                     </div>
                     {/* bottom */}
                     <div className="flex flex-col justify-between mt-5 gap-y-1">
-                        <h2 className="flex items-center font-bold text-2xl"><IndianRupee /> {(adminData.allPublishedCourse?.length || 0).toLocaleString("en-IN")}</h2>
+                        <h2 className="flex items-center font-bold text-2xl">{(adminData.allPublishedCourse?.length || 0).toLocaleString("en-IN")}</h2>
                         {
                             adminData.currentMonthEarning - adminData.pastMonthEarning > 0 ? (
                                 <p className="flex items-center gap-x-2 text-yellow-50"><Clock /> {adminData.allCourseDrafts?.length || 0} pending course</p>

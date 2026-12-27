@@ -5,11 +5,14 @@ import { resetCart } from "../../slice/cartSlice"
 import { setPaymentLoading } from "../../slice/courseSlice"
 import { apiConnector } from "../apiConnector"
 import { studentEndpoints } from "../apis"
+import { setCurrentOrder } from "../../slice/adminSlice";
+import { getApiErrorMessage } from "../../utils/errorHandler";
 
 const {
   COURSE_PAYMENT_API,
   COURSE_VERIFY_API,
   SEND_PAYMENT_SUCCESS_EMAIL_API,
+  PAYMENT_FAILED_API,
 } = studentEndpoints
 
 // Load the Razorpay SDK from the CDN
@@ -40,11 +43,12 @@ export async function BuyCourse(token, courses, user_details, navigate, dispatch
     }
 
     // Initiating the Order in Backend
-    const orderResponse = await apiConnector("POST", COURSE_PAYMENT_API, {courses}, {Authorization: `Bearer ${token}`});
+    const orderResponse = await apiConnector("POST", COURSE_PAYMENT_API, { courses }, { Authorization: `Bearer ${token}` });
     if (!orderResponse.data.success) {
       throw new Error(orderResponse.data.message)
     }
-    console.log("PAYMENT RESPONSE FROM BACKEND............", orderResponse.data)
+    // console.log("PAYMENT RESPONSE FROM RAZORPAY SERVER............", orderResponse.data);
+    dispatch(setCurrentOrder(orderResponse?.data?.order));
 
     // Opening the Razorpay SDK
     const options = {
@@ -67,13 +71,27 @@ export async function BuyCourse(token, courses, user_details, navigate, dispatch
     const paymentObject = new window.Razorpay(options)
 
     paymentObject.open()
-    paymentObject.on("payment.failed", function (response) {
+    paymentObject.on("payment.failed", async function (response) {
       toast.error("Oops! Payment Failed.")
-      console.log(response.error)
+      // console.log(response.error)
+      const failedOrderId = response?.error?.metadata?.order_id || orderResponse?.data?.order?.id
+      const failedPaymentId = response?.error?.metadata?.payment_id
+      if (failedOrderId) {
+        try {
+          await apiConnector(
+            "POST",
+            PAYMENT_FAILED_API,
+            { orderId: failedOrderId, paymentId: failedPaymentId },
+            { Authorization: `Bearer ${token}` }
+          )
+        } catch (err) {
+          // console.log("RECORD PAYMENT FAILED ERROR............", err)
+        }
+      }
     })
   } catch (error) {
-    console.log("PAYMENT API ERROR............", error)
-    toast.error("Could Not make Payment.")
+    // console.log("PAYMENT API ERROR............", error)
+    toast.error(getApiErrorMessage(error, "Could not initiate payment. Please try again."))
   }
   toast.dismiss(toastId)
 }
@@ -87,7 +105,7 @@ async function verifyPayment(bodyData, token, navigate, dispatch) {
       Authorization: `Bearer ${token}`,
     })
 
-    console.log("VERIFY PAYMENT RESPONSE FROM BACKEND............", response)
+    // console.log("VERIFY PAYMENT RESPONSE FROM BACKEND............", response)
 
     if (!response.data.success) {
       throw new Error(response.data.message)
@@ -97,8 +115,8 @@ async function verifyPayment(bodyData, token, navigate, dispatch) {
     navigate("/dashboard/enrolled-courses")
     dispatch(resetCart())
   } catch (error) {
-    console.log("PAYMENT VERIFY ERROR............", error)
-    toast.error("Could Not Verify Payment.")
+    // console.log("PAYMENT VERIFY ERROR............", error)
+    toast.error(getApiErrorMessage(error, "Could not verify payment. Please contact support."))
   }
   toast.dismiss(toastId)
   dispatch(setPaymentLoading(false))
@@ -120,6 +138,6 @@ async function sendPaymentSuccessEmail(response, amount, token) {
       }
     )
   } catch (error) {
-    console.log("PAYMENT SUCCESS EMAIL ERROR............", error)
+    // console.log("PAYMENT SUCCESS EMAIL ERROR............", error)
   }
 }
