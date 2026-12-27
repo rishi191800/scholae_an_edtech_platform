@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { updateProfile } from "../../../../services/operations/SettingsAPI";
-import IconBtn from "../../../Common/IconBtn";
+import IconBtn from "../../../common/IconBtn";
 import { formattedDate } from "../../../../utils/dateFormatter";
 import { useState } from "react";
 

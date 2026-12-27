@@ -3,13 +3,13 @@ import { useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
 
 import { formattedDate } from "../../../utils/dateFormatter"
-import IconBtn from "../../Common/IconBtn"
+import IconBtn from "../../common/IconBtn";
 
 const MyProfile = () => {
 
     const { user } = useSelector((state) => state.profile)
     const navigate = useNavigate();
-    const dummyDateOfBirth =  user?.additionalDetails?.dateOfBirth?.split('.') || "";
+    const dummyDateOfBirth = user?.additionalDetails?.dateOfBirth?.split('.') || "";
     const date = dummyDateOfBirth != "" && dummyDateOfBirth[0];
     const month = dummyDateOfBirth != "" && dummyDateOfBirth[1];
     const year = dummyDateOfBirth != "" && dummyDateOfBirth[2];

@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom";
 import { fetchInstructorCourses } from "../../../services/operations/courseDetailsAPI";
-import IconBtn from "../../Common/IconBtn";
+import IconBtn from "../../common/IconBtn";
 import { VscAdd } from "react-icons/vsc";
-import CoursesTable from "./InstructorCourses/CoursesTable";
+import CoursesTable from "./instructorCourses/CoursesTable";
 
 const MyCourses = () => {
 

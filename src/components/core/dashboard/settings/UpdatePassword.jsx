@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { changePassword } from "../../../../services/operations/SettingsAPI";
 import { Eye, EyeClosed } from "lucide-react";
-import IconBtn from "../../../Common/IconBtn";
+import IconBtn from "../../../common/IconBtn";
 
 const UpdatePassword = () => {
 

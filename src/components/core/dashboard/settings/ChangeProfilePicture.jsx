@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateDisplayPicture } from "../../../../services/operations/SettingsAPI"; // API call to upload profile picture to backend
-import IconBtn from "../../../Common/IconBtn"; // Reusable button component with icon support
+import IconBtn from "../../../common/IconBtn"; // Reusable button component with icon support
 import { FiUpload } from "react-icons/fi"; // Upload icon from react-icons
 import Webcam from "react-webcam"; // Third-party package that renders a live camera feed using the browser's MediaDevices API
 
