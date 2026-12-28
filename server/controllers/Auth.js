@@ -242,9 +242,12 @@ exports.logIn = async (req, res) => {
         userData.password = undefined;
 
         // creating options for cookie
+        const isProduction = process.env.NODE_ENV === "production" || process.env.RENDER === "true";
         const options = {
             expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
-            httpOnly: true
+            httpOnly: true,
+            sameSite: isProduction ? "none" : "lax",
+            secure: isProduction,
         }
         // creating cookie and setting token to the cookie
         return res.cookie("token", token, options).status(200).json({

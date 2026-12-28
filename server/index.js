@@ -34,7 +34,29 @@ app.use(express.urlencoded({ extended: true }));
 // adding cookieParser middleware
 app.use(cookieParser());
 // adding cors middleware
-app.use(cors({ origin: `http://localhost:5173`, credentials: true }));
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://scholae-an-edtech-platform.vercel.app",
+    "https://scholae.vercel.app",
+    ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL.replace(/\/+$/, "")] : []),
+];
+
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            const normalizedOrigin = origin ? origin.replace(/\/+$/, "") : origin;
+            if (
+                !normalizedOrigin ||
+                allowedOrigins.includes(normalizedOrigin) ||
+                /^https:\/\/scholae[a-z0-9-]*\.vercel\.app$/i.test(normalizedOrigin)
+            ) {
+                return callback(null, true);
+            }
+            return callback(new Error("Not allowed by CORS"));
+        },
+        credentials: true,
+    })
+);
 // adding file uploader middleware
 app.use(fileUploader({ useTempFiles: true, tempFileDir: "/tmp/" }));
 
