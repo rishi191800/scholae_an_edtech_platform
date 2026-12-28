@@ -1,4 +1,5 @@
-const BASE_URL = (import.meta.env.VITE_REACT_APP_BASE_URL || "").replace(/\/+$/, "");
+const rawBaseUrl = (import.meta.env.VITE_REACT_APP_BASE_URL || "").replace(/\/+$/, "");
+const BASE_URL = rawBaseUrl ? rawBaseUrl.endsWith("/api/v1") ? rawBaseUrl : `${rawBaseUrl}/api/v1` : "";
 
 // AUTH ENDPOINTS
 export const endpoints = {

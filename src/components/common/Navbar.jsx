@@ -41,9 +41,9 @@ const Navbar = () => {
         setLoading(true);
         try {
             const result = await apiConnector("GET", categories.CATEGORIES_API);
-            setSubLinks(result?.data?.data);
-        } catch (error) {
-            // console.log(error.message);
+            setSubLinks(Array.isArray(result?.data?.data) ? result.data.data : []);
+        } catch {
+            setSubLinks([]);
         }
         setLoading(false);
     }
