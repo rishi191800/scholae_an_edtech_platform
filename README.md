@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/Scholae_logo.png" alt="Scholae Logo" width="210" />
+<img src="src/assets/Logo/Scholae_logo.png" alt="Scholae Logo" width="210" />
 
 # Scholae — Full-Stack EdTech Learning & Marketplace Platform
 
@@ -36,52 +36,98 @@ Explore every role directly on the live site using the built-in demo credentials
 
 ---
 
-## 🖼️ Platform Visual Showcase
+## 📸 Application Screenshots
 
-<div align="center">
+All screenshots below are captured directly from the live **Scholae** application (`src/assets/screenshot/`), organized by user role.
+
+### 🎓 Student Portal
+
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/TimelineImage.png" alt="Interactive Learning Experience" width="100%" />
-      <br /><sub><b>Interactive Learning & Leadership Timeline</b></sub>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/student/Screenshot%202026-12-29%20at%2010.00.27%E2%80%AFAM.png" alt="Student My Profile" width="100%" />
+      <br /><sub><b>My Profile</b><br />Personal details, bio & profile management</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/Instructor.png" alt="Become an Instructor" width="100%" />
-      <br /><sub><b>Instructor Ecosystem & Course Publishing</b></sub>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/student/Screenshot%202026-12-29%20at%2010.00.46%E2%80%AFAM.png" alt="Student Enrolled Courses" width="100%" />
+      <br /><sub><b>Enrolled Courses</b><br />Course library with live progress bars</sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/FoundingStory.png" alt="About Scholae" width="100%" />
-      <br /><sub><b>About Scholae & Platform Mission</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/Know_your_progress.png" alt="Progress Tracking" width="100%" />
-      <br /><sub><b>Real-Time Course Progress & Analytics</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/Compare_with_others.png" alt="Compare & Grow" width="100%" />
-      <br /><sub><b>Peer Benchmarking & Ratings</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/Plan_your_lessons.png" alt="Structured Curriculum" width="100%" />
-      <br /><sub><b>Structured Lesson & Syllabus Planning</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/login.webp" alt="Secure Login" width="100%" />
-      <br /><sub><b>Role-Based Login & Demo Access</b></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="src/assets/Images/signup.webp" alt="OTP Verified Signup" width="100%" />
-      <br /><sub><b>OTP-Verified Account Registration</b></sub>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/student/Screenshot%202026-12-29%20at%209.59.37%E2%80%AFAM.png" alt="Student Support Tickets" width="100%" />
+      <br /><sub><b>My Support Ticket</b><br />Raise & track support requests in real time</sub>
     </td>
   </tr>
 </table>
-</div>
+
+---
+
+### 🧑‍🏫 Instructor Portal
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/instructor/Screenshot%202026-12-29%20at%2010.01.38%E2%80%AFAM.png" alt="Instructor Dashboard Analytics" width="100%" />
+      <br /><sub><b>Instructor Dashboard</b><br />Chart.js Students & Income visualization</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/instructor/Screenshot%202026-12-29%20at%2010.01.50%E2%80%AFAM.png" alt="Instructor My Courses" width="100%" />
+      <br /><sub><b>My Courses</b><br />Published courses, duration, pricing & actions</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/instructor/Screenshot%202026-12-29%20at%2010.02.02%E2%80%AFAM.png" alt="Instructor Add Course Builder" width="100%" />
+      <br /><sub><b>Multi-Step Course Builder</b><br />Course Information → Builder → Publish</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+### 🛡️ Admin Console *(Independently Designed & Built)*
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.02.42%E2%80%AFAM.png" alt="Admin Profile" width="100%" />
+      <br /><sub><b>Admin Profile & Console Switch</b><br />Dedicated Admin badge & sidebar entry</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.02.57%E2%80%AFAM.png" alt="Admin Dashboard Analytics" width="100%" />
+      <br /><sub><b>Admin Dashboard</b><br />Revenue & Enrollment charts with time filters</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.03.09%E2%80%AFAM.png" alt="Manage Categories" width="100%" />
+      <br /><sub><b>Manage Categories</b><br />Create, edit & organize catalog categories</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.03.23%E2%80%AFAM.png" alt="Manage Courses" width="100%" />
+      <br /><sub><b>Manage Courses</b><br />Approve, unpublish, filter & delete courses</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.03.34%E2%80%AFAM.png" alt="Manage Users" width="100%" />
+      <br /><sub><b>Manage Users</b><br />Filter roles & activate/suspend accounts</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.03.47%E2%80%AFAM.png" alt="Payments and Revenue" width="100%" />
+      <br /><sub><b>Payments & Revenue</b><br />Razorpay volume, 20% commission, payouts & CSV export</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.04.01%E2%80%AFAM.png" alt="Support Queries" width="100%" />
+      <br /><sub><b>Support Queries</b><br />Resolve & reopen Student/Instructor tickets</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.04.17%E2%80%AFAM.png" alt="Reach Contact Inquiries" width="100%" />
+      <br /><sub><b>Reach — Contact Inquiries</b><br />Track Pending, In Progress & Resolved messages</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="src/assets/screenshot/admin/Screenshot%202026-12-29%20at%2010.04.30%E2%80%AFAM.png" alt="Platform Settings" width="100%" />
+      <br /><sub><b>Platform Settings</b><br />Commission %, Auto-approve & Maintenance Mode</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -91,7 +137,7 @@ Explore every role directly on the live site using the built-in demo credentials
 
 - **Students** discover courses via the Catalog and **Explore All Courses** marketplace, preview curricula, purchase securely with **Razorpay**, stream lectures with progress tracking, submit reviews, and raise support tickets.
 - **Instructors** build structured multi-section video courses, manage Draft/Published states, upload media to **Cloudinary** (including live webcam profile photo capture), and monitor student enrollments & income with **Chart.js**.
-- **Admins** operate a full custom-built **Admin Panel** with revenue & enrollment line charts, user moderation (`Active`/`Suspended`), course approval/deletion, category CRUD, commission & instructor payout tracking, support ticket resolution, **Reach** contact-inquiry management, and platform-wide **Maintenance Mode**.
+- **Admins** operate a full custom-built **Admin Console** with revenue & enrollment line charts, user moderation (`Active`/`Suspended`), course approval/deletion, category CRUD, commission & instructor payout tracking with CSV export, support ticket resolution, **Reach** contact-inquiry management, and platform-wide **Maintenance Mode**.
 
 This repository contains both the **React + Vite frontend** (`src/`) and the **Node.js + Express v5 REST API** (`server/`), configured with `vercel.json` for Vercel SPA routing and `server/package.json` for Render deployment.
 
@@ -104,19 +150,19 @@ This repository contains both the **React + Vite frontend** (`src/`) and the **N
 - **Course Details & Curriculum Preview:** View full course sections, sub-section previews, instructor details, ratings, and learner counts before purchasing.
 - **Cart & Razorpay Checkout:** Persistent per-user cart, Razorpay checkout modal, server-side HMAC signature verification, payment record creation, and enrollment confirmation emails.
 - **Course Video Player & Progress Tracking:** Stream uploaded lectures, mark sub-sections complete, and track progress bars across enrolled courses.
-- **Ratings, Reviews & Support Tickets:** Submit star ratings/reviews and raise/track support tickets via **Raised Your Ticket**.
+- **Ratings, Reviews & Support Tickets:** Submit star ratings/reviews and raise/track support tickets via **Raise Your Ticket**.
 
 ### 🧑‍🏫 Instructor Experience
 - **Multi-Step Course Builder:** Create rich courses (**Course → Sections → Video Sub-Sections**) with thumbnails, tags, categories, instructions, and **Draft / Pending Review / Published** states.
 - **Course & Media Management:** Edit, publish, or delete courses; upload videos and images directly to **Cloudinary** (plus live webcam avatar capture in Profile Settings).
 - **Instructor Analytics Dashboard:** Interactive **Chart.js** visualizations toggling between **Students** enrolled and **Income** generated per course alongside KPI cards.
 
-### 🛡️ Admin Panel *(Independently Designed & Built)*
+### 🛡️ Admin Console *(Independently Designed & Built)*
 - **Admin Dashboard & Charts:** Real-time metrics and **Chart.js** Revenue & Enrollment charts with **24 Hours / 7 Days / 30 Days / 1 Year** filters.
 - **Manage Users:** Inspect user accounts and toggle `Active` / `Suspended` status (enforced across login and protected API middleware).
 - **Manage Courses & Categories:** Approve, unpublish, or delete courses, and create, update, or delete categories.
-- **Payments & Commission Tracking:** Track total student payments, instructor salaries/payouts, and Scholae's configurable commission percentage.
-- **Support Queries & Reach:** Manage and resolve Student/Instructor tickets (**Support & Queries**) and public Contact Us messages (**Reach**).
+- **Payments & Revenue:** Track Razorpay gross volume, instructor payouts, Scholae's configurable commission percentage, and export transaction reports as CSV.
+- **Support Queries & Reach:** Manage and resolve Student/Instructor tickets (**Support Queries**) and public Contact Us messages (**Reach**).
 - **Platform Settings & Maintenance Mode:** Configure commission percentage, toggle **Auto-Approve Courses**, and activate **Maintenance Mode** (displaying a dedicated `MaintenanceMode` screen to non-admin users across all routes).
 
 ### 🔐 Authentication, Emails & Security
@@ -165,10 +211,11 @@ erDiagram
 
 ```text
 scholae/
-├── public/
-│   └── Scholae_logo.png            # Brand logo served statically
 ├── src/
-│   ├── assets/                     # Course/about/auth images, SVGs, banner video
+│   ├── assets/
+│   │   ├── Images/                 # Platform UI & marketing graphics
+│   │   ├── Logo/                   # Scholae_logo.png & payment partner logos
+│   │   └── screenshot/             # Role-wise app screenshots (student/, instructor/, admin/)
 │   ├── components/
 │   │   ├── common/                 # Navbar, Footer, CategoryForm, ConfirmationModal, IconBtn, RatingStars, ReviewSlider, Tab
 │   │   └── core/

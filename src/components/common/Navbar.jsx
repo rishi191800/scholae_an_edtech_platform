@@ -66,7 +66,7 @@ const Navbar = () => {
                 <div className='flex items-center justify-center gap-x-3'>
                     {/* adding navbar logo */}
                     <Link to={"/"} className='cursor-pointer'>
-                        <img src="/Scholae_logo.png" alt="Scholae Logo" className="h-15 w-auto object-contain" loading="lazy" />
+                        <img src="./src/assets/Logo/Scholae_logo.png" alt="Scholae Logo" className="h-15 w-auto object-contain" loading="lazy" />
                     </Link>
 
                     {/* if admin login then show admin sign */}

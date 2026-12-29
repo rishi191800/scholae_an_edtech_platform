@@ -56,7 +56,7 @@ exports.passwordUpdated = (email, name) => {
     <body>
         <div class="container">
             <a href="https://scholae-edtech-project.vercel.app"><img class="logo"
-                    src="${process.env.FRONTEND_URL || "https://scholae-edtech-project.vercel.app"}/Scholae_logo.png" alt="Scholae Logo"></a>
+                    src="${process.env.FRONTEND_URL || "https://scholae-edtech-project.vercel.app"}/src/assets/Logo/Scholae_logo.png" alt="Scholae Logo"></a>
             <div class="message">Password Update Confirmation</div>
             <div class="body">
                 <p>Hey ${name},</p>

@@ -7,7 +7,7 @@ import {
 } from "../services/operations/profileAPI";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import logo from '../../public/Scholae_logo.png'
+import logo from '../assets/Logo/Scholae_logo.png'
 
 const MaintenanceMode = () => {
     const navigate = useNavigate();

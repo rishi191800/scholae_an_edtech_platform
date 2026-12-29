@@ -67,7 +67,7 @@ const otpTemplate = (otp) => {
 	<body>
 		<div class="container">
 			<a href="https://scholae-edtech-project.vercel.app"><img class="logo"
-					src="${process.env.FRONTEND_URL || "https://scholae-edtech-project.vercel.app"}/Scholae_logo.png" alt="Scholae Logo"></a>
+					src="${process.env.FRONTEND_URL || "https://scholae-edtech-project.vercel.app"}/src/assets/Logo/Scholae_logo.png" alt="Scholae Logo"></a>
 			<div class="message">OTP Verification Email</div>
 			<div class="body">
 				<p>Dear User,</p>
