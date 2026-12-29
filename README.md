@@ -1,52 +1,128 @@
 <div align="center">
 
-# 📚 Scholae — Full-Stack EdTech Platform
+<img src="public/Scholae_logo.png" alt="Scholae Logo" width="210" />
 
-**A modern, full-stack online learning and course marketplace built with the MERN stack, Tailwind CSS v4, Redux Toolkit, Razorpay, and Cloudinary.**
+# Scholae — Full-Stack EdTech Learning & Marketplace Platform
 
+**A production-deployed, end-to-end EdTech platform built with the MERN stack, React 19, Vite, Tailwind CSS v4, Redux Toolkit, Chart.js, Razorpay, and Cloudinary.**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://scholae-an-edtech-platform.vercel.app)
+[![Backend API](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://scholae-an-edtech-platform.onrender.com)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Node.js](https://img.shields.io/badge/Node.js-Express_v5-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Razorpay](https://img.shields.io/badge/Payments-Razorpay-0C2451?style=for-the-badge&logo=razorpay&logoColor=white)](https://razorpay.com/)
 
-[Explore Repository](https://github.com/rishi191800/scholae_an_edtech_platform/) · [Report Bug](https://github.com/rishi191800/scholae_an_edtech_platform/issues) · [Request Feature](https://github.com/rishi191800/scholae_an_edtech_platform/issues)
+[🚀 Launch Live Website](https://scholae-an-edtech-platform.vercel.app) · [Explore Repository](https://github.com/rishi191800/scholae_an_edtech_platform/) · [Report Bug](https://github.com/rishi191800/scholae_an_edtech_platform/issues)
 
+</div>
+
+---
+
+## 🌐 Live Deployment & Demo Credentials
+
+**Live App:** [https://scholae-an-edtech-platform.vercel.app](https://scholae-an-edtech-platform.vercel.app)
+
+Explore every role directly on the live site using the built-in demo credentials (also displayed on the Login/Signup screen):
+
+| Role | Email | Password | What You Can Test |
+|---|---|---|---|
+| **Student** | `student@scholae.com` | `123456` | Browse & enroll in courses, Razorpay checkout, stream videos, track progress, leave reviews, raise support tickets |
+| **Instructor** | `instructor@scholae.com` | `123456` | Build multi-section courses, upload Cloudinary videos/thumbnails, capture webcam avatar, view Chart.js analytics |
+| **Admin** | `admin@scholae.com` | `123456` | View Revenue & Enrollment charts, moderate courses & users, manage categories, track payouts/commission, resolve tickets & contact inquiries, toggle Maintenance Mode |
+
+> **Note:** The backend runs on Render's free tier, so the first request after inactivity may take ~30–50 seconds while the server wakes up.
+
+---
+
+## 🖼️ Platform Visual Showcase
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/TimelineImage.png" alt="Interactive Learning Experience" width="100%" />
+      <br /><sub><b>Interactive Learning & Leadership Timeline</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/Instructor.png" alt="Become an Instructor" width="100%" />
+      <br /><sub><b>Instructor Ecosystem & Course Publishing</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/FoundingStory.png" alt="About Scholae" width="100%" />
+      <br /><sub><b>About Scholae & Platform Mission</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/Know_your_progress.png" alt="Progress Tracking" width="100%" />
+      <br /><sub><b>Real-Time Course Progress & Analytics</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/Compare_with_others.png" alt="Compare & Grow" width="100%" />
+      <br /><sub><b>Peer Benchmarking & Ratings</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/Plan_your_lessons.png" alt="Structured Curriculum" width="100%" />
+      <br /><sub><b>Structured Lesson & Syllabus Planning</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/login.webp" alt="Secure Login" width="100%" />
+      <br /><sub><b>Role-Based Login & Demo Access</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="src/assets/Images/signup.webp" alt="OTP Verified Signup" width="100%" />
+      <br /><sub><b>OTP-Verified Account Registration</b></sub>
+    </td>
+  </tr>
+</table>
 </div>
 
 ---
 
 ## 📖 Overview
 
-**Scholae** is an end-to-end EdTech web application where **Instructors** can build, publish, and track courses with interactive analytics, **Students** can discover courses by category, purchase seamlessly via Razorpay, stream lectures, and track completion progress, and **Admins** can organize platform categories.
+**Scholae** is a complete EdTech web application connecting **Students**, **Instructors**, and **Platform Administrators**:
 
-This repository contains both the **React + Vite frontend** (`src/`) and the **Node.js + Express REST API** (`server/`), configured to run concurrently in development.
+- **Students** discover courses via the Catalog and **Explore All Courses** marketplace, preview curricula, purchase securely with **Razorpay**, stream lectures with progress tracking, submit reviews, and raise support tickets.
+- **Instructors** build structured multi-section video courses, manage Draft/Published states, upload media to **Cloudinary** (including live webcam profile photo capture), and monitor student enrollments & income with **Chart.js**.
+- **Admins** operate a full custom-built **Admin Panel** with revenue & enrollment line charts, user moderation (`Active`/`Suspended`), course approval/deletion, category CRUD, commission & instructor payout tracking, support ticket resolution, **Reach** contact-inquiry management, and platform-wide **Maintenance Mode**.
+
+This repository contains both the **React + Vite frontend** (`src/`) and the **Node.js + Express v5 REST API** (`server/`), configured with `vercel.json` for Vercel SPA routing and `server/package.json` for Render deployment.
 
 ---
 
-## ✨ Key Features
+## ✨ Key Facilities & Features
 
 ### 🎓 Student Experience
-- **Course Discovery & Catalog:** Browse category-wise courses with top-selling, new, and related recommendations powered by Swiper carousels.
-- **Course Details & Curriculum Preview:** Inspect course syllabus (sections & sub-sections), instructor info, ratings, and pricing before enrolling.
-- **Cart & Razorpay Checkout:** Add courses to cart, calculate totals, and complete payments securely via Razorpay with server-side HMAC signature verification and enrollment confirmation emails.
-- **Course Player & Progress Tracking:** Watch uploaded lecture videos, navigate between sections and sub-sections, mark lectures as complete, and monitor overall progress bars.
-- **Ratings & Reviews:** Leave star ratings and written reviews on enrolled courses, featured across course pages and the homepage testimonial slider.
+- **Explore All Courses & Catalog:** Browse all published courses (`Courses.jsx` + `CourseCard`), filter by category, and explore top-selling & recommended courses via Swiper carousels.
+- **Course Details & Curriculum Preview:** View full course sections, sub-section previews, instructor details, ratings, and learner counts before purchasing.
+- **Cart & Razorpay Checkout:** Persistent per-user cart, Razorpay checkout modal, server-side HMAC signature verification, payment record creation, and enrollment confirmation emails.
+- **Course Video Player & Progress Tracking:** Stream uploaded lectures, mark sub-sections complete, and track progress bars across enrolled courses.
+- **Ratings, Reviews & Support Tickets:** Submit star ratings/reviews and raise/track support tickets via **Raised Your Ticket**.
 
 ### 🧑‍🏫 Instructor Experience
-- **Multi-Step Course Builder:** Create courses with thumbnails, tags, categories, instructions, and rich hierarchical curriculum (**Course → Sections → Video Sub-Sections**), supporting **Draft** and **Published** states.
-- **Course Management:** View, edit, publish, or delete created courses directly from the instructor dashboard.
-- **Instructor Analytics Dashboard:** Visualize course performance with interactive **Chart.js** pie charts (toggleable between **Students** enrolled and **Income** earned per course) alongside total courses, total students, total income, and top course cards.
+- **Multi-Step Course Builder:** Create rich courses (**Course → Sections → Video Sub-Sections**) with thumbnails, tags, categories, instructions, and **Draft / Pending Review / Published** states.
+- **Course & Media Management:** Edit, publish, or delete courses; upload videos and images directly to **Cloudinary** (plus live webcam avatar capture in Profile Settings).
+- **Instructor Analytics Dashboard:** Interactive **Chart.js** visualizations toggling between **Students** enrolled and **Income** generated per course alongside KPI cards.
 
-### 🔐 Authentication, Profiles & Security
-- **OTP Email Verification:** Automated 6-digit OTP verification via Nodemailer during signup.
-- **JWT & Role-Based Access Control:** Protected client routes (`OpenRoute` / `PrivateRoute`) and Express auth middleware (`auth`, `isStudent`, `isInstructor`, `isAdmin`).
-- **Password & Profile Management:** Tokenized forgot/reset password flow via email, password updates, profile editing, Cloudinary avatar upload, and account deletion.
+### 🛡️ Admin Panel *(Independently Designed & Built)*
+- **Admin Dashboard & Charts:** Real-time metrics and **Chart.js** Revenue & Enrollment charts with **24 Hours / 7 Days / 30 Days / 1 Year** filters.
+- **Manage Users:** Inspect user accounts and toggle `Active` / `Suspended` status (enforced across login and protected API middleware).
+- **Manage Courses & Categories:** Approve, unpublish, or delete courses, and create, update, or delete categories.
+- **Payments & Commission Tracking:** Track total student payments, instructor salaries/payouts, and Scholae's configurable commission percentage.
+- **Support Queries & Reach:** Manage and resolve Student/Instructor tickets (**Support & Queries**) and public Contact Us messages (**Reach**).
+- **Platform Settings & Maintenance Mode:** Configure commission percentage, toggle **Auto-Approve Courses**, and activate **Maintenance Mode** (displaying a dedicated `MaintenanceMode` screen to non-admin users across all routes).
 
-### 📧 Automated Emails & Cloud Media
-- **Transactional Emails:** Styled HTML templates for OTP verification, course enrollment, payment success, password updates, and contact form acknowledgements.
-- **Cloud Media Pipeline:** Images (thumbnails, avatars) and lecture videos uploaded directly to **Cloudinary** via `express-fileupload`.
+### 🔐 Authentication, Emails & Security
+- **OTP Email Verification:** 6-digit OTP verification stored with 5-minute TTL and emailed via Nodemailer.
+- **JWT & Role-Based Access Control:** Protected client routes (`OpenRoute`, `PrivateRoute`, Admin routes) and Express middleware (`auth`, `isStudent`, `isInstructor`, `isAdmin`, `isAdminOrInstructor`, `isStudentOrInstructor`).
+- **Transactional Emails:** Styled HTML templates for OTP verification, enrollment, payment receipts, password resets, and contact form acknowledgements.
 
 ---
 
@@ -56,11 +132,11 @@ This repository contains both the **React + Vite frontend** (`src/`) and the **N
 |---|---|
 | **Frontend** | React 19, Vite 8, React Router v7, Tailwind CSS v4 (`@tailwindcss/vite`) |
 | **State & Forms** | Redux Toolkit (`@reduxjs/toolkit`), React Redux, React Hook Form |
-| **UI & Visualization** | Chart.js & `react-chartjs-2`, Swiper, Lucide React, React Icons, React Hot Toast, `@ramonak/react-progress-bar`, `react-super-responsive-table` |
-| **Backend** | Node.js, Express v5, Mongoose v9 (MongoDB) |
+| **UI & Charts** | Chart.js & `react-chartjs-2`, Swiper, Lucide React, React Icons, React Hot Toast, React Webcam, `@ramonak/react-progress-bar`, `react-super-responsive-table` |
+| **Backend** | Node.js, Express v5, Mongoose v9 (MongoDB Atlas) |
 | **Auth & Security** | JSON Web Tokens (`jsonwebtoken`), `bcrypt`, `cookie-parser`, `cors`, `otp-generator` |
-| **Payments & Media** | Razorpay SDK, Cloudinary SDK, `express-fileupload`, Nodemailer |
-| **Dev Tooling** | ESLint, Concurrently, Nodemon |
+| **Payments & Cloud** | Razorpay SDK, Cloudinary SDK, `express-fileupload`, Nodemailer |
+| **Hosting** | Vercel (Frontend SPA), Render (Express API), MongoDB Atlas (Database) |
 
 ---
 
@@ -71,12 +147,16 @@ erDiagram
     USER ||--o| PROFILE : has
     USER ||--o{ COURSE : "enrolls in / instructs"
     USER ||--o{ COURSE_PROGRESS : tracks
+    USER ||--o{ QUERY : raises
+    USER ||--o{ PAYMENT : makes
     COURSE ||--o{ SECTION : contains
     SECTION ||--o{ SUB_SECTION : contains
     COURSE ||--o{ RATING_AND_REVIEWS : receives
     COURSE }o--|| CATEGORY : "belongs to"
     USER ||--o{ RATING_AND_REVIEWS : writes
     COURSE ||--o{ COURSE_PROGRESS : measures
+    COURSE ||--o{ PAYMENT : settles
+    ADMIN_SETTINGS ||--o| USER : "updated by"
 ```
 
 ---
@@ -85,58 +165,63 @@ erDiagram
 
 ```text
 scholae/
+├── public/
+│   └── Scholae_logo.png            # Brand logo served statically
 ├── src/
-│   ├── assets/                     # Images, logos, timeline SVGs, banner video
+│   ├── assets/                     # Course/about/auth images, SVGs, banner video
 │   ├── components/
-│   │   ├── common/                 # Navbar, Footer, ConfirmationModal, IconBtn, RatingStars, ReviewSlider, Tab
+│   │   ├── common/                 # Navbar, Footer, CategoryForm, ConfirmationModal, IconBtn, RatingStars, ReviewSlider, Tab
 │   │   └── core/
-│   │       ├── about/              # About page sections & contact form
-│   │       ├── auth/               # LoginForm, SignupForm, OpenRoute, PrivateRoute, ProfileDropDown
+│   │       ├── about/              # About sections, CardTop, LearningGrid, Quote
+│   │       ├── adminDashboard/     # AdminDashboard, AdminSettings, AdminSidebar, ManageCategories,
+│   │       │                       # ManageCourses, ManageUsers, Payments, Reach, SupportAndQueries, MessageModal
+│   │       ├── auth/               # LoginForm, SignupForm, Template (with demo credentials), OpenRoute, PrivateRoute, ProfileDropDown
 │   │       ├── catalog/            # CourseCard, CourseSlider
-│   │       ├── contactUs/          # ContactUsForm
 │   │       ├── course/             # CourseDetailsCard, CourseAccordionBar, CourseSubSectionAccordion
-│   │       ├── dashboard/          # Sidebar, MyProfile, EnrolledCourses, MyCourses, EditCourse,
+│   │       ├── coursePage/         # courseCard (Explore All Courses card)
+│   │       ├── dashboard/          # Sidebar, MyProfile, EnrolledCourses, MyCourses, RaisedTicketForm,
 │   │       │                       # cart/, settings/, instructorCourses/, instructorDashboard/
-│   │       ├── homepage/           # CodeBlocks, ExploreMore, TimeLineSection, LearningSection, InstructorSection
+│   │       ├── homepage/           # CodeBlocks, ExploreMore, TimeLineSection, LearningSection, InstructorSection, VideoSection
 │   │       └── viewCourse/         # VideoDetails, VideoDetailsSidebar, CourseReviewModal
-│   ├── data/                       # Navigation, footer, homepage explore, dashboard links, country codes
-│   ├── hooks/                      # Custom hooks (useOnClickOutside, useRouteMatch)
-│   ├── pages/                      # Home, About, Catalog, CourseDetails, Dashboard, ViewCourse, Auth pages, Error
-│   ├── reducer/                    # Root Redux store reducer
-│   ├── services/                   # Axios apiConnector, endpoint map, and API operation modules
-│   ├── slice/                      # auth, profile, course, cart, viewCourse, ratingAndReview slices
-│   └── utils/                      # Constants, date & average rating helpers
+│   ├── data/                       # adminData, navigation, footer, homepage-explore, dashboard-links, country codes
+│   ├── hooks/                      # Custom React hooks
+│   ├── pages/                      # Home, Courses, Catalog, CourseDetails, About, Contact, Dashboard, AdminPanel,
+│   │                               # RaisedYourTicket, MaintenanceMode, ViewCourse, Auth pages, Error
+│   ├── reducer/                    # Root Redux reducer
+│   ├── services/                   # apiConnector, endpoint map (apis.js), and API operation modules
+│   ├── slice/                      # auth, profile, course, cart, viewCourse, ratingAndReview, admin slices
+│   └── utils/                      # constants, avgRating, dateFormatter, enrollment, errorHandler
 ├── server/
 │   ├── config/                     # database.js, cloudinary.js, razorpay.js
 │   ├── controllers/                # Auth, Category, ContactUs, Course, CourseProgress, Payments,
-│   │                               # Profile, RatingAndReviews, ResetPassword, Section, SubSection
+│   │                               # Profile, Query, RatingAndReviews, ResetPassword, Section, SubSection
 │   ├── mail/templates/             # HTML email templates
-│   ├── middlewares/                # auth.js (JWT + role guards)
-│   ├── models/                     # User, Profile, Course, Section, SubSection, CourseProgress, Category, OTP, RatingAndReviews
-│   ├── routes/                     # User.js, Profile.js, Course.js, Payments.js
+│   ├── middlewares/                # auth.js (JWT + role & suspension checks)
+│   ├── models/                     # User, Profile, Course, Section, SubSection, CourseProgress, Category,
+│   │                               # OTP, RatingAndReviews, Payment, Query, ContactMessage, AdminSettings
+│   ├── routes/                     # User.js, Profile.js, Course.js, Payments.js, Contact.js
 │   ├── utils/                      # imageUploader, videoUploader, mailSender, secToDuration
 │   ├── index.js                    # Express entry point (port 4000)
 │   └── package.json
+├── vercel.json                     # Vercel SPA rewrite rules
 ├── package.json                    # Frontend dependencies & concurrent dev scripts
 └── vite.config.js
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Getting Started (Local Development)
 
 ### Prerequisites
-
 - **Node.js** v18+ and **npm**
-- **MongoDB** database (local or [MongoDB Atlas](https://www.mongodb.com/atlas))
-- **Cloudinary** account for image & video storage
-- **Razorpay** account (Test/Live keys) for checkout
-- **SMTP credentials** (e.g. Gmail App Password) for transactional emails
+- **MongoDB** (local or [MongoDB Atlas](https://www.mongodb.com/atlas))
+- **Cloudinary** account for images & lecture videos
+- **Razorpay** keys for payment checkout
+- **SMTP credentials** (e.g. Gmail App Password) for emails
 
 ### 1. Clone & Install Dependencies
 
 ```bash
-# Clone the repository
 git clone https://github.com/rishi191800/scholae_an_edtech_platform.git
 cd scholae_an_edtech_platform
 
@@ -151,54 +236,47 @@ cd ..
 
 ### 2. Configure Environment Variables
 
-Create a `.env` file in the **root directory** (for the Vite frontend):
+Create a `.env` file in the **root directory** (frontend):
 
 ```env
 VITE_REACT_APP_BASE_URL=http://localhost:4000/api/v1
 VITE_RAZORPAY_KEY=your_razorpay_key_id
 ```
 
-Create a `.env` file in the **`server/` directory** (for the Express backend):
+Create a `.env` file in the **`server/` directory** (backend):
 
 ```env
-# Server
 PORT=4000
-
-# Database
+FRONTEND_URL=http://localhost:5173
 DATABASE_URL=mongodb+srv://<username>:<password>@cluster.mongodb.net/scholae
-
-# JWT
 JWT_SECRET=your_jwt_secret_key
 
-# Cloudinary
 CLOUDINARY_NAME=your_cloudinary_cloud_name
 CLOUDINARY_KEY=your_cloudinary_api_key
 CLOUDINARY_SECRET=your_cloudinary_api_secret
 CLOUDINARY_FOLDER=scholae
 
-# Razorpay
 RAZORPAY_KEY=your_razorpay_key_id
 RAZORPAY_SECRET=your_razorpay_key_secret
 RAZORPAY_WEBHOOK_SECRET=your_razorpay_webhook_secret
 
-# Email (SMTP)
 MAIL_HOST=smtp.gmail.com
 MAIL_USER=your_email@gmail.com
 MAIL_PASS=your_email_app_password
 ```
 
-### 3. Run the Application
+### 3. Run Locally
 
 ```bash
-# Run both frontend (http://localhost:5173) and backend (http://localhost:4000) concurrently
+# Run both Vite frontend (http://localhost:5173) and Express backend (http://localhost:4000)
 npm run dev
 ```
 
-Other available scripts from the project root:
+Other scripts from root:
 
 ```bash
 npm start          # Start Vite frontend only
-npm run server     # Start Express backend only (with nodemon)
+npm run server     # Start Express backend only (nodemon)
 npm run build      # Build production frontend bundle to dist/
 npm run preview    # Preview production build locally
 npm run lint       # Run ESLint across the frontend
@@ -211,13 +289,13 @@ npm run lint       # Run ESLint across the frontend
 Base URL: `/api/v1`
 
 <details>
-<summary><strong>Auth Routes</strong> (<code>/api/v1/auth</code>)</summary>
+<summary><strong>Auth & Password Routes</strong> (<code>/api/v1/auth</code>)</summary>
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | `POST` | `/signup` | Public | Register a new user with OTP verification |
 | `POST` | `/login` | Public | Authenticate user and issue JWT |
-| `POST` | `/sendOtp` | Public | Generate and email a verification OTP |
+| `POST` | `/sendOtp` | Public | Generate and email a 6-digit verification OTP |
 | `POST` | `/changePassword` | Authenticated | Update current user password |
 | `POST` | `/reset-password-token` | Public | Send password reset token link via email |
 | `POST` | `/reset-password` | Public | Reset password using valid token |
@@ -225,16 +303,24 @@ Base URL: `/api/v1`
 </details>
 
 <details>
-<summary><strong>Profile Routes</strong> (<code>/api/v1/profile</code>)</summary>
+<summary><strong>Profile, Admin & Query Routes</strong> (<code>/api/v1/profile</code>)</summary>
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | `GET` | `/getUserDetails` | Authenticated | Fetch logged-in user and profile details |
 | `PUT` | `/updateProfile` | Authenticated | Update profile metadata |
 | `PUT` | `/updateProfilePicture` | Authenticated | Upload/update avatar on Cloudinary |
-| `DELETE` | `/deleteProfile` | Authenticated | Delete user account |
-| `GET` | `/getEnrolledCourses` | Student | Fetch student's enrolled courses & progress |
+| `DELETE` | `/deleteProfile` | Authenticated | Delete user profile |
+| `GET` | `/getEnrolledCourses` | Student | Fetch enrolled courses & progress |
 | `GET` | `/instructorDashboard` | Instructor | Fetch instructor course stats & revenue |
+| `GET` | `/adminDashboard` | Admin | Fetch filtered analytics, courses, users & payments |
+| `POST` | `/changeUserStatus` | Admin | Activate or suspend a user account |
+| `GET` | `/getMaintenanceStatus` | Public | Check if platform maintenance mode is active |
+| `GET` | `/getAdminSetting` | Admin | Fetch platform settings |
+| `PUT` | `/updateAdminSetting` | Admin | Update commission %, auto-approve & maintenance mode |
+| `POST` | `/createQuery` | Student / Instructor | Create a support ticket |
+| `POST` | `/updateQuery` | Student / Instructor / Admin | Update or resolve a support ticket |
+| `GET` | `/getAllQuery` | Authenticated | Fetch support queries |
 
 </details>
 
@@ -245,21 +331,23 @@ Base URL: `/api/v1`
 |---|---|---|---|
 | `POST` | `/createCourse` | Instructor | Create a new course |
 | `POST` | `/editCourse` | Instructor | Edit existing course details |
-| `POST` | `/publishCourse` | Instructor | Publish a draft course |
-| `DELETE` | `/deleteCourse` | Instructor | Delete a course |
+| `POST` | `/changeCourseStatus` | Instructor / Admin | Change course status (`Draft`, `Pending Review`, `Published`) |
+| `DELETE` | `/deleteCourse` | Instructor / Admin | Delete a course |
 | `GET` | `/getInstructorCourses` | Instructor | List courses created by the instructor |
 | `GET` | `/getAllCourses` | Public | Fetch all published courses |
 | `POST` | `/getCourseDetails` | Public | Fetch public details for a course |
-| `POST` | `/getFullCourseDetails` | Authenticated | Fetch full course content for enrolled/authorized user |
+| `POST` | `/getFullCourseDetails` | Authenticated | Fetch full course content |
 | `POST` | `/addSection` | Instructor | Add a section to a course |
 | `POST` | `/updateSection` | Instructor | Update a section |
 | `POST` | `/deleteSection` | Instructor | Delete a section |
 | `POST` | `/createSubSection` | Instructor | Add a video sub-section |
 | `POST` | `/updateSubSection` | Instructor | Update a sub-section |
 | `POST` | `/deleteSubSection` | Instructor | Delete a sub-section |
-| `POST` | `/updateCourseProgress` | Student | Mark a lecture sub-section as completed |
+| `POST` | `/updateCourseProgress` | Student | Mark a lecture as completed |
 | `POST` | `/getProgressPercentage` | Student | Retrieve course completion percentage |
 | `POST` | `/createCategory` | Admin | Create a course category |
+| `PUT` | `/updateCategory` | Admin | Update a category |
+| `DELETE` | `/deleteCategory` | Admin | Delete a category |
 | `GET` | `/getAllCategories` | Public | Fetch all categories |
 | `POST` | `/getCategoryPageDetails` | Public | Fetch category courses & recommendations |
 | `POST` | `/createRating` | Student | Submit a course rating and review |
@@ -269,24 +357,19 @@ Base URL: `/api/v1`
 </details>
 
 <details>
-<summary><strong>Payment Routes</strong> (<code>/api/v1/payment</code>)</summary>
+<summary><strong>Payment & Contact Routes</strong> (<code>/api/v1/payment</code> & <code>/api/v1/contact</code>)</summary>
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
-| `POST` | `/capturePayment` | Student | Create a Razorpay order for selected courses |
-| `POST` | `/verifyPayment` | Student | Verify Razorpay payment signature & enroll student |
-| `POST` | `/sendPaymentSuccessEmail` | Student | Dispatch payment confirmation email |
+| `POST` | `/payment/capturePayment` | Student | Create a Razorpay order for selected courses |
+| `POST` | `/payment/verifyPayment` | Student | Verify Razorpay signature, record commission & enroll student |
+| `POST` | `/payment/sendPaymentSuccessEmail` | Student | Dispatch payment confirmation email |
+| `POST` | `/contact/createContactMessage` | Public | Submit a Contact Us inquiry |
+| `POST` | `/contact/updateContactMessage` | Admin | Update inquiry resolution status |
+| `GET` | `/contact/getAllContactMessages` | Admin | Fetch all Contact Us inquiries |
+| `DELETE` | `/contact/deleteContactMessage` | Admin | Delete a Contact Us inquiry |
 
 </details>
-
----
-
-## 🗺️ Project Status & Future Updates
-
-The core platform (authentication, course builder, catalog, Razorpay checkout, video player with progress tracking, reviews, and instructor analytics) is complete for the current release. Planned future enhancements include:
-- Dedicated Contact Us page route & admin category management UI
-- Coupon / discount code redemption flow during checkout
-- Automated test coverage and production deployment configuration
 
 ---
 
@@ -307,5 +390,6 @@ Licensed under the **ISC License**.
 ---
 
 <div align="center">
-  Made with ❤️ by <a href="https://github.com/rishi191800"><strong>Rishikesh Kumar</strong></a> under the guidance of Love Babbar (CodeHelp)
+  Made with ❤️ by <a href="https://github.com/rishi191800"><strong>Rishikesh Kumar</strong></a><br />
+  <sub>Foundations learned under <strong>Love Babbar (CodeHelp)</strong> · Admin Dashboard, Query System & Platform Enhancements built independently</sub>
 </div>
