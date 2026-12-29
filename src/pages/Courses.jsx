@@ -51,9 +51,9 @@ const Courses = () => {
         <div className="min-h-screen w-full mx-auto gap-5 flex flex-col">
             {/* first section */}
             <div className="bg-richblack-800  pt-10 border-b border-richblack-700">
-                <section className="w-11/12 mx-auto py-10 px-5 flex items-center justify-between">
+                <section className="w-11/12 mx-auto py-10 px-5 flex flex-col md:flex-row gap-y-4 md:gap-x-5 items-center justify-between">
                     {/* left side */}
-                    <div className="flex flex-col gap-2 w-1/2">
+                    <div className="flex flex-col gap-2 md:w-1/2">
                         <h1 className="text-4xl font-bold text-richblack-5">Explore All Courses</h1>
                         <p className="text-richblack-200 text-md">Master industry-relevant engineering, AI, cloud, and product design skills with Scholae's hands-on, mentor-led courses and interactive browser labs.</p>
                     </div>

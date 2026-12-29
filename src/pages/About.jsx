@@ -19,14 +19,15 @@ const About = () => {
                 <div className="relative mx-auto flex w-11/12 max-w-maxContent flex-col justify-between gap-10 text-center text-white">
                     {/* heading */}
                     <h1 className="mx-auto py-20 text-4xl font-semibold lg:w-[70%]">Driving Innovation in Online Education for a <HighLightText text={"Brighter Future"} />
-                        <p className="mx-auto mt-3 text-center text-base font-medium text-richblack-300 lg:w-[95%]">
-                            Scholae is at the forefront of transforming modern tech education. We empower learners globally with interactive browser labs, structured career roadmaps, and real-time guidance from senior industry mentors.
-                        </p>
+                        <p className="mx-auto mt-3 text-center text-base font-medium text-richblack-300 lg:w-[95%]">Scholae is at the forefront of transforming modern tech education. We empower learners globally with interactive browser labs, structured career roadmaps, and real-time guidance from senior industry mentors.</p>
                     </h1>
                     <div className="sm:h-[70px] lg:h-[100px]"></div>
-                    <div className="absolute left-1/2 top-full z-20 w-full -translate-x-1/2 -translate-y-1/2">
+                    <div className="hidden lg:block absolute left-1/2 top-full z-20 w-full -translate-x-1/2 -translate-y-1/2">
                         <CardTop />
                     </div>
+                </div>
+                <div className="lg:hidden p-10 ">
+                    <CardTop />
                 </div>
             </section>
 

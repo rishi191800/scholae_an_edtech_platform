@@ -1,6 +1,11 @@
 import { Play } from "lucide-react"
 
 const VideoSection = () => {
+
+    function toggleHeroPreview() {
+        console.log("Toggle Hero Preview");
+    }
+
     return (
         // Featured Hero Media Frame (Offset White Back-Shadow + Ambient Blue Glow)
         <div className="relative mt-14 sm:mt-16 w-full max-w-5xl">
@@ -33,16 +38,16 @@ const VideoSection = () => {
                             {/* Animated Background SVG inside Video Stage */}
                             <svg viewBox="0 0 420 220" className="absolute inset-0 w-full h-full opacity-40" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <rect x="20" y="20" width="180" height="12" rx="6" fill="#2C333F" />
-                                <rect x="20" y="46" width="120" height="10" rx="5" fill="#1FA2FF" fill-opacity="0.5" />
+                                <rect x="20" y="46" width="120" height="10" rx="5" fill="#1FA2FF" fillOpacity = "0.5" />
                                 <rect x="20" y="70" width="240" height="10" rx="5" fill="#2C333F" />
-                                <rect x="20" y="94" width="200" height="10" rx="5" fill="#FFD60A" fill-opacity="0.4" />
-                                <circle cx="340" cy="110" r="52" stroke="#12D8FA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6" />
-                                <circle cx="340" cy="110" r="32" fill="#161D29" stroke="#FFD60A" stroke-opacity="0.5" stroke-width="1.5" />
+                                <rect x="20" y="94" width="200" height="10" rx="5" fill="#FFD60A" fillOpacity = "0.4" />
+                                <circle cx="340" cy="110" r="52" stroke="#12D8FA" strokeOpacity = "0.35" strokeWidth = "2" strokeDasharray ="6 6" />
+                                <circle cx="340" cy="110" r="32" fill="#161D29" stroke="#FFD60A" strokeOpacity = "0.5" strokeWidth = "1.5" />
                             </svg>
 
                             {/* Interactive Play Preview Overlay */}
                             <div className="relative z-10 text-center">
-                                <button id="heroPlayBtn" type="button" onclick="toggleHeroPreview()" className="w-16 h-16 rounded-full bg-yellow-50 text-richblack-900 flex items-center justify-center shadow-[0_0_30px_rgba(255,214,10,0.45)] hover:scale-105 transition-transform mx-auto cursor-pointer" aria-label="Play Course Preview">
+                                <button id="heroPlayBtn" type="button" onClick = {toggleHeroPreview} className="w-16 h-16 rounded-full bg-yellow-50 text-richblack-900 flex items-center justify-center shadow-[0_0_30px_rgba(255,214,10,0.45)] hover:scale-105 transition-transform mx-auto cursor-pointer" aria-label="Play Course Preview">
                                     <Play size={20} className="w-7 h-7 fill-richblack-900 ml-0.5" />
                                 </button>
                                 <p id="heroPreviewLabel" className="mt-3 text-sm font-semibold text-richblack-5">

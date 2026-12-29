@@ -3,7 +3,7 @@ import { toast } from "react-hot-toast"
 import { updateCompletedLectures } from "../../slice/viewCourseSlice";
 // import { setLoading } from "../../slices/profileSlice";
 import { apiConnector } from "../apiConnector"
-import { courseEndpoints } from "../apis"
+import { categories, courseEndpoints } from "../apis"
 import { getApiErrorMessage } from "../../utils/errorHandler";
 
 const {
@@ -25,8 +25,9 @@ const {
   LECTURE_COMPLETION_API,
   CREATE_CATEGORY_API,
   UPDATE_CATEGORY_API,
-  DELETE_CATEGORY_API
-} = courseEndpoints
+  DELETE_CATEGORY_API,
+} = courseEndpoints;
+const {GET_ALL_CATEGORIES_API} = categories;
 
 export const getAllCourses = async () => {
   const toastId = toast.loading("Loading...")
@@ -444,6 +445,26 @@ export const deleteCategory = async (data, token) => {
   } catch (error) {
     // console.log("DELETE_CATEGORY_API ERROR .......... ", error);
     toast.error(getApiErrorMessage(error, "Could not delete category."));
+    result = false;
+  }
+  toast.dismiss(toastId);
+  return result;
+}
+
+// get all categories
+export const getAllCategories = async () => {
+  let result = null;
+  const toastId = toast.loading("Loading...");
+  try {
+    const response = await apiConnector("GET", GET_ALL_CATEGORIES_API, null, null);
+    // console.log("GET ALL CATEGORIES API RESPONSE", response);
+    if (!response?.data?.success) {
+      throw new Error(response?.data?.message || response?.data?.error || "Could not fetch categories");
+    }
+    result = response?.data?.data;
+  } catch (error) {
+    // console.log("GET_ALL_CATEGORIES_API ERROR .......... ", error);
+    toast.error(getApiErrorMessage(error, "Could not fetch categories."));
     result = false;
   }
   toast.dismiss(toastId);

@@ -9,39 +9,39 @@ const InstructorSection = () => {
         {/* left image section */}
         <div className='lg:w-[50%]'>
           {/* <img src={instructor} alt="Instructor" className="shadow-white shadow-[-20px_-20px_0_0]" /> */}
-          <div class="relative max-w-lg mx-auto lg:mx-0 w-full">
-            <div class="rounded-2xl bg-richblack-800 border border-richblack-700 p-6 shadow-[-14px_-14px_0px_0px_#F1F2FF]">
-              <div class="flex items-center justify-between pb-4 mb-4 border-b border-richblack-700">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-yellow-50 to-[#12D8FA] text-richblack-900 font-extrabold text-sm flex items-center justify-center">RK</div>
+          <div className = "relative max-w-lg mx-auto lg:mx-0 w-full">
+            <div className = "rounded-2xl bg-richblack-800 border border-richblack-700 p-6 shadow-[-14px_-14px_0px_0px_#F1F2FF]">
+              <div className = "flex items-center justify-between pb-4 mb-4 border-b border-richblack-700">
+                <div className = "flex items-center gap-3">
+                  <div className = "w-11 h-11 rounded-full bg-gradient-to-tr from-yellow-50 to-[#12D8FA] text-richblack-900 font-extrabold text-sm flex items-center justify-center">RK</div>
                   <div>
-                    <p class="text-sm font-bold text-richblack-5">Prof. R. Kumar</p>
-                    <p class="text-xs text-richblack-300">Verified Scholae Educator</p>
+                    <p className = "text-sm font-bold text-richblack-5">Prof. R. Kumar</p>
+                    <p className = "text-xs text-richblack-300">Verified Scholae Educator</p>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#06D6A0]/15 text-[#06D6A0]">
+                <span className = "px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#06D6A0]/15 text-[#06D6A0]">
                   Top Mentor
                 </span>
               </div>
 
               {/* Teaching Dashboard Metrics */}
-              <div class="grid grid-cols-2 gap-3 mb-4">
-                <div class="p-3.5 rounded-xl bg-richblack-900 border border-richblack-700">
-                  <p class="text-[11px] text-richblack-300">Total Students</p>
-                  <p class="text-xl font-bold text-richblack-5 mt-1">18,420</p>
+              <div className = "grid grid-cols-2 gap-3 mb-4">
+                <div className = "p-3.5 rounded-xl bg-richblack-900 border border-richblack-700">
+                  <p className = "text-[11px] text-richblack-300">Total Students</p>
+                  <p className = "text-xl font-bold text-richblack-5 mt-1">18,420</p>
                 </div>
-                <div class="p-3.5 rounded-xl bg-richblack-900 border border-richblack-700">
-                  <p class="text-[11px] text-richblack-300">Instructor Rating</p>
-                  <p class="text-xl font-bold text-yellow-50 mt-1">4.95 ★</p>
+                <div className = "p-3.5 rounded-xl bg-richblack-900 border border-richblack-700">
+                  <p className = "text-[11px] text-richblack-300">Instructor Rating</p>
+                  <p className = "text-xl font-bold text-yellow-50 mt-1">4.95 ★</p>
                 </div>
               </div>
 
-              <div class="p-4 rounded-xl bg-richblack-900 border border-richblack-700 flex items-center justify-between">
+              <div className = "p-4 rounded-xl bg-richblack-900 border border-richblack-700 flex items-center justify-between">
                 <div>
-                  <p class="text-xs font-semibold text-richblack-5">Course Builder Studio</p>
-                  <p class="text-[11px] text-richblack-300 mt-0.5">HD Video Hosting • Quiz Engine • Payouts</p>
+                  <p className = "text-xs font-semibold text-richblack-5">Course Builder Studio</p>
+                  <p className = "text-[11px] text-richblack-300 mt-0.5">HD Video Hosting • Quiz Engine • Payouts</p>
                 </div>
-                <i data-lucide="video" class="w-5 h-5 text-[#12D8FA]"></i>
+                <i data-lucide="video" className = "w-5 h-5 text-[#12D8FA]"></i>
               </div>
             </div>
           </div>

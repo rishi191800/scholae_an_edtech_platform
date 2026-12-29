@@ -44,7 +44,7 @@ const Contact = () => {
 
     return (
         <>
-            <div className="flex flex-col gap-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div className="flex flex-col gap-14 w-full lg:w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
                 {/* top section */}
                 <section className="w-full bg-richblack-800 rounded-2xl border border-richblack-700">
                     {/* top part */}
@@ -126,7 +126,7 @@ const Contact = () => {
                     {/* form */}
                     <form onSubmit={handleSubmit(onFormSubmit)} className="flex flex-col gap-5 w-full">
                         {/* first name and last name */}
-                        <div className="flex gap-5">
+                        <div className="flex flex-col md:flex-row gap-5">
                             {/* first name */}
                             <div className="flex flex-col gap-2 w-full">
                                 <label htmlFor="firstName" className="text-richblack-5">First Name <sup className="text-pink-200">*</sup></label>
