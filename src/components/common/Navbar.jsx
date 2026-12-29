@@ -5,8 +5,8 @@ import { useSelector } from 'react-redux';
 import { ChevronDown, Cross, Menu, ShoppingCartIcon, X } from 'lucide-react';
 import { ACCOUNT_TYPE } from '../../utils/constants';
 import ProfileDropDown from '../core/auth/ProfileDropDown';
-import { apiConnector } from '../../services/apiConnector';
 import { getAllCategories } from '../../services/operations/courseDetailsAPI';
+import logo from "../../assets/logo/Scholae_logo.png";
 
 // const categoriesData = [
 //   {
@@ -66,10 +66,13 @@ const Navbar = () => {
     return (
         <>
             {/* Menu button */}
-            <div className={`md:hidden p-3 ${menuOpen ? "hidden" : "block"}`}>
+            <div className={`md:hidden p-3 ${menuOpen ? "hidden" : "block"} flex items-center gap-3`}>
                 <button onClick={() => setMenuOpen(true)} className="text-richblack-5 cursor-pointer">
                     <Menu size={20} />
                 </button>
+                <Link to={"/"} className="h-12 flex-1 flex items-center justify-center">
+                    <img src={logo} alt="Scholae Logo" width={150} />
+                </Link>
             </div>
 
             {/* Mobile sidebar */}
