@@ -6,7 +6,7 @@ import { ChevronDown, Cross, Menu, ShoppingCartIcon, X } from 'lucide-react';
 import { ACCOUNT_TYPE } from '../../utils/constants';
 import ProfileDropDown from '../core/auth/ProfileDropDown';
 import { getAllCategories } from '../../services/operations/courseDetailsAPI';
-import logo from "../../assets/logo/Scholae_logo.png";
+import logo from "../../assets/Logo/Scholae_logo.png";
 
 // const categoriesData = [
 //   {
@@ -164,7 +164,7 @@ const Navbar = () => {
                             <div className='flex items-center justify-center gap-x-3'>
                                 {/* adding navbar logo */}
                                 <Link to={"/"} className='cursor-pointer'>
-                                    <img src="./src/assets/Logo/Scholae_logo.png" alt="Scholae Logo" className="md: h-10 lg:h-15 w-auto object-contain" loading="lazy" />
+                                    <img src={logo} alt="Scholae Logo" className="md: h-10 lg:h-15 w-auto object-contain" loading="lazy" />
                                 </Link>
 
                                 {/* if admin login then show admin sign */}

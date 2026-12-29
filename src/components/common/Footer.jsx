@@ -1,7 +1,8 @@
 import React from 'react'
 import { FooterLink2 } from '../../data/footer-links'
 import { Link } from 'react-router-dom'
-import { FaFacebook, FaGoogle, FaTwitter, FaYoutube } from "react-icons/fa"
+import { FaFacebook, FaGoogle, FaTwitter, FaYoutube } from "react-icons/fa";
+import logo from "../../assets/Logo/Scholae_logo.png";
 const BottomFooter = ["Privacy Policy", "Cookie Policy", "Terms"];
 const Resources = ["Articles", "Blog", "Chart Sheet", "Code challenges", "Docs", "Projects", "Videos", "Workspaces"];
 const Plans = ["Paid memberships", "For students", "Business solutions"];
@@ -17,7 +18,7 @@ const Footer = () => {
           {/* section 1 */}
           <div className="lg:w-[50%] flex flex-wrap flex-row justify-between lg:border-r lg:border-richblack-700 pl-3 lg:pr-5 gap-3">
             <div className="w-[30%] flex flex-col gap-3 lg:w-[30%] mb-7 lg:pl-0">
-              <img src="./src/assets/Logo/Scholae_logo.png" alt="Scholae Logo" className="h-11 w-fit object-contain" />
+              <img src={logo} alt="Scholae Logo" className="h-11 w-fit object-contain" />
               <h1 className="text-richblack-50 font-semibold text-[16px]">Company</h1>
               <div className="flex flex-col gap-2">
                 {
